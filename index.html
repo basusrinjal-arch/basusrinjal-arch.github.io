@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Srinjal Basu portfolio</title>
-<meta name="claude:search" content="A personal portfolio dashboard for a financial analyst, showing projects in valuation, credit risk and live market data, plus experience, skills, certifications and education. Visitors filter project cards by area, open a case study for each project with charts such as a reserve-walk waterfall, peer bars and a cash-cycle line chart, and browse public GitHub repositories. It looks like a dark market terminal with teal accents, an illustrated chart panel and large key figures, with a light mode. Also a personal website, résumé site or analyst profile page.">
-<meta name="description" content="Financial Analyst who builds tools: valuation, credit risk and live market data products.">
+<meta name="claude:search" content="A personal portfolio dashboard for a finance professional, showing projects in valuation, credit risk and live market data, plus experience, skills, certifications and education. Visitors filter project cards by area, open a case study for each project with charts such as a reserve-walk waterfall, peer bars and a cash-cycle line chart, and browse public GitHub repositories. It looks like a dark market terminal with teal accents, an illustrated chart panel and large key figures, with a light mode. Also a personal website, résumé site or analyst profile page.">
+<meta name="description" content="Valuation, credit risk and market data. Built Finterm, a live NSE/BSE terminal, and IFRS 9 & PD-LGD models.">
 <link rel="canonical" href="https://basusrinjal-arch.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://basusrinjal-arch.github.io/">
@@ -27,7 +27,7 @@ const DATA = {
   name: "Srinjal Basu",
   initials: "SB",
   photo: "images/profile.jpg",
-  headline: "Financial Analyst who builds tools: valuation, credit risk and live market data products",
+  headline: "Valuation · Credit Risk · Market Data\nBuilt Finterm, a live NSE/BSE terminal, and IFRS 9 & PD-LGD models",
   location: "Gurgaon / Kolkata, India",
   bio: "I turn financial data into decisions. My work covers portfolio credit risk models (PD-LGD, Vasicek, Monte Carlo), IFRS 9 expected-credit-loss engines, working-capital and peer benchmarking for listed Indian companies, and management dashboards in Power BI. I also built and run Finterm India, a live market terminal that takes data from vendor APIs and turns it into user-facing analytics. Most recently I evaluated 45 M&A deal submissions for a national case competition. I work in Excel, Power BI (DAX) and Python.",
   languages: ["English", "Bengali", "Hindi"],
@@ -494,7 +494,9 @@ nav a:hover{color:var(--ink);background:var(--panel2)}
 .avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .id .where{color:var(--mute);font-size:15px}
 .hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:700;letter-spacing:-.01em;line-height:1.05}
-.headline{font-size:clamp(18px,1.8vw,21px);margin-top:14px;max-width:34ch;color:var(--ink)}
+.headline{font-size:clamp(18px,1.8vw,21px);margin-top:14px;max-width:36ch;color:var(--ink)}
+.hl-lead{display:block;font-weight:600;color:var(--acc)}
+.hl-rest{display:block;margin-top:6px;font-size:.88em;color:var(--mute)}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
@@ -867,7 +869,9 @@ footer p{color:var(--mute);font-size:15px}
   } else showInitials();
   $("location").textContent = D.location;
   $("name").textContent = D.name;
-  $("headline").textContent = D.headline;
+  { const [lead, rest] = D.headline.split("\n"); const h = $("headline"); h.textContent = "";
+    const b = document.createElement("span"); b.className = "hl-lead"; b.textContent = lead; h.appendChild(b);
+    if (rest) { const r = document.createElement("span"); r.className = "hl-rest"; r.textContent = rest; h.appendChild(r); } }
   $("hero-links").innerHTML = linkBtns(true);
   $("kpis").innerHTML = D.kpis.map(k => `<div class="kpi"><b>${esc(k.value)}</b><span>${esc(k.label)}</span></div>`).join("");
 
