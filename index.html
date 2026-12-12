@@ -89,7 +89,8 @@ const DATA = {
       result: "Live", resultNote: "equities · options · Greeks · flows",
       area: ["Markets"],
       tags: ["Markets", "Python/Web", "Data Product"],
-      link: "https://github.com/basusrinjal-arch/finterm-india"
+      link: "https://github.com/basusrinjal-arch/finterm-india",
+      live: "https://basusrinjal-arch.github.io/finterm-india/"
     },
     {
       id: "pd-lgd",
@@ -610,6 +611,9 @@ nav a:hover{color:var(--ink);background:var(--panel2)}
 .open-case{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:0 16px;border-radius:10px;border:1px solid var(--acc);background:transparent;color:var(--acc);font:600 15px "Inter",sans-serif;cursor:pointer}
 .open-case:hover{background:var(--acc);color:var(--acc-ink)}
 .proj .foot .row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+.proj .foot a.live-link{color:var(--acc)}
+.case-live{margin:16px 0 4px}
+.term-note a{color:var(--acc);font-weight:600;white-space:nowrap}
 
 /* case study panel */
 .case{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.55);display:flex;justify-content:center;align-items:flex-start;padding:24px 16px;overflow-y:auto;overscroll-behavior:contain}
@@ -753,7 +757,7 @@ footer p{color:var(--mute);font-size:15px}
               </div>
             </div>
           </div>
-          <figcaption class="term-note">Illustration with sample figures, styled after Finterm India.</figcaption>
+          <figcaption class="term-note">Illustration with sample figures, styled after Finterm India. <a href="https://basusrinjal-arch.github.io/finterm-india/" target="_blank" rel="noopener">Open the live terminal ↗</a></figcaption>
         </figure>
       </div>
 
@@ -909,7 +913,7 @@ footer p{color:var(--mute);font-size:15px}
         <div class="res"><b>${esc(p.result)}</b><span>${esc(p.resultNote)}</span></div>
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.text)}</p>
-        <div class="foot">${chips(p.tags)}<div class="row">${D.cases[p.id] ? `<button type="button" class="open-case" id="open-${esc(p.id)}" data-case="${esc(p.id)}">Open case study →</button>` : ""}${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">View on GitHub →</a>` : ""}</div></div>
+        <div class="foot">${chips(p.tags)}<div class="row">${D.cases[p.id] ? `<button type="button" class="open-case" id="open-${esc(p.id)}" data-case="${esc(p.id)}">Open case study →</button>` : ""}${p.live ? `<a class="live-link" href="${esc(p.live)}" target="_blank" rel="noopener">Open live terminal ↗</a>` : ""}${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">View on GitHub →</a>` : ""}</div></div>
       </article>`).join("") : `<p class="empty">No projects in this area yet.</p>`;
   };
   $("filters").addEventListener("click", e => {
@@ -995,6 +999,7 @@ footer p{color:var(--mute);font-size:15px}
       <p class="kicker">${esc(p.title)}</p>
       <h2 id="case-title">${esc(c.finding)}</h2>
       <p class="built">${esc(c.built)}</p>
+      ${p.live ? `<p class="case-live"><a class="btn primary" href="${esc(p.live)}" target="_blank" rel="noopener">Open the live terminal ↗</a></p>` : ""}
       <div class="kpis">${c.kpis.map(k => `<div class="kpi"><b>${esc(k.v)}</b><span>${esc(k.l)}</span></div>`).join("")}</div>
       <div class="blocks">${body}</div>
       ${c.source ? `<p class="src">${esc(c.source)}</p>` : ""}
