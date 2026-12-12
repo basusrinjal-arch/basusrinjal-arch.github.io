@@ -29,7 +29,15 @@ const DATA = {
   photo: "images/profile.jpg",
   headline: "Valuation · Credit Risk · Market Data\nBuilt Finterm, a live NSE/BSE terminal, and IFRS 9 & PD-LGD models",
   location: "Gurgaon / Kolkata, India",
-  bio: "I build things that turn financial data into decisions. Since June 2026 I've been building Finterm India, a live NSE/BSE market terminal: real-time equities and option chains, Black-Scholes Greeks, news-sentiment scoring, RSI screens, and RBI policy rates alongside FII/DII flows. On the credit side, I built an IFRS 9 ECL engine over a 14,400-loan retail book with a seven-driver reserve walk, and a portfolio PD-LGD model using Monte Carlo simulation, Cholesky decomposition and the Vasicek model. On the corporate finance side, I've benchmarked working capital across Indian auto-component makers and run a 25-ratio peer analysis of Pidilite. Most recently I evaluated 45 M&A submissions for Virtus Capitalis, Finception's national case competition, and shortlisted the 15 finalists. I work in Excel, Power BI (DAX) and Python, and I'm looking for a Summer 2027 internship in credit risk, valuation or financial analytics.",
+  /* One string per paragraph. */
+  bio: [
+    "I build things that turn financial data into decisions. Since June 2026 I've been building Finterm India, a live NSE/BSE market terminal: real-time equities and option chains, Black-Scholes Greeks, news-sentiment scoring, RSI screens, and RBI policy rates alongside FII/DII flows.",
+    "On the credit side, I built an IFRS 9 ECL engine over a 14,400-loan retail book with a seven-driver reserve walk, and a portfolio PD-LGD model using Monte Carlo simulation, Cholesky decomposition and the Vasicek model.",
+    "On the corporate finance side, I've benchmarked working capital across Indian auto-component makers and run a 25-ratio peer analysis of Pidilite.",
+    "Most recently I evaluated 45 M&A submissions for Virtus Capitalis, Finception's national case competition, and shortlisted the 15 finalists."
+  ],
+  /* Top card in the About column. Update or remove once an internship is secured. */
+  status: { label: "Open to Summer 2027 internships", detail: "Credit risk · Valuation · Financial analytics" },
   languages: ["English", "Bengali", "Hindi"],
   links: {
     linkedin: "https://www.linkedin.com/in/srinjal-basu-08677122a",
@@ -537,6 +545,11 @@ nav a:hover{color:var(--ink);background:var(--panel2)}
 .fact{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .fact span{display:block;color:var(--mute);font-size:14px}
 .fact b{font-weight:600}
+.about .bio p{margin:0 0 1em}.about .bio p:last-child{margin-bottom:0}
+.fact.status{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 7%,var(--panel))}
+.fact.status b{display:flex;align-items:center;gap:8px}
+.fact.status b::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.fact.status em{display:block;font-style:normal;color:var(--mute);font-size:14px;margin-top:4px}
 
 /* experience */
 .tl{display:grid;gap:18px;position:relative;padding-left:28px}
@@ -769,7 +782,7 @@ footer p{color:var(--mute);font-size:15px}
     <div class="wrap">
       <div class="sec-head"><h2>About</h2></div>
       <div class="about">
-        <p class="bio" id="bio"></p>
+        <div class="bio" id="bio"></div>
         <div class="facts" id="facts"></div>
       </div>
     </div>
@@ -880,8 +893,8 @@ footer p{color:var(--mute);font-size:15px}
   $("kpis").innerHTML = D.kpis.map(k => `<div class="kpi"><b>${esc(k.value)}</b><span>${esc(k.label)}</span></div>`).join("");
 
   /* about */
-  $("bio").textContent = D.bio;
-  $("facts").innerHTML = [
+  $("bio").innerHTML = [].concat(D.bio).map(p => `<p>${esc(p)}</p>`).join("");
+  $("facts").innerHTML = (D.status ? `<div class="fact status"><span>Status</span><b>${esc(D.status.label)}</b><em>${esc(D.status.detail)}</em></div>` : "") + [
     ["Based in", D.location],
     ["Languages", D.languages.join(", ")],
     ["Works in", "Excel · Power BI (DAX) · Python"]
