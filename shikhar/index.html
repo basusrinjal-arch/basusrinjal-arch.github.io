@@ -230,6 +230,20 @@
   .src-stat b { color: var(--ink); }
   .dup { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; background: var(--surface-2); font-size: 14px; }
 
+  /* ---------- programme switch and overview ---------- */
+  .progbar { margin: 0 0 14px; align-items: center; }
+  .progbar .lbl { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 2px; }
+  .progs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 900px) { .progs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .progs { grid-template-columns: 1fr; } }
+  .prog { text-align: left; border: 1px solid var(--line); background: var(--surface-2); border-radius: 18px; padding: 12px 14px; cursor: pointer; color: var(--ink); }
+  .prog:hover { border-color: var(--primary); }
+  .prog.on { border-color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary); }
+  .prog-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+  .prog-h b { font-size: 16px; }
+  .prog-s { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .prog-s b { color: var(--ink); }
+
   /* ---------- parent preview ---------- */
   .preview-note { background: var(--warn-soft); color: var(--warn); border-radius: 14px; padding: 10px 14px; font-size: 14px; margin-bottom: 14px; }
   .p-wrap { max-width: 560px; margin: 0 auto; }
@@ -355,10 +369,17 @@
   <div class="problem" id="problem" hidden></div>
 
   <!-- ======== staff views (admissions head, counsellor) ======== -->
+  <div class="chips progbar" id="progbar" data-for="head counsellor"></div>
   <section class="hero" id="hero" data-for="head counsellor"></section>
   <div class="week" id="week" data-for="head counsellor"></div>
   <div class="kpis" id="kpis" data-for="head counsellor"></div>
   <div class="secondary" id="secondary" data-for="head"></div>
+
+  <section class="card" id="prog-card" data-for="head counsellor">
+    <div class="card-head"><div><h2>By programme</h2>
+      <p>JEE, NEET, Foundation and the other courses side by side. Tap one to see only that programme across the whole page.</p></div></div>
+    <div class="progs" id="progs"></div>
+  </section>
 
   <div class="pipe" data-for="head">
     <div class="pipe-head"><span><b>Pipeline</b> · tap a colour to filter</span><span id="pipe-total"></span></div>
@@ -566,6 +587,12 @@
   function findNote(notes, re) { for (var i = 0; i < notes.length; i++) if (re.test(notes[i].note)) return notes[i]; return null; }
   function findLastNote(notes, re) { for (var i = notes.length - 1; i >= 0; i--) if (re.test(notes[i].note)) return notes[i]; return null; }
 
+  // Programme groups, read from the course name: JEE one/two-year, NEET one/two-year, Foundation, and everything else.
+  var PROGS = ["JEE", "NEET", "Foundation", "Others"];
+  function progOf(course) {
+    return /^JEE/i.test(course) ? "JEE" : /^NEET/i.test(course) ? "NEET" : /^Foundation/i.test(course) ? "Foundation" : "Others";
+  }
+
   // Where the family came from, read from the first note. "Not stated" when the note doesn't say.
   var SOURCES = ["Referral", "School seminar", "Website form", "Phone enquiry", "Walk-in", "Not stated"];
   function sourceOf(firstNote) {
@@ -602,7 +629,7 @@
     var r = {
       id: j.id, j: j, notes: notes, status: status, statusWhy: statusWhy,
       student: first.student, parent: first.parent, phone: first.phone, counsellor: first.counsellor,
-      centre: first.centre, course: first.course, lastDate: last.date, sinceLast: sinceLast, dup: dupOf[j.id] || null,
+      centre: first.centre, course: first.course, prog: progOf(first.course), lastDate: last.date, sinceLast: sinceLast, dup: dupOf[j.id] || null,
       source: sourceOf(first), sourceNote: first.note_id,
       due: j.outcome === "open" && p && p.date >= today && p.date <= weekEnd,
       overdue: overdue, recent: overdue && p.date >= recentCut,
@@ -631,11 +658,17 @@
   var winList = rows.filter(function (r) { return r.win; }).sort(function (a, b) { return b.win.score - a.win.score; });
 
   // ---------- state and scope ----------
-  var state = { role: "head", counsellor: D.counsellors[0].counsellor, parentId: "E025", lang: "en",
+  var state = { role: "head", counsellor: D.counsellors[0].counsellor, parentId: "E025", lang: "en", prog: "",
                 q: "", status: "action", centre: "", course: "", source: "", reason: "", tab: "due", callsWho: "", marking: "" };
   var done = load("shikhar-demo-done", {});
   function isDone(r) { return !!done[r.id]; }
-  function inScope(r) { return state.role !== "counsellor" || r.counsellor === state.counsellor; }
+  function inRole(r) { return state.role !== "counsellor" || r.counsellor === state.counsellor; }
+  function inScope(r) { return inRole(r) && (!state.prog || r.prog === state.prog); }
+  var OTHER_COURSES = rows.filter(function (r) { return r.prog === "Others"; }).map(function (r) { return r.course; })
+                          .filter(function (c, i, a) { return a.indexOf(c) === i; });
+  function progLabel(p) {
+    return p === "Foundation" ? "Foundation (Class 9 and 10)" : p === "Others" ? "Others" + (OTHER_COURSES.length ? " (" + OTHER_COURSES.join(", ") + ")" : "") : p;
+  }
   function inCalls(r) { return inScope(r) && (state.role !== "head" || !state.callsWho || r.counsellor === state.callsWho); }
   function matchesSearch(r) {
     if (!state.q) return true;
@@ -669,7 +702,8 @@
     var recent = overList.filter(function (r) { return r.recent && inScope(r); });
     var isHead = state.role === "head";
     var name = isHead ? HEAD_NAME : firstName(state.counsellor);
-    var sub = fmtLong(today) + " · " + (isHead ? "Head of admissions" : "Counsellor, " + esc(centreOf[state.counsellor] || ""));
+    var sub = fmtLong(today) + " · " + (isHead ? "Head of admissions" : "Counsellor, " + esc(centreOf[state.counsellor] || "")) +
+              (state.prog ? " · <b>" + esc(progLabel(state.prog)) + " only</b>" : "");
     var t;
     if (due.length) {
       var next = due[0].j.promise.date;
@@ -751,24 +785,60 @@
   }
   $("kpis").addEventListener("click", function (e) { var b = e.target.closest(".kpi"); if (b) kpiActions[+b.getAttribute("data-kpi")].go(); });
 
-  // admissions head only: secondary line and pipeline bar
-  (function () {
-    var en = countIn(rows, "enrolled"), lo = countIn(rows, "lost"), dec = en + lo;
+  // admissions head only: secondary line and pipeline bar (they follow the programme switch)
+  function renderPipe() {
+    var list = scoped();
+    var en = countIn(list, "enrolled"), lo = countIn(list, "lost"), dec = en + lo;
+    var nNotes = list.reduce(function (n, r) { return n + r.notes.length; }, 0);
     $("secondary").innerHTML =
-      '<button class="linkish" data-go="quiet">Gone quiet <b>' + countIn(rows, "quiet") + '</b></button>' +
+      '<button class="linkish" data-go="quiet">Gone quiet <b>' + countIn(list, "quiet") + '</b></button>' +
       '<button class="linkish" data-go="lost">Lost <b>' + lo + '</b></button>' +
       '<button class="linkish" data-go="decided">Decided <b>' + dec + '</b> (' + en + ' enrolled, ' + lo + ' lost)</button>';
-    $("secondary").addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) filterTo({ status: b.getAttribute("data-go") }); });
-    $("pipe-total").textContent = rows.length + " enquiries · " + D.notes.length + " notes";
+    $("pipe-total").textContent = (state.prog ? progLabel(state.prog) + ": " : "") + list.length + " enquiries · " + nNotes + " notes";
     $("pipe-bar").innerHTML = ORDER.map(function (s) {
-      return '<button data-s="' + s + '" title="' + STATUS[s].label + ': ' + countIn(rows, s) + '" style="flex:' + countIn(rows, s) + ';background:' + STATUS[s].color + '"></button>';
+      return '<button data-s="' + s + '" title="' + STATUS[s].label + ': ' + countIn(list, s) + '" style="flex:' + countIn(list, s) + ';background:' + STATUS[s].color + '"></button>';
     }).join("");
     $("pipe-legend").innerHTML = ORDER.map(function (s) {
-      return '<span><span class="dot" style="background:' + STATUS[s].color + '"></span>' + STATUS[s].label + ' <b>' + countIn(rows, s) +
-             '</b> <span class="muted">(' + Math.round(100 * countIn(rows, s) / rows.length) + '%)</span></span>';
+      return '<span><span class="dot" style="background:' + STATUS[s].color + '"></span>' + STATUS[s].label + ' <b>' + countIn(list, s) +
+             '</b> <span class="muted">(' + Math.round(100 * countIn(list, s) / (list.length || 1)) + '%)</span></span>';
     }).join("");
-    $("pipe-bar").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) filterTo({ status: b.getAttribute("data-s") }); });
-  })();
+  }
+  $("secondary").addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) filterTo({ status: b.getAttribute("data-go") }); });
+  $("pipe-bar").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) filterTo({ status: b.getAttribute("data-s") }); });
+
+  // ---------- programme switch and "By programme" panel ----------
+  function renderProgs() {
+    var mine = rows.filter(inRole);
+    $("progbar").innerHTML = '<span class="lbl">Programme</span>' +
+      [["", "All"]].concat(PROGS.map(function (p) { return [p, p === "Others" ? progLabel(p) : p === "Foundation" ? "Foundation (9 & 10)" : p]; })).map(function (x) {
+        var n = x[0] ? mine.filter(function (r) { return r.prog === x[0]; }).length : mine.length;
+        return '<button class="chipbtn' + (state.prog === x[0] ? ' on' : '') + '" data-prog="' + x[0] + '">' + esc(x[1]) + '<span class="c">' + n + '</span></button>';
+      }).join("");
+    $("progs").innerHTML = PROGS.map(function (p) {
+      var list = mine.filter(function (r) { return r.prog === p; });
+      if (!list.length) return "";
+      var calls = list.filter(function (r) { return r.due || r.confirm; }).length;
+      var over = list.filter(function (r) { return r.overdue; }).length;
+      var bar = ORDER.map(function (s) {
+        var n = countIn(list, s);
+        return n ? '<span title="' + STATUS[s].label + ': ' + n + '" style="width:' + (100 * n / list.length) + '%;background:' + STATUS[s].color + '"></span>' : '';
+      }).join("");
+      var courses = list.map(function (r) { return r.course; }).filter(function (c, i, a) { return a.indexOf(c) === i; }).sort();
+      return '<button class="prog' + (state.prog === p ? ' on' : '') + '" data-prog="' + p + '"><div class="prog-h"><b>' + esc(progLabel(p)) + '</b>' +
+        '<span class="muted">' + plural(list.length, "enquiry", "enquiries") + '</span></div><div class="src-bar">' + bar + '</div>' +
+        '<div class="prog-s">✓ <b>' + countIn(list, "enrolled") + '</b> enrolled · ● <b>' + countIn(list, "live") + '</b> live · ◐ <b>' +
+        countIn(list, "quiet") + '</b> quiet · ✕ <b>' + countIn(list, "lost") + '</b> lost</div>' +
+        '<div class="prog-s"><b>' + calls + '</b> ' + (calls === 1 ? 'call' : 'calls') + ' this week · <b>' + over + '</b> overdue</div>' +
+        '<div class="prog-s">' + esc(courses.join(" · ")) + '</div></button>';
+    }).join("");
+  }
+  function setProg(p) {
+    state.prog = (state.prog === p && p) ? "" : p;   // tapping the chosen programme again shows all
+    state.marking = "";
+    renderAll();
+  }
+  $("progbar").addEventListener("click", function (e) { var b = e.target.closest("[data-prog]"); if (b) setProg(b.getAttribute("data-prog")); });
+  $("progs").addEventListener("click", function (e) { var b = e.target.closest("[data-prog]"); if (b) setProg(b.getAttribute("data-prog")); });
 
   // ---------- calls this week ----------
   var names = D.counsellors.map(function (c) { return c.counsellor; });
@@ -893,7 +963,7 @@
   $("f-clear").onclick = function () { state.status = "action"; state.centre = state.course = state.source = state.reason = ""; syncFilters(); renderTable(); };
 
   function renderTable() {
-    $("table-title").textContent = state.role === "counsellor" ? "My enquiries" : "All enquiries";
+    $("table-title").textContent = (state.role === "counsellor" ? "My " : "All ") + (state.prog ? progLabel(state.prog) + " " : "") + "enquiries";
     var base = scoped();
     var list = base.filter(function (r) {
       if (state.q) return matchesSearch(r);   // a search looks across every enquiry, whatever the status chip says
@@ -922,12 +992,13 @@
     $("table").innerHTML = h + '</tbody>';
   }
 
-  // ---------- insights (admissions head) ----------
-  (function () {
+  // ---------- insights (admissions head; they follow the programme switch) ----------
+  function renderInsights() {
+    var base = scoped();
     // sources
     var maxN = 0;
     var srcRows = SOURCES.map(function (s) {
-      var list = rows.filter(function (r) { return r.source === s; });
+      var list = base.filter(function (r) { return r.source === s; });
       maxN = Math.max(maxN, list.length);
       return { s: s, list: list };
     }).filter(function (x) { return x.list.length; }).sort(function (a, b) { return b.list.length - a.list.length; });
@@ -942,15 +1013,15 @@
     }).join("") + '<div class="pipe-legend" style="margin:10px 6px 0">' + ORDER.map(function (s) {
       return '<span><span class="dot" style="background:' + STATUS[s].color + '"></span>' + STATUS[s].label + '</span>';
     }).join("") + '</div><p class="muted" style="font-size:13px;margin:8px 6px 0">Small numbers: treat differences between channels as a hint, not proof.</p>';
-    $("sources").addEventListener("click", function (e) { var b = e.target.closest(".src-row"); if (b) filterTo({ status: "", source: b.getAttribute("data-src") }); });
 
     // reasons
-    var lost = rows.filter(function (r) { return r.status === "lost"; });
+    var lost = base.filter(function (r) { return r.status === "lost"; });
     var tally = D.reasons.map(function (reason) {
       return { reason: reason, list: lost.filter(function (r) { return r.j.reason === reason; }) };
     }).sort(function (a, b) { return b.list.length - a.list.length; });
     var max = Math.max.apply(null, tally.map(function (t) { return t.list.length; }));
-    var leaningOf = function (reason) { return confirmList.filter(function (r) { return r.j.leaning === reason; }); };
+    var confirmIn = confirmList.filter(inScope);
+    var leaningOf = function (reason) { return confirmIn.filter(function (r) { return r.j.leaning === reason; }); };
     $("reasons").innerHTML = tally.map(function (t) {
       var lean = leaningOf(t.reason);
       return '<div class="reason" data-reason="' + esc(t.reason) + '"><div>' + esc(t.reason) + '</div>' +
@@ -959,18 +1030,20 @@
         '<div class="reason-ids">' + t.list.map(function (r) { return enqLink(r.id) + (r.j.unsure ? '*' : ''); }).join(", ") +
         (lean.length ? '<br><span class="muted">Not counted yet, still to confirm: ' + lean.map(function (r) { return enqLink(r.id); }).join(", ") + '</span>' : '') + '</div></div>';
     }).join("") + '<p class="muted" style="font-size:13px;margin:10px 6px 0">' + lost.length + ' families lost in total, each with a firm no in the notes. ' +
-      plural(confirmList.length, "family sounds", "families sound") + ' unhappy but never said no; they stay open on this week\'s calls until a counsellor confirms.</p>';
-    $("reasons").addEventListener("click", function (e) {
-      if (e.target.closest("a.ref")) return;
-      var b = e.target.closest(".reason"); if (b) filterTo({ status: "lost", reason: b.getAttribute("data-reason") });
-    });
+      plural(confirmIn.length, "family sounds", "families sound") + ' unhappy but never said no; they stay open on this week\'s calls until a counsellor confirms.</p>';
 
-    // duplicates
-    $("dups").innerHTML = D.duplicates.map(function (d) {
+    // duplicates (a pair shows when either family is in the chosen programme)
+    var dups = D.duplicates.filter(function (d) { return d.ids.some(function (id) { return inScope(byId[id]); }); });
+    $("dups").innerHTML = dups.length ? dups.map(function (d) {
       return '<div class="dup"><b>' + d.ids.map(enqLink).join(" and ") + '</b><div class="muted" style="margin:2px 0 6px">' + esc(d.why) + '</div>' +
         d.ids.map(function (id) { return id + ' ' + pill(byId[id].status) + ' <span class="muted">' + esc(byId[id].counsellor) + '</span>'; }).join("<br>") + '</div>';
-    }).join("");
-  })();
+    }).join("") : '<div class="empty">No possible duplicates in this programme.</div>';
+  }
+  $("sources").addEventListener("click", function (e) { var b = e.target.closest(".src-row"); if (b) filterTo({ status: "", source: b.getAttribute("data-src") }); });
+  $("reasons").addEventListener("click", function (e) {
+    if (e.target.closest("a.ref")) return;
+    var b = e.target.closest(".reason"); if (b) filterTo({ status: "lost", reason: b.getAttribute("data-reason") });
+  });
 
   // ---------- parent preview (English / Hindi) ----------
   var HI_MONTHS = ["जन", "फ़र", "मार्च", "अप्रै", "मई", "जून", "जुला", "अग", "सित", "अक्टू", "नव", "दिस"];
@@ -1106,7 +1179,8 @@
       el.hidden = el.getAttribute("data-for").split(" ").indexOf(state.role) < 0;
     });
     if (state.role === "parent") { renderParent(); return; }
-    renderHero(); renderWeek(); renderKpis(); renderCalls(); syncFilters(); renderTable();
+    renderProgs(); renderHero(); renderWeek(); renderKpis(); renderPipe(); renderCalls(); syncFilters(); renderTable(); renderInsights();
+    if (state.q) renderSearch();
   }
 
   // ---------- notes drawer ----------
