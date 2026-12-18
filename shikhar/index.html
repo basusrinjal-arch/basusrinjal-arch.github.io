@@ -318,6 +318,35 @@
   .modal-box li { counter-increment: s; display: flex; gap: 12px; margin-bottom: 12px; font-size: 14.5px; }
   .modal-box li::before { content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-weight: 800; display: grid; place-items: center; }
 
+  /* ---------- tour card, toast, tap-to-explain ---------- */
+  .tourcard { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--primary);
+              border-radius: 16px; padding: 10px 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .tc-ico { font-size: 22px; }
+  .tc-txt { flex: 1; min-width: 180px; font-size: 14.5px; }
+  .tc-x { border: none; background: none; font-size: 22px; cursor: pointer; color: var(--muted); width: 34px; height: 34px; border-radius: 10px; }
+  .tc-x:hover { background: var(--surface-2); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: #1f1b33; color: #fff; padding: 10px 14px; border-radius: 14px;
+           box-shadow: 0 10px 30px rgba(0,0,0,.3); display: flex; gap: 12px; align-items: center; z-index: 70; opacity: 0; pointer-events: none;
+           transition: opacity .2s, transform .2s; font-size: 14px; max-width: calc(100vw - 32px); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .toast .mini-btn { background: rgba(255,255,255,.16); color: #fff; border-color: transparent; }
+  @media (prefers-color-scheme: dark) { .toast { background: #3a3266; } }
+  @media (max-width: 720px) { .toast { bottom: 78px; } }
+  .tip { position: fixed; z-index: 80; max-width: 280px; background: #1f1b33; color: #fff; font-size: 13.5px; line-height: 1.45; padding: 9px 12px;
+         border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+  @media (prefers-color-scheme: dark) { .tip { background: #3a3266; } }
+  [data-tip] { cursor: help; }
+  .info { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; margin-left: 5px; vertical-align: 1px;
+          background: var(--primary-soft); color: var(--primary); font: 700 12px/1 Georgia, serif; font-style: italic; }
+  .tab.on .info { background: rgba(255,255,255,.25); color: inherit; }
+
+  /* ---------- readability: small labels no smaller than 13px ---------- */
+  .badge, .pill, .when, .rank, .n, .day .dw, .day .dc, .call-meta, .call-foot, .why-list, .kpi .sub, .prog-s, .tl-meta, .sres .m, .snone,
+  .reason-ids, .ring-lbl, .mini span, .viewas .lbl, .brand-sub, .demo, .chip, .p-next .k, .p-mini .k, .steps .d, .staff-check,
+  .count-note, .pipe-head, .pipe-legend, .src-stat, .mini-btn, .group h3 .tag, .group h3 .prog { font-size: 13px; }
+  th { font-size: 13px; letter-spacing: .03em; }
+  @media (max-width: 720px) { .bottomnav a { font-size: 13px; } }
+
   /* ---------- print: call sheet only ---------- */
   #print-sheet { display: none; }
   @media print {
@@ -367,6 +396,13 @@
 <main>
   <noscript><div class="problem"><b>JavaScript is switched off.</b> Open this file in Chrome or Edge with JavaScript allowed.</div></noscript>
   <div class="problem" id="problem" hidden></div>
+
+  <div class="tourcard" id="tourcard" hidden>
+    <span class="tc-ico" aria-hidden="true">👋</span>
+    <div class="tc-txt"><b>New here?</b> Take the one-minute tour to see how the app works. Tap any coloured badge to see what it means.</div>
+    <button class="btn primary" id="tour-go">Take the tour</button>
+    <button class="tc-x" id="tour-x" aria-label="Dismiss">&times;</button>
+  </div>
 
   <!-- ======== staff views (admissions head, counsellor) ======== -->
   <div class="chips progbar" id="progbar" data-for="head counsellor"></div>
@@ -502,6 +538,9 @@
     <div style="display:flex;justify-content:flex-end"><button class="btn primary" id="help-close">Got it</button></div>
   </div>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
 
 <div id="print-sheet"></div>
 
@@ -681,15 +720,32 @@
   // ---------- small renderers ----------
   function enqLink(id) { return '<a class="ref" data-enq="' + id + '">' + id + '</a>'; }
   function noteLink(nid) { var n = noteById[nid]; return '<a class="ref" data-enq="' + n.enquiry_id + '" data-note="' + nid + '">' + nid + '</a>'; }
-  function pill(s) { return '<span class="pill ' + STATUS[s].cls + '">' + STATUS[s].sym + ' ' + STATUS[s].label + '</span>'; }
+  // Plain-English meanings shown when a badge, status or ⓘ is tapped (or hovered).
+  var TIPS = {
+    live: "Live: not closed, and there is a note in the last 21 days or a promised date still to come.",
+    quiet: "Gone quiet: not closed, no note for over 21 days, and no promised date still to come.",
+    enrolled: "Enrolled: a note says enrolled, fees paid or admission done.",
+    lost: "Lost: a note says the family is not joining, joined somewhere else, or can't afford it.",
+    hot: "Hot: a strong lead (a visit, a good fee talk or a decision) booked in the next few days.",
+    overdue: "Overdue: a date was promised and has passed with no note since. Recent means promised in the last 14 days.",
+    confirm: "Not a firm no: the family sounded unhappy but never said no. The app keeps it open so a counsellor can call and decide.",
+    check: "Check: the notes don't settle this one. A person should confirm before acting.",
+    dup: "Possible duplicate: looks like the same family logged twice (same phone digits, similar name). A person should confirm.",
+    nr: "Not reached: every call after the first got no answer.",
+    win: "Win back: families who went quiet, most promising first. An upbeat note counts +3, a demo +2, never being reached −3, and older notes count a little less.",
+    calls: "Calls this week: families with a promised date in the next 7 days, plus families to confirm (not a firm no)."
+  };
+  function tipAttr(k, text) { return ' data-tip="' + k + '"' + (text ? ' data-tiptext="' + esc(text) + '"' : '') + ' title="' + esc(text || TIPS[k]) + '"'; }
+  function info(k) { return '<span class="info"' + tipAttr(k) + ' aria-label="What does this mean?">i</span>'; }
+  function pill(s) { return '<span class="pill ' + STATUS[s].cls + '"' + tipAttr(s) + '>' + STATUS[s].sym + ' ' + STATUS[s].label + '</span>'; }
   function badges(r) {
     var t = "";
-    if (r.hot) t += '<span class="badge b-hot">🔥 Hot</span>';
-    if (r.overdue) t += '<span class="badge b-over">⏰ Overdue</span>';
-    if (r.confirm) t += '<span class="badge b-check" title="' + esc(r.j.unsure) + '">❓ Not a firm no</span>';
-    else if (r.j.unsure) t += '<span class="badge b-check" title="' + esc(r.j.unsure) + '">⚠ Check</span>';
-    if (r.dup) t += '<span class="badge b-dup">👥 Possible duplicate</span>';
-    if (r.j.notReached) t += '<span class="badge b-nr">📵 Not reached</span>';
+    if (r.hot) t += '<span class="badge b-hot"' + tipAttr("hot") + '>🔥 Hot</span>';
+    if (r.overdue) t += '<span class="badge b-over"' + tipAttr("overdue") + '>⏰ Overdue</span>';
+    if (r.confirm) t += '<span class="badge b-check"' + tipAttr("confirm", TIPS.confirm + " " + r.j.unsure) + '>❓ Not a firm no</span>';
+    else if (r.j.unsure) t += '<span class="badge b-check"' + tipAttr("check", "Check: " + r.j.unsure) + '>⚠ Check</span>';
+    if (r.dup) t += '<span class="badge b-dup"' + tipAttr("dup") + '>👥 Possible duplicate</span>';
+    if (r.j.notReached) t += '<span class="badge b-nr"' + tipAttr("nr") + '>📵 Not reached</span>';
     return t;
   }
 
@@ -763,23 +819,23 @@
     var rec = over.filter(function (r) { return r.recent; }).length;
     var dueDone = due.filter(isDone).length;
     var k = [
-      { n: due.length, l: "Calls this week", s: dueDone ? dueDone + " done ✓ · " + (due.length - dueDone) + " to go" : fmt(today) + " to " + fmt(weekEnd),
+      { n: due.length, l: "Calls this week", tip: "calls", s: dueDone ? dueDone + " done ✓ · " + (due.length - dueDone) + " to go" : fmt(today) + " to " + fmt(weekEnd),
         ic: icon("phone", "var(--primary)", "var(--primary-soft)"), go: function () { setTab("due"); $("calls-card").scrollIntoView(); } },
-      { n: over.length, l: "Overdue follow-ups", s: rec + " recent, " + (over.length - rec) + " older", ic: icon("alert", "var(--lost)", "var(--lost-soft)"),
+      { n: over.length, l: "Overdue follow-ups", tip: "overdue", s: rec + " recent, " + (over.length - rec) + " older", ic: icon("alert", "var(--lost)", "var(--lost-soft)"),
         go: function () { setTab("over"); $("calls-card").scrollIntoView(); } },
-      { n: countIn(list, "live"), l: "Live enquiries", s: "still in play", ic: icon("spark", "var(--live)", "var(--live-soft)"),
+      { n: countIn(list, "live"), l: "Live enquiries", tip: "live", s: "still in play", ic: icon("spark", "var(--live)", "var(--live-soft)"),
         go: function () { filterTo({ status: "live" }); } }
     ];
     if (state.role === "head") {
-      k.push({ n: countIn(list, "enrolled"), l: "Enrolled", s: "since 1 August", ic: icon("check", "var(--enrolled)", "var(--enrolled-soft)"),
+      k.push({ n: countIn(list, "enrolled"), l: "Enrolled", tip: "enrolled", s: "since 1 August", ic: icon("check", "var(--enrolled)", "var(--enrolled-soft)"),
                go: function () { filterTo({ status: "enrolled" }); } });
     } else {
-      k.push({ n: countIn(list, "quiet"), l: "Gone quiet", s: "see the Win back list", ic: icon("moon", "var(--quiet)", "var(--quiet-soft)"),
+      k.push({ n: countIn(list, "quiet"), l: "Gone quiet", tip: "quiet", s: "see the Win back list", ic: icon("moon", "var(--quiet)", "var(--quiet-soft)"),
                go: function () { setTab("win"); $("calls-card").scrollIntoView(); } });
     }
     kpiActions = k;
     $("kpis").innerHTML = k.map(function (x, i) {
-      return '<button class="kpi" data-kpi="' + i + '">' + x.ic + '<div><div class="num">' + x.n + '</div><div class="lbl">' + esc(x.l) +
+      return '<button class="kpi" data-kpi="' + i + '">' + x.ic + '<div><div class="num">' + x.n + '</div><div class="lbl">' + esc(x.l) + (x.tip ? info(x.tip) : '') +
              '</div><div class="sub">' + esc(x.s) + '</div></div></button>';
     }).join("");
   }
@@ -851,6 +907,7 @@
     $("tab-over").classList.toggle("on", t === "over");
     $("tab-win").classList.toggle("on", t === "win");
     renderCalls();
+    saveView();
   }
   $("tab-due").onclick = function () { setTab("due"); };
   $("tab-over").onclick = function () { setTab("over"); };
@@ -889,7 +946,7 @@
     var due = dueList.filter(ok), over = overList.filter(ok), win = winList.filter(ok), conf = confirmList.filter(ok);
     $("tab-due").innerHTML = 'Due this week<span class="n">' + (due.length + conf.length) + '</span>';
     $("tab-over").innerHTML = 'Overdue<span class="n">' + over.length + '</span>';
-    $("tab-win").innerHTML = 'Win back<span class="n">' + win.length + '</span>';
+    $("tab-win").innerHTML = 'Win back' + info("win") + '<span class="n">' + win.length + '</span>';
     var h = "", note = "";
     if (state.tab === "due") {
       note = "Promised dates from " + fmt(today) + " to " + fmt(weekEnd) + ". Hot leads come first each day.";
@@ -925,6 +982,16 @@
   }
 
   function refreshAfterTick() { save("shikhar-demo-done", done); renderHero(); renderKpis(); renderCalls(); }
+
+  // A short confirmation at the bottom of the screen, with Undo after a tick.
+  var toastTimer = null;
+  function showToast(html, undoId) {
+    var t = $("toast");
+    t.innerHTML = '<span>' + html + '</span>' + (undoId ? '<button class="mini-btn" data-act="undo" data-id="' + undoId + '">Undo</button>' : '');
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 6000);
+  }
 
   // ---------- enquiries table ----------
   function renderChips() {
@@ -1150,6 +1217,7 @@
     h += '<div class="staff-check">Staff check (not shown to parents): built from ' + enqLink(r.id) + ', notes ' + r.notes.map(function (n) { return noteLink(n.note_id); }).join(", ") + '.' +
       (state.lang === "hi" ? ' Hindi text was written by Claude; ask a Hindi speaker to check it before real use.' : '') + '</div>';
     $("parent-view").innerHTML = h;
+    saveView();
   }
 
   // ---------- role switch ----------
@@ -1181,6 +1249,11 @@
     if (state.role === "parent") { renderParent(); return; }
     renderProgs(); renderHero(); renderWeek(); renderKpis(); renderPipe(); renderCalls(); syncFilters(); renderTable(); renderInsights();
     if (state.q) renderSearch();
+    saveView();
+  }
+  // Remember who you are viewing as, the programme, the family and the calls tab, so a refresh reopens the same view.
+  function saveView() {
+    save("shikhar-demo-view", { role: state.role, counsellor: state.counsellor, parentId: state.parentId, lang: state.lang, prog: state.prog, tab: state.tab });
   }
 
   // ---------- notes drawer ----------
@@ -1208,7 +1281,7 @@
            esc(n.counsellor) + ', ' + esc(n.centre) + '</div><div class="tl-text">' + esc(n.note) +
            (D.translations[n.note_id] ? '<div class="tl-tr">In plain English: ' + esc(D.translations[n.note_id]) + '</div>' : '') + '</div></li>';
     });
-    b += '</ul><p class="muted" style="font-size:12px">Phone (masked in the source): ' + esc(r.phone) + '</p>';
+    b += '</ul><p class="muted" style="font-size:13px">Phone (masked in the source): ' + esc(r.phone) + '</p>';
     $("drawer-body").innerHTML = b;
     document.body.classList.add("drawer-open");
     var t = highlightNote && $("tl-" + highlightNote);
@@ -1219,7 +1292,31 @@
 
   // ---------- help guide and larger text ----------
   function openHelp() { document.body.classList.add("modal-open"); $("help-close").focus(); }
-  function closeHelp() { document.body.classList.remove("modal-open"); save("shikhar-demo-help-seen", true); }
+  function closeHelp() {
+    if (!document.body.classList.contains("modal-open")) return;
+    document.body.classList.remove("modal-open"); hideTour();
+  }
+  // The tour is offered in a small card instead of a pop-up, so it never blocks the page.
+  function hideTour() { $("tourcard").hidden = true; save("shikhar-demo-help-seen", true); }
+  $("tour-go").onclick = function () { hideTour(); openHelp(); };
+  $("tour-x").onclick = hideTour;
+
+  // Tap a badge, status or ⓘ to see what it means. Runs first (capture), so the tap doesn't also open a card or switch a tab.
+  function hideTip() { $("tip").hidden = true; }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-tip]"), tip = $("tip");
+    if (!t) { hideTip(); return; }
+    e.stopPropagation(); e.preventDefault();
+    var txt = t.getAttribute("data-tiptext") || TIPS[t.getAttribute("data-tip")];
+    if (!txt) return;
+    tip.textContent = txt; tip.hidden = false;
+    var r = t.getBoundingClientRect(), w = Math.min(280, innerWidth - 16);
+    tip.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + "px";
+    tip.style.top = (r.bottom + 6) + "px";
+    var h = tip.offsetHeight;
+    if (r.bottom + 6 + h > innerHeight - 8) tip.style.top = Math.max(8, r.top - h - 6) + "px";
+  }, true);
+  window.addEventListener("scroll", hideTip, { passive: true });
   $("btn-help").onclick = openHelp;
   $("help-close").onclick = closeHelp;
   $("help").addEventListener("click", function (e) { if (e.target === $("help")) closeHelp(); });
@@ -1231,7 +1328,7 @@
   }
   $("btn-big").onclick = function () { setBig(!document.body.classList.contains("big")); };
   $("scrim").onclick = function () { closeDrawer(); closeHelp(); };
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeDrawer(); closeHelp(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeDrawer(); closeHelp(); hideTip(); } });
 
   // ---------- one click handler for links, ticks and cards ----------
   document.addEventListener("click", function (e) {
@@ -1245,8 +1342,18 @@
       var a = act.getAttribute("data-act"), id = act.getAttribute("data-id");
       if (a === "mark") state.marking = id;
       else if (a === "cancel") state.marking = "";
-      else if (a === "outcome") { done[id] = { o: OUTCOMES[+act.getAttribute("data-o")], at: today }; state.marking = ""; }
-      else if (a === "undo") { delete done[id]; }
+      else if (a === "outcome") {
+        done[id] = { o: OUTCOMES[+act.getAttribute("data-o")], at: today }; state.marking = "";
+        refreshAfterTick();
+        showToast("✓ <b>" + esc(byId[id].student) + "</b> marked done: " + esc(done[id].o), id);
+        return;
+      }
+      else if (a === "undo") {
+        delete done[id];
+        refreshAfterTick();
+        showToast("Tick removed for <b>" + esc(byId[id].student) + "</b>");
+        return;
+      }
       refreshAfterTick();
       return;
     }
@@ -1336,8 +1443,22 @@
 
   // ---------- first render ----------
   if (load("shikhar-demo-big", false)) setBig(true);
+  var saved = load("shikhar-demo-view", null);
+  if (saved) {
+    if (["head", "counsellor", "parent"].indexOf(saved.role) >= 0) state.role = saved.role;
+    if (names.indexOf(saved.counsellor) >= 0) state.counsellor = saved.counsellor;
+    if (byId[saved.parentId]) state.parentId = saved.parentId;
+    if (saved.lang === "en" || saved.lang === "hi") state.lang = saved.lang;
+    if (saved.prog === "" || PROGS.indexOf(saved.prog) >= 0) state.prog = saved.prog;
+    if (["due", "over", "win"].indexOf(saved.tab) >= 0) state.tab = saved.tab;
+  }
+  [].forEach.call($("roles").children, function (b) { b.classList.toggle("on", b.getAttribute("data-role") === state.role); });
+  $("pick-counsellor").hidden = state.role !== "counsellor"; $("pick-counsellor").value = state.counsellor;
+  $("pick-parent").hidden = state.role !== "parent"; $("pick-parent").value = state.parentId;
+  [].forEach.call($("lang").children, function (x) { x.classList.toggle("on", x.getAttribute("data-lang") === state.lang); });
+  ["due", "over", "win"].forEach(function (t) { $("tab-" + t).classList.toggle("on", t === state.tab); });
   renderAll();
-  if (!load("shikhar-demo-help-seen", false)) openHelp();
+  $("tourcard").hidden = !!load("shikhar-demo-help-seen", false);
   window.PIPELINE = { rows: rows, due: dueList, overdue: overList, win: winList, state: state, setRole: setRole, done: done };
 })();
 </script>
