@@ -52,7 +52,17 @@
   .appbar select { border: none; border-radius: 10px; padding: 7px 10px; background: rgba(255,255,255,.95); color: #2a1f5c; font-weight: 600; max-width: 260px; }
   .iconbtn { border: none; width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.16); color: #fff; cursor: pointer; font-weight: 800; font-size: 14px; flex: none; }
   .iconbtn:hover, .iconbtn.on { background: #fff; color: #4a22c9; }
-  .search { position: relative; flex: 0 1 280px; min-width: 190px; }
+  .searchwrap { position: relative; flex: 0 1 280px; min-width: 190px; }
+  .search { position: relative; display: block; }
+  .sresults { position: absolute; top: calc(100% + 6px); left: 0; right: 0; min-width: 300px; background: var(--surface); color: var(--ink);
+              border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 40px rgba(20,10,50,.25); padding: 6px; z-index: 45; max-height: 60vh; overflow-y: auto; }
+  .sres { display: flex; gap: 10px; align-items: center; width: 100%; padding: 7px 8px; border: none; background: none; border-radius: 10px; cursor: pointer; text-align: left; color: var(--ink); }
+  .sres:hover, .sres:focus-visible { background: var(--primary-soft); }
+  .sres .avatar { width: 30px; height: 30px; font-size: 12px; }
+  .sres .m, .snone { font-size: 12px; color: var(--muted); }
+  .snone { padding: 10px; }
+  .sall { display: block; width: 100%; margin-top: 4px; padding: 8px; border: none; border-top: 1px solid var(--line); background: none; color: var(--primary); font-weight: 700; cursor: pointer; border-radius: 0 0 10px 10px; }
+  .sall:hover { background: var(--primary-soft); }
   .search input { width: 100%; padding: 8px 12px 8px 34px; border-radius: 12px; border: none; background: rgba(255,255,255,.16); color: #fff; outline: none; }
   .search input::placeholder { color: rgba(255,255,255,.75); }
   .search input:focus { background: rgba(255,255,255,.26); }
@@ -260,7 +270,7 @@
     .bottomnav a { flex: 1; text-align: center; font-size: 11.5px; font-weight: 700; color: var(--muted); text-decoration: none; padding: 4px 0; }
     .bottomnav a svg { display: block; margin: 0 auto 2px; }
     .bottomnav a:hover { color: var(--primary); }
-    .search { flex-basis: 100%; }
+    .searchwrap { flex-basis: 100%; }
   }
 
   /* ---------- notes drawer ---------- */
@@ -328,10 +338,13 @@
       <select id="pick-counsellor" aria-label="Choose counsellor" hidden></select>
       <select id="pick-parent" aria-label="Choose family" hidden></select>
     </div>
-    <label class="search" data-for="head counsellor">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Search student, parent or id" aria-label="Search">
-    </label>
+    <div class="searchwrap" data-for="head counsellor">
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search student, parent or id" aria-label="Search" autocomplete="off">
+      </label>
+      <div class="sresults" id="sresults" hidden></div>
+    </div>
     <button class="iconbtn" id="btn-big" title="Larger text" aria-label="Larger text" aria-pressed="false">A+</button>
     <button class="iconbtn" id="btn-help" title="How to use this app" aria-label="How to use this app">?</button>
   </div>
@@ -883,6 +896,7 @@
     $("table-title").textContent = state.role === "counsellor" ? "My enquiries" : "All enquiries";
     var base = scoped();
     var list = base.filter(function (r) {
+      if (state.q) return matchesSearch(r);   // a search looks across every enquiry, whatever the status chip says
       if (state.status === "action") { if (r.status !== "live" && r.status !== "quiet") return false; }
       else if (state.status === "decided") { if (r.status !== "enrolled" && r.status !== "lost") return false; }
       else if (state.status && r.status !== state.status) return false;
@@ -892,7 +906,8 @@
       if (state.reason && r.j.reason !== state.reason) return false;
       return matchesSearch(r);
     });
-    $("f-count").textContent = list.length + " of " + base.length + " shown";
+    $("f-count").textContent = state.q ? plural(list.length, "match", "matches") + ' for "' + state.q + '" across all ' + base.length + " enquiries"
+                                       : list.length + " of " + base.length + " shown";
     var h = '<thead><tr><th>Student</th><th>Status</th>' + (state.role === "head" ? '<th>Counsellor</th>' : '') +
             '<th>Course</th><th>Last note</th><th>What the notes say</th><th>Notes</th></tr></thead><tbody>';
     list.forEach(function (r) {
@@ -1076,7 +1091,7 @@
 
   function setRole(role) {
     state.role = role; state.marking = "";
-    state.q = ""; $("q").value = "";
+    state.q = ""; $("q").value = ""; $("sresults").hidden = true;
     state.status = "action"; state.centre = state.course = state.source = state.reason = ""; state.callsWho = ""; $("f-counsellor").value = "";
     [].forEach.call($("roles").children, function (b) { b.classList.toggle("on", b.getAttribute("data-role") === role); });
     $("pick-counsellor").hidden = role !== "counsellor";
@@ -1146,6 +1161,10 @@
 
   // ---------- one click handler for links, ticks and cards ----------
   document.addEventListener("click", function (e) {
+    var sr = e.target.closest("[data-sres]");
+    if (sr) { $("sresults").hidden = true; openEnquiry(sr.getAttribute("data-sres")); return; }
+    if (e.target.closest("#sall")) { $("sresults").hidden = true; $("table-card").scrollIntoView(); return; }
+    if (!e.target.closest(".searchwrap")) $("sresults").hidden = true;
     var act = e.target.closest("[data-act]");
     if (act) {
       e.stopPropagation();
@@ -1165,7 +1184,25 @@
   });
 
   // ---------- search ----------
-  $("q").addEventListener("input", function () { state.q = this.value.trim(); renderCalls(); renderTable(); });
+  // Results show straight under the box, across every enquiry; the calls and the table below filter too.
+  function renderSearch() {
+    var box = $("sresults");
+    if (!state.q) { box.hidden = true; return; }
+    var list = scoped().filter(matchesSearch);
+    box.innerHTML = list.length
+      ? list.slice(0, 8).map(function (r) {
+          return '<button class="sres" data-sres="' + r.id + '">' + avatar(r.student) + '<div style="flex:1;min-width:0"><b>' + esc(r.student) + '</b>' +
+                 '<div class="m">' + r.id + ' · parent ' + esc(r.parent) + ' · ' + esc(r.course) + '</div></div>' + pill(r.status) + '</button>';
+        }).join("") + '<button class="sall" id="sall">' + (list.length > 8 ? 'Show all ' + list.length + ' in the table ↓' : 'Show in the table ↓') + '</button>'
+      : '<div class="snone">No student, parent or enquiry id matches "' + esc(state.q) + '".</div>';
+    box.hidden = false;
+  }
+  $("q").addEventListener("input", function () { state.q = this.value.trim(); renderSearch(); renderCalls(); renderTable(); });
+  $("q").addEventListener("focus", renderSearch);
+  $("q").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { $("sresults").hidden = true; $("table-card").scrollIntoView(); }
+    if (e.key === "Escape") { $("sresults").hidden = true; }
+  });
 
   // ---------- CSV download and print (follow the current view and counsellor filter) ----------
   function callLists() {
