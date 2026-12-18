@@ -164,6 +164,21 @@
   .mini-btn { border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 3px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
   .mini-btn:hover { border-color: var(--primary); }
   .mini-btn.go { background: var(--enrolled-soft); color: var(--enrolled); border-color: transparent; }
+  .ticknote { width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: 14px; }
+  .ticknote:focus { outline: none; border-color: var(--primary); }
+  .talk { font-size: 13px; margin-top: 7px; background: var(--primary-soft); border-radius: 10px; padding: 6px 9px; color: var(--ink); }
+  .talk-list { margin: 6px 0 0; padding-left: 18px; }
+  .talk-list li { margin-bottom: 3px; }
+  .b-new { background: var(--live-soft); color: var(--live); }
+  .scroll { overflow-x: auto; }
+  .wk-chart { display: grid; gap: 6px; align-items: end; min-width: 680px; }
+  .wk { display: flex; flex-direction: column; justify-content: flex-end; border-radius: 8px; padding: 4px 2px 2px; }
+  .wk:hover { background: var(--primary-soft); }
+  .wk.diwali { background: rgba(245,158,11,.12); }
+  .wk-tag { font-size: 13px; color: var(--quiet); text-align: center; font-weight: 700; min-height: 18px; }
+  .wk-bars { display: flex; align-items: flex-end; gap: 2px; height: 140px; }
+  .wk-bars span { flex: 1; border-radius: 3px 3px 0 0; }
+  .wk-l { font-size: 13px; color: var(--muted); text-align: center; margin-top: 4px; white-space: nowrap; }
 
   .badge { display: inline-block; border-radius: 8px; padding: 1px 8px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
   .b-hot { background: var(--hot-soft); color: var(--hot); }
@@ -444,6 +459,7 @@
   <div class="problem" id="problem" hidden></div>
 
   <!-- ======== staff views (admissions head, counsellor) ======== -->
+  <div class="chips progbar" id="centrebar" data-for="head"></div>
   <div class="chips progbar" id="progbar" data-for="head counsellor"></div>
   <section class="hero" id="hero" data-for="head counsellor"></section>
   <div class="week" id="week" data-for="head counsellor"></div>
@@ -471,6 +487,7 @@
       <div class="actions">
         <label class="muted" style="font-size:14px" data-for="head">Counsellor <select class="sel" id="f-counsellor"></select></label>
         <button class="btn" id="btn-print">Print call sheet</button>
+        <button class="btn" id="btn-newnotes" title="Your ticks and notes, in the same columns as enquiry_notes.csv, ready to paste into the shared sheet">Download new notes</button>
         <button class="btn primary" id="btn-csv">Download call list</button>
       </div>
     </div>
@@ -489,10 +506,14 @@
         <h2 id="table-title">All enquiries</h2>
         <p>Status is decided from all of an enquiry's notes. Tap a row to see them.</p>
       </div>
+      <div class="actions">
+        <label class="btn" for="loadnotes" title="Pick an updated enquiry_notes.csv. New notes are added and those families are marked Needs review. Statuses are not changed. Loaded notes stay until you reload the page.">Load newer notes (CSV)</label>
+        <input type="file" id="loadnotes" accept=".csv,text/csv" hidden>
+      </div>
     </div>
     <div class="chips" id="chips"></div>
     <div class="filters">
-      <label data-for="head">Centre <select class="sel" id="f-centre"></select></label>
+      <label data-for="none">Centre <select class="sel" id="f-centre"></select></label>
       <label>Course <select class="sel" id="f-course"></select></label>
       <label>Source <select class="sel" id="f-source"></select></label>
       <label>Reason <select class="sel" id="f-reason"></select></label>
@@ -503,6 +524,11 @@
   </section>
 
   <div id="insights" data-for="head" style="scroll-margin-top:140px">
+    <section class="card">
+      <div class="card-head"><div><h2>Enquiries over time</h2>
+        <p>New enquiries, enrolments and families lost each week, dated by the note that recorded them. Tap a week to see which families.</p></div></div>
+      <div id="weeks"></div>
+    </section>
     <section class="card">
       <div class="card-head"><div><h2>Where enquiries come from</h2>
         <p>Taken from each enquiry's first note. Tap a row to see those families. This compares channels, not people.</p></div></div>
@@ -552,6 +578,7 @@
 
 <nav class="bottomnav" data-for="head counsellor">
   <a href="#hero"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today</a>
+  <a href="#prog-card"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Programmes</a>
   <a href="#calls-card"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Calls</a>
   <a href="#table-card"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Enquiries</a>
   <a href="#insights" data-for="head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</a>
@@ -675,6 +702,27 @@
   function findNote(notes, re) { for (var i = 0; i < notes.length; i++) if (re.test(notes[i].note)) return notes[i]; return null; }
   function findLastNote(notes, re) { for (var i = notes.length - 1; i >= 0; i--) if (re.test(notes[i].note)) return notes[i]; return null; }
 
+  // Talking points for staff before a call, each taken from a note (shown to staff only, never to parents). Most useful first.
+  var TALK = [
+    [/salary on the 1st/i, "Father plans to pay after his salary on the 1st (1 Dec): confirm the date."],
+    [/instalment/i, "They asked about instalments: explain the instalment plan."],
+    [/comparing with one other institute|compare options/i, "They're comparing institutes: ask what matters most to them."],
+    [/fees? (are )?too high|fee is the issue|discount/i, "Fees are the worry: talk through instalments rather than discounts."],
+    [/after diwali/i, "They wanted to decide after Diwali, which has now passed: ask if they're ready."],
+    [/decide nahi kiya|still deciding/i, "Still deciding: ask what's holding them back."],
+    [/hostel/i, "They asked about hostel options: have the details ready."],
+    [/test series/i, "They asked about the test series: mention how it works."],
+    [/physics teacher/i, "The student liked the physics teacher at the demo: worth mentioning."],
+    [/scholarship test/i, "They asked about the scholarship test: explain how it works."],
+    [/batch size/i, "Batch size was a concern: be ready to explain class sizes."]
+  ];
+  function talk(r) {
+    var out = [];
+    TALK.forEach(function (x) { if (out.length < 3) { var n = findLastNote(r.notes, x[0]); if (n) out.push({ t: x[1], n: n.note_id }); } });
+    if (r.j.notReached && out.length < 3) out.push({ t: "Hard to reach: try a different time of day, or send a WhatsApp first." });
+    return out;
+  }
+
   // Programme groups, read from the course name: JEE one/two-year, NEET one/two-year, Foundation, and everything else.
   var PROGS = ["JEE", "NEET", "Foundation", "Others"];
   function progOf(course) {
@@ -746,11 +794,16 @@
   var winList = rows.filter(function (r) { return r.win; }).sort(function (a, b) { return b.win.score - a.win.score; });
 
   // ---------- state and scope ----------
-  var state = { role: "head", counsellor: D.counsellors[0].counsellor, parentId: "E025", lang: "en", prog: "",
+  var state = { role: "head", counsellor: D.counsellors[0].counsellor, parentId: "E025", lang: "en", prog: "", site: "",
                 q: "", status: "action", centre: "", course: "", source: "", reason: "", tab: "due", callsWho: "", marking: "" };
   var done = load("shikhar-demo-done", {});
   function isDone(r) { return !!done[r.id]; }
-  function inRole(r) { return state.role !== "counsellor" || r.counsellor === state.counsellor; }
+  // Who you are and, for the admissions head, which centre (the centre switch). Programme filtering comes on top.
+  var CENTRES = D.counsellors.map(function (c) { return c.centre; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
+  function inRole(r) {
+    if (state.role === "counsellor") return r.counsellor === state.counsellor;
+    return state.role !== "head" || !state.site || r.centre === state.site;
+  }
   function inScope(r) { return inRole(r) && (!state.prog || r.prog === state.prog); }
   var OTHER_COURSES = rows.filter(function (r) { return r.prog === "Others"; }).map(function (r) { return r.course; })
                           .filter(function (c, i, a) { return a.indexOf(c) === i; });
@@ -768,7 +821,7 @@
 
   // ---------- small renderers ----------
   function enqLink(id) { return '<a class="ref" data-enq="' + id + '">' + id + '</a>'; }
-  function noteLink(nid) { var n = noteById[nid]; return '<a class="ref" data-enq="' + n.enquiry_id + '" data-note="' + nid + '">' + nid + '</a>'; }
+  function noteLink(nid) { var n = noteById[nid]; return '<a class="ref" data-enq="' + esc(n.enquiry_id) + '" data-note="' + esc(nid) + '">' + esc(nid) + '</a>'; }
   // Plain-English meanings shown when a badge, status or ⓘ is tapped (or hovered).
   var TIPS = {
     live: "Live: not closed, and there is a note in the last 21 days or a promised date still to come.",
@@ -795,6 +848,8 @@
     else if (r.j.unsure) t += '<span class="badge b-check"' + tipAttr("check", "Check: " + r.j.unsure) + '>⚠ Check</span>';
     if (r.dup) t += '<span class="badge b-dup"' + tipAttr("dup") + '>👥 Possible duplicate</span>';
     if (r.j.notReached) t += '<span class="badge b-nr"' + tipAttr("nr") + '>📵 Not reached</span>';
+    if (r.review) t += '<span class="badge b-new"' + tipAttr("review", "Needs review: new notes have arrived since this status was decided (" + r.review.join(", ") +
+                       "). The app has not changed the status: a person should read them and decide.") + '>🆕 Needs review</span>';
     return t;
   }
 
@@ -808,6 +863,7 @@
     var isHead = state.role === "head";
     var name = isHead ? HEAD_NAME : firstName(state.counsellor);
     var sub = fmtLong(today) + " · " + (isHead ? "Head of admissions" : "Counsellor, " + esc(centreOf[state.counsellor] || "")) +
+              (state.role === "head" && state.site ? " · <b>" + esc(state.site) + " centre</b>" : "") +
               (state.prog ? " · <b>" + esc(progLabel(state.prog)) + " only</b>" : "");
     var t;
     if (due.length) {
@@ -913,6 +969,10 @@
 
   // ---------- programme switch and "By programme" panel ----------
   function renderProgs() {
+    $("centrebar").innerHTML = '<span class="lbl">Centre</span>' + [["", "All centres"]].concat(CENTRES.map(function (c) { return [c, c]; })).map(function (x) {
+      var n = x[0] ? rows.filter(function (r) { return r.centre === x[0]; }).length : rows.length;
+      return '<button class="chipbtn' + (state.site === x[0] ? ' on' : '') + '" data-site="' + esc(x[0]) + '">' + esc(x[1]) + '<span class="c">' + n + '</span></button>';
+    }).join("");
     var mine = rows.filter(inRole);
     $("progbar").innerHTML = '<span class="lbl">Programme</span>' +
       [["", "All"]].concat(PROGS.map(function (p) { return [p, p === "Others" ? progLabel(p) : p === "Foundation" ? "Foundation (9 & 10)" : p]; })).map(function (x) {
@@ -943,6 +1003,12 @@
     renderAll();
   }
   $("progbar").addEventListener("click", function (e) { var b = e.target.closest("[data-prog]"); if (b) setProg(b.getAttribute("data-prog")); });
+  $("centrebar").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-site]"); if (!b) return;
+    var c = b.getAttribute("data-site");
+    state.site = (state.site === c && c) ? "" : c; state.marking = ""; state.callsWho = ""; $("f-counsellor").value = "";
+    renderAll();
+  });
   $("progs").addEventListener("click", function (e) { var b = e.target.closest("[data-prog]"); if (b) setProg(b.getAttribute("data-prog")); });
 
   // ---------- calls this week ----------
@@ -965,10 +1031,12 @@
   function markRow(r) {
     if (isDone(r)) {
       return '<div class="markrow"><span class="badge b-done">✓ Done: ' + esc(done[r.id].o) + '</span>' +
+             (done[r.id].n ? '<span class="muted" style="font-size:13px">"' + esc(done[r.id].n) + '"</span>' : '') +
              '<button class="mini-btn" data-act="undo" data-id="' + r.id + '">Undo</button></div>';
     }
     if (state.marking === r.id) {
-      return '<div class="markrow"><span class="muted" style="font-size:12.5px">What happened?</span>' +
+      return '<div class="markrow"><input class="ticknote" id="tick-note-' + r.id + '" type="text" maxlength="200" placeholder="Add a short note (optional), e.g. Father will pay on 1 Dec"' +
+             ' aria-label="Note about the call with ' + esc(r.parent) + '"><span class="muted" style="font-size:13px;width:100%">What happened?</span>' +
              OUTCOMES.map(function (o, i) { return '<button class="mini-btn" data-act="outcome" data-id="' + r.id + '" data-o="' + i + '">' + esc(o) + '</button>'; }).join("") +
              '<button class="mini-btn" data-act="cancel">Cancel</button></div>';
     }
@@ -986,6 +1054,7 @@
       '<div class="call-top">' + avatar(r.student) + '<div><div class="call-name">' + esc(r.student) + '</div>' +
       '<div class="call-meta">' + r.id + ' · ' + esc(r.course) + (state.role === "head" ? ' · ' + esc(r.counsellor) : '') + '</div></div>' + chip + '</div>' +
       '<div class="call-why">' + esc(r.hot ? r.j.hot : r.j.summary) + '</div>' + whyList +
+      (function () { var tp = talk(r)[0]; return tp ? '<div class="talk">💬 ' + esc(tp.t) + (tp.n ? ' (' + noteLink(tp.n) + ')' : '') + '</div>' : ''; })() +
       '<div class="call-foot">' + badges(r) + '<span class="refs">' + r.j.basis.map(noteLink).join(" ") + '</span></div>' + markRow(r) + '</div>';
   }
   function grid(list, mode) { return '<div class="calls">' + list.map(function (r) { return card(r, mode); }).join("") + '</div>'; }
@@ -1030,7 +1099,30 @@
     $("calls").innerHTML = h || '<div class="empty">Nothing here 🎉</div>';
   }
 
-  function refreshAfterTick() { save("shikhar-demo-done", done); renderHero(); renderKpis(); renderCalls(); }
+  function refreshAfterTick() { save("shikhar-demo-done", done); renderHero(); renderKpis(); renderCalls(); renderNewNotesBtn(); }
+
+  // Ticks (with their short notes) as new rows in the same columns as enquiry_notes.csv, ready to paste into the shared sheet.
+  function myTicks() { return rows.filter(function (r) { return isDone(r) && inRole(r); }); }
+  function renderNewNotesBtn() {
+    var n = myTicks().length, b = $("btn-newnotes");
+    b.textContent = "Download new notes (" + n + ")"; b.disabled = !n; b.style.opacity = n ? "" : ".5";
+  }
+  $("btn-newnotes").onclick = function () {
+    var list = myTicks(); if (!list.length) return;
+    var lines = [["note_id", "enquiry_id", "date", "counsellor", "centre", "student", "parent", "phone", "course", "note"]];
+    list.forEach(function (r) {
+      var d = done[r.id];
+      lines.push(["NEW-" + r.id, r.id, d.at || today, r.counsellor, r.centre, r.student, r.parent, r.phone, r.course,
+                  "Call outcome: " + d.o + "." + (d.n ? " " + d.n : "")]);
+    });
+    var text = lines.map(function (l) { return l.map(csvCell).join(","); }).join("\r\n");
+    var blob = new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "shikhar-new-notes-" + today + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    showToast("Downloaded " + plural(list.length, "new note", "new notes") + ". Paste them into the shared sheet, then give each a proper note id.");
+  };
 
   // A short confirmation at the bottom of the screen, with Undo after a tick.
   var toastTimer = null;
@@ -1054,6 +1146,8 @@
       ["decided", "Decided", countIn(list, "enrolled") + countIn(list, "lost")],
       ["", "All", list.length]
     ];
+    var nReview = list.filter(function (r) { return r.review; }).length;
+    if (nReview) chips.unshift(["review", "🆕 Needs review", nReview]);
     $("chips").innerHTML = chips.map(function (c) {
       return '<button class="chipbtn' + (state.status === c[0] ? ' on' : '') + '" data-st="' + c[0] + '">' + c[1] + '<span class="c">' + c[2] + '</span></button>';
     }).join("");
@@ -1083,7 +1177,8 @@
     var base = scoped();
     var list = base.filter(function (r) {
       if (state.q) return matchesSearch(r);   // a search looks across every enquiry, whatever the status chip says
-      if (state.status === "action") { if (r.status !== "live" && r.status !== "quiet") return false; }
+      if (state.status === "review") { if (!r.review) return false; }
+      else if (state.status === "action") { if (r.status !== "live" && r.status !== "quiet") return false; }
       else if (state.status === "decided") { if (r.status !== "enrolled" && r.status !== "lost") return false; }
       else if (state.status && r.status !== state.status) return false;
       if (state.centre && r.centre !== state.centre) return false;
@@ -1110,8 +1205,38 @@
   }
 
   // ---------- insights (admissions head; they follow the programme switch) ----------
+  function weekStart(d) { return addDays(d, -((toDate(d).getUTCDay() + 6) % 7)); }   // the Monday of that week
+  function closingDate(r) { var b = r.j.basis; return b.length ? noteById[b[b.length - 1]].date : r.lastDate; }
+  function renderWeeks(base) {
+    var firstDate = D.notes.reduce(function (m, n) { return n.date < m ? n.date : m; }, today);
+    var weeks = [];
+    for (var w = weekStart(firstDate); w <= weekStart(today); w = addDays(w, 7)) weeks.push({ w: w, nw: [], en: [], lo: [] });
+    var at = {}; weeks.forEach(function (x) { at[x.w] = x; });
+    base.forEach(function (r) {
+      var a = at[weekStart(r.notes[0].date)]; if (a) a.nw.push(r.id);
+      if (r.status === "enrolled" || r.status === "lost") { var c = at[weekStart(closingDate(r))]; if (c) (r.status === "enrolled" ? c.en : c.lo).push(r.id); }
+    });
+    var max = Math.max.apply(null, weeks.map(function (x) { return Math.max(x.nw.length, x.en.length, x.lo.length); }).concat([1]));
+    var diwaliWeek = weekStart(D.diwali);
+    var h = '<div class="scroll"><div class="wk-chart" style="grid-template-columns:repeat(' + weeks.length + ',minmax(0,1fr))">' + weeks.map(function (x) {
+      var tip = "Week of " + fmt(x.w) + (x.w === diwaliWeek ? " (Diwali)" : "") + ": " +
+        x.nw.length + " new" + (x.nw.length ? " (" + x.nw.join(", ") + ")" : "") + "; " +
+        x.en.length + " enrolled" + (x.en.length ? " (" + x.en.join(", ") + ")" : "") + "; " +
+        x.lo.length + " lost" + (x.lo.length ? " (" + x.lo.join(", ") + ")" : "") + ".";
+      var bar = function (n, col) { return '<span style="height:' + (100 * n / max) + '%;background:' + col + '"></span>'; };
+      return '<div class="wk' + (x.w === diwaliWeek ? ' diwali' : '') + '"' + tipAttr("week", tip) + '><div class="wk-tag">' + (x.w === diwaliWeek ? 'Diwali' : '') + '</div>' +
+        '<div class="wk-bars">' + bar(x.nw.length, "var(--primary)") + bar(x.en.length, "var(--enrolled)") + bar(x.lo.length, "var(--lost)") + '</div>' +
+        '<div class="wk-l">' + fmt(x.w) + '</div></div>';
+    }).join("") + '</div></div>';
+    h += '<div class="pipe-legend" style="margin:10px 6px 0"><span><span class="dot" style="background:var(--primary)"></span>New enquiries</span>' +
+         '<span><span class="dot" style="background:var(--enrolled)"></span>Enrolled</span><span><span class="dot" style="background:var(--lost)"></span>Lost</span>' +
+         '<span class="muted">Weeks start on Monday · the week of ' + fmt(today) + ' is still in progress</span></div>';
+    $("weeks").innerHTML = h;
+  }
+
   function renderInsights() {
     var base = scoped();
+    renderWeeks(base);
     // sources
     var maxN = 0;
     var srcRows = SOURCES.map(function (s) {
@@ -1322,14 +1447,14 @@
       el.hidden = el.getAttribute("data-for").split(" ").indexOf(state.role) < 0;
     });
     if (state.role === "parent") { renderParent(); return; }
-    renderProgs(); renderHero(); renderWeek(); renderKpis(); renderPipe(); renderCalls(); syncFilters(); renderTable(); renderInsights();
+    renderProgs(); renderHero(); renderWeek(); renderKpis(); renderPipe(); renderCalls(); syncFilters(); renderTable(); renderInsights(); renderNewNotesBtn();
     if (state.q) renderSearch();
     saveView();
   }
   // Remember who you are viewing as, the programme, the family and the calls tab, so a refresh reopens the same view.
   function saveView() {
     updateWho();
-    save("shikhar-demo-view", { role: state.role, counsellor: state.counsellor, parentId: state.parentId, lang: state.lang, prog: state.prog, tab: state.tab });
+    save("shikhar-demo-view", { role: state.role, counsellor: state.counsellor, parentId: state.parentId, lang: state.lang, prog: state.prog, site: state.site, tab: state.tab });
   }
 
   // ---------- notes drawer ----------
@@ -1346,14 +1471,18 @@
     if (r.hot) b += '<p><b>Why it is hot:</b> ' + esc(r.j.hot) + '</p>';
     if (r.win) b += '<p><b>Win back rank #' + (winList.indexOf(r) + 1) + ' of ' + winList.length + ':</b> ' +
                     r.win.why.map(function (w) { return esc(w.t) + (w.n ? ' (' + noteLink(w.n) + ')' : ''); }).join(" · ") + '</p>';
-    if (isDone(r)) b += '<p><b>✓ Marked done in this browser:</b> ' + esc(done[r.id].o) + '</p>';
+    if (isDone(r)) b += '<p><b>✓ Marked done in this browser:</b> ' + esc(done[r.id].o) + (done[r.id].n ? ' · "' + esc(done[r.id].n) + '"' : '') + '</p>';
     b += '<p>Source: <b>' + esc(r.source) + '</b> (from ' + noteLink(r.sourceNote) + '). Based on ' + r.j.basis.map(noteLink).join(", ") + ' (highlighted below).</p></div>';
+    var tps = (r.status === "live" || r.status === "quiet") ? talk(r) : [];
+    if (tps.length) b += '<div class="talk" style="margin-top:10px;font-size:14px"><b>💬 Talking points before you call</b> (staff only)<ul class="talk-list">' +
+      tps.map(function (tp) { return '<li>' + esc(tp.t) + (tp.n ? ' (' + noteLink(tp.n) + ')' : '') + '</li>'; }).join("") + '</ul></div>';
     if (r.confirm) b += '<div class="warnbox"><b>❓ Not a firm no.</b> The app has kept this family open and put it on this week\'s calls. ' + esc(r.j.unsure) + '</div>';
     else if (r.j.unsure) b += '<div class="warnbox"><b>⚠ Check:</b> ' + esc(r.j.unsure) + '</div>';
     if (r.dup) b += '<div class="warnbox"><b>👥 Possible duplicate</b> of ' + r.dup.ids.filter(function (x) { return x !== r.id; }).map(enqLink).join(", ") + '. ' + esc(r.dup.why) + '</div>';
     b += '<h4 style="margin:18px 0 0">All ' + r.notes.length + ' notes, oldest first</h4><ul class="timeline">';
     r.notes.forEach(function (n) {
-      b += '<li id="tl-' + n.note_id + '"' + (hl[n.note_id] ? ' class="hl"' : '') + '><div class="tl-meta">' + n.note_id + ' · ' + fmt(n.date, true) + ' · ' +
+      b += '<li id="tl-' + esc(n.note_id) + '"' + (hl[n.note_id] ? ' class="hl"' : '') + '><div class="tl-meta">' + (n.isNew ? '<span class="badge b-new">🆕 New</span> ' : '') +
+           esc(n.note_id) + ' · ' + fmt(n.date, true) + ' · ' +
            esc(n.counsellor) + ', ' + esc(n.centre) + '</div><div class="tl-text">' + esc(n.note) +
            (D.translations[n.note_id] ? '<div class="tl-tr">In plain English: ' + esc(D.translations[n.note_id]) + '</div>' : '') + '</div></li>';
     });
@@ -1430,9 +1559,10 @@
       if (a === "mark") state.marking = id;
       else if (a === "cancel") state.marking = "";
       else if (a === "outcome") {
-        done[id] = { o: OUTCOMES[+act.getAttribute("data-o")], at: today }; state.marking = "";
+        var noteBox = $("tick-note-" + id);
+        done[id] = { o: OUTCOMES[+act.getAttribute("data-o")], at: today, n: noteBox ? noteBox.value.trim() : "" }; state.marking = "";
         refreshAfterTick();
-        showToast("✓ <b>" + esc(byId[id].student) + "</b> marked done: " + esc(done[id].o), id);
+        showToast("✓ <b>" + esc(byId[id].student) + "</b> marked done: " + esc(done[id].o) + (done[id].n ? " · note saved" : ""), id);
         return;
       }
       else if (a === "undo") {
@@ -1446,10 +1576,63 @@
     }
     var link = e.target.closest("a.ref");
     if (link) { e.preventDefault(); e.stopPropagation(); openEnquiry(link.getAttribute("data-enq"), link.getAttribute("data-note")); return; }
-    if (e.target.closest(".drawer") || e.target.closest(".modal")) return;
+    if (e.target.closest(".drawer") || e.target.closest(".modal") || e.target.closest(".markrow")) return;
     var host = e.target.closest(".call[data-enq], #table tbody tr[data-enq]");
     if (host) openEnquiry(host.getAttribute("data-enq"));
   });
+
+  // ---------- load newer notes ----------
+  // Reads an updated enquiry_notes.csv. New notes are added to each family's timeline and the family is marked
+  // "Needs review". Statuses are NOT changed: deciding what the new notes mean stays with a person.
+  function parseCSV(text) {
+    var out = [], row = [], f = "", q = false;
+    text = String(text).replace(/^\ufeff/, "");
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ",") { row.push(f); f = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(f); out.push(row); row = []; f = ""; }
+      else f += c;
+    }
+    if (f !== "" || row.length) { row.push(f); out.push(row); }
+    return out.filter(function (r) { return r.length > 1 || r[0] !== ""; });
+  }
+  $("loadnotes").onchange = function () {
+    var input = this, file = input.files && input.files[0];
+    if (!file) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var t = parseCSV(rd.result), head = (t.shift() || []).map(function (h) { return h.trim(); }), ix = {};
+      head.forEach(function (h, i) { ix[h] = i; });
+      input.value = "";
+      if (!("note_id" in ix) || !("enquiry_id" in ix) || !("date" in ix) || !("note" in ix)) {
+        showToast("That file doesn't look like enquiry_notes.csv: it needs note_id, enquiry_id, date and note columns.");
+        return;
+      }
+      var added = 0, fams = {}, unknown = {};
+      t.forEach(function (c) {
+        var get = function (k) { return ix[k] != null ? String(c[ix[k]] || "").trim() : ""; };
+        var nid = get("note_id"), eid = get("enquiry_id"), r = byId[eid];
+        if (!nid || noteById[nid]) return;                 // already known
+        if (!r) { if (eid) unknown[eid] = true; return; } // a brand-new enquiry needs a judgement first
+        var d = /^\d{4}-\d{2}-\d{2}$/.test(get("date")) ? get("date") : today;
+        var n = { note_id: nid, enquiry_id: eid, date: d, counsellor: get("counsellor") || r.counsellor, centre: get("centre") || r.centre,
+                  student: get("student") || r.student, parent: get("parent") || r.parent, phone: get("phone") || r.phone,
+                  course: get("course") || r.course, note: get("note"), isNew: true };
+        noteById[nid] = n; r.notes.push(n);
+        r.notes.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.note_id < b.note_id ? -1 : 1); });
+        (r.review = r.review || []).push(nid); fams[eid] = true; added++;
+      });
+      var nu = Object.keys(unknown);
+      renderAll();
+      showToast(added
+        ? "Loaded " + plural(added, "new note", "new notes") + " for " + plural(Object.keys(fams).length, "family", "families") +
+          ". They're marked 🆕 Needs review; no status was changed." + (nu.length ? " Skipped new enquiries: " + esc(nu.join(", ")) + "." : "")
+        : "No new notes in that file." + (nu.length ? " Skipped new enquiries: " + esc(nu.join(", ")) + "." : ""));
+    };
+    rd.readAsText(file);
+  };
 
   // ---------- search ----------
   // Results show straight under the box, across every enquiry; the calls and the table below filter too.
@@ -1538,6 +1721,7 @@
     if (byId[saved.parentId]) state.parentId = saved.parentId;
     if (saved.lang === "en" || saved.lang === "hi") state.lang = saved.lang;
     if (saved.prog === "" || PROGS.indexOf(saved.prog) >= 0) state.prog = saved.prog;
+    if (saved.site === "" || CENTRES.indexOf(saved.site) >= 0) state.site = saved.site || "";
     if (["due", "over", "win"].indexOf(saved.tab) >= 0) state.tab = saved.tab;
   }
   [].forEach.call($("roles").children, function (b) { b.classList.toggle("on", b.getAttribute("data-role") === state.role); });
