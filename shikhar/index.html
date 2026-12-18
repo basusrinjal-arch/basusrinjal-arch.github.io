@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shikhar Admissions App</title>
+<meta name="claude:search" content="A demo admissions app for a coaching institute, built on invented enquiry notes. Staff see who to call this week, overdue follow-ups, families to win back and why families said no, with every status linked to its notes. It looks like a violet mobile-style edtech app, with views for an admissions head, a counsellor and a parent preview in English or Hindi. Also known as a sales pipeline, lead tracker or CRM dashboard.">
+
+<style>
+  :root {
+    --bg: #f6f4ff; --surface: #ffffff; --surface-2: #faf9ff; --ink: #1f1b33; --muted: #6c6885; --line: #ebe7f7;
+    --primary: #6d3cf0; --primary-2: #8b5cf6; --primary-soft: #efe9ff;
+    --grad: linear-gradient(135deg, #34178a 0%, #5b2ee0 55%, #8b5cf6 100%);
+    --enrolled: #0f9f6e; --enrolled-soft: #dcf7ec; --lost: #e5484d; --lost-soft: #fde7e8;
+    --live: #0c8ce9; --live-soft: #e0f1fd; --quiet: #c97f05; --quiet-soft: #fdf1d8;
+    --hot: #f2600c; --hot-soft: #ffe9dc; --warn: #9a6700; --warn-soft: #fff4d1; --hl: #fff3b8;
+    --shadow: 0 2px 6px rgba(60,40,120,.06), 0 10px 30px rgba(60,40,120,.08); --radius: 20px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #120f1f; --surface: #1b1730; --surface-2: #221d3a; --ink: #eeeaff; --muted: #a59fc4; --line: #2e2850;
+      --primary: #a78bfa; --primary-2: #c4b5fd; --primary-soft: #2a2250;
+      --grad: linear-gradient(135deg, #1e0f4d 0%, #3b1f99 60%, #5b3ad1 100%);
+      --enrolled: #34d399; --enrolled-soft: #11352a; --lost: #f87171; --lost-soft: #3d1a1e;
+      --live: #38bdf8; --live-soft: #0f2c3f; --quiet: #fbbf24; --quiet-soft: #3a2c0d;
+      --hot: #fb923c; --hot-soft: #3b2214; --warn: #fcd34d; --warn-soft: #3a2f12; --hl: #3d3714;
+      --shadow: 0 2px 6px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.3);
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 "Segoe UI Variable", "Segoe UI", "Nirmala UI", system-ui, -apple-system, sans-serif; }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid #ffb703; outline-offset: 2px; border-radius: 6px; }
+  body.big main, body.big .drawer-body, body.big .drawer-head, body.big .modal-box { zoom: 1.15; }
+
+  /* ---------- app bar ---------- */
+  .appbar { position: sticky; top: 0; z-index: 30; background: var(--grad); color: #fff; box-shadow: 0 4px 20px rgba(52,23,138,.25); }
+  .appbar-in { max-width: 1200px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .logo { width: 38px; height: 38px; border-radius: 12px; background: #fff; color: #5b2ee0; display: grid; place-items: center; font-weight: 900; font-size: 20px; flex: none; }
+  .brand-name { font-weight: 800; font-size: 17px; line-height: 1.1; letter-spacing: -.01em; }
+  .brand-sub { font-size: 12px; opacity: .8; }
+  .demo { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #ffd54a; color: #3a2a00; white-space: nowrap; }
+  .spacer { flex: 1; }
+  .viewas { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .viewas .lbl { font-size: 12px; opacity: .8; }
+  .seg { display: inline-flex; background: rgba(255,255,255,.14); border-radius: 12px; padding: 3px; gap: 2px; }
+  .seg button { border: none; background: none; color: #fff; padding: 6px 12px; border-radius: 9px; cursor: pointer; font-weight: 600; font-size: 13.5px; white-space: nowrap; }
+  .seg button.on { background: #fff; color: #4a22c9; }
+  .appbar select { border: none; border-radius: 10px; padding: 7px 10px; background: rgba(255,255,255,.95); color: #2a1f5c; font-weight: 600; max-width: 260px; }
+  .iconbtn { border: none; width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.16); color: #fff; cursor: pointer; font-weight: 800; font-size: 14px; flex: none; }
+  .iconbtn:hover, .iconbtn.on { background: #fff; color: #4a22c9; }
+  .search { position: relative; flex: 0 1 280px; min-width: 190px; }
+  .search input { width: 100%; padding: 8px 12px 8px 34px; border-radius: 12px; border: none; background: rgba(255,255,255,.16); color: #fff; outline: none; }
+  .search input::placeholder { color: rgba(255,255,255,.75); }
+  .search input:focus { background: rgba(255,255,255,.26); }
+  .search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); opacity: .8; }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 20px 16px 90px; }
+  .problem { background: var(--warn-soft); color: var(--warn); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+
+  /* ---------- hero ---------- */
+  .hero { scroll-margin-top: 90px; background: var(--grad); color: #fff; border-radius: 24px; padding: 22px 24px; display: flex; gap: 20px; align-items: center; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: rgba(255,255,255,.08); }
+  .hero-main { flex: 1; position: relative; z-index: 1; }
+  .hello { font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin: 0; }
+  .hero-sub { opacity: .85; font-size: 14px; margin-top: 2px; }
+  .hero-today { margin-top: 12px; background: rgba(255,255,255,.13); border-radius: 14px; padding: 12px 14px; font-size: 15px; }
+  .hero-today a.ref { color: #fff; border-bottom-color: rgba(255,255,255,.7); }
+  .hero-side { position: relative; z-index: 1; text-align: center; flex: none; }
+  .ring-lbl { font-size: 12.5px; opacity: .9; margin: 4px auto 0; max-width: 130px; }
+  .mini { display: flex; gap: 10px; }
+  .mini div { background: rgba(255,255,255,.15); border-radius: 14px; padding: 10px 14px; min-width: 92px; }
+  .mini b { display: block; font-size: 26px; line-height: 1.1; }
+  .mini span { font-size: 12px; opacity: .9; }
+  @media (max-width: 700px) { .hero { flex-direction: column; align-items: stretch; } .hello { font-size: 22px; } }
+
+  /* ---------- week strip ---------- */
+  .week { display: flex; gap: 10px; overflow-x: auto; padding: 14px 2px 4px; scrollbar-width: thin; }
+  .day { flex: none; width: 74px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 8px 6px; text-align: center; cursor: pointer; box-shadow: var(--shadow); }
+  .day:hover { border-color: var(--primary); }
+  .day .dw { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .day .dn { font-size: 20px; font-weight: 800; line-height: 1.2; }
+  .day .dc { display: inline-block; margin-top: 2px; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 0 8px; background: var(--surface-2); color: var(--muted); }
+  .day.has .dc { background: var(--primary-soft); color: var(--primary); }
+  .day.today { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .day.today .dw { color: rgba(255,255,255,.85); }
+  .day.today .dc { background: rgba(255,255,255,.22); color: #fff; }
+  @media (prefers-color-scheme: dark) { .day.today { color: #160f33; } .day.today .dw { color: #2a1f5c; } .day.today .dc { color: #160f33; } }
+
+  /* ---------- tiles ---------- */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+  @media (max-width: 700px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow);
+         cursor: pointer; text-align: left; transition: transform .12s, border-color .12s; display: flex; gap: 12px; align-items: flex-start; }
+  .kpi:hover { transform: translateY(-2px); border-color: var(--primary); }
+  .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+  .kpi .num { font-size: 28px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+  .kpi .lbl { font-size: 13.5px; font-weight: 700; }
+  .kpi .sub { font-size: 12px; color: var(--muted); }
+  .secondary { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 12px 4px 0; font-size: 14px; color: var(--muted); }
+  .linkish { border: none; background: none; padding: 0; cursor: pointer; color: var(--muted); }
+  .linkish b { color: var(--ink); }
+  .linkish:hover { color: var(--primary); text-decoration: underline; }
+
+  .pipe { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+  .pipe-head { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .pipe-bar { display: flex; height: 16px; border-radius: 8px; overflow: hidden; gap: 3px; }
+  .pipe-bar button { border: none; padding: 0; cursor: pointer; border-radius: 4px; }
+  .pipe-bar button:hover { filter: brightness(1.1); }
+  .pipe-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 9px; font-size: 13px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+
+  /* ---------- sections ---------- */
+  .card { scroll-margin-top: 90px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 20px; margin-top: 18px; box-shadow: var(--shadow); }
+  .card-head { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .card-head h2 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
+  .card-head p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; align-items: center; }
+  .btn { border: 1px solid var(--line); background: var(--surface-2); border-radius: 12px; padding: 8px 14px; cursor: pointer; font-size: 14px; font-weight: 700; }
+  .btn:hover { border-color: var(--primary); }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #160f33; } }
+  select.sel { padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--ink); }
+
+  .tabs { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 4px; gap: 4px; flex-wrap: wrap; }
+  .tab { border: none; background: none; padding: 7px 16px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 14px; color: var(--muted); }
+  .tab.on { background: var(--primary); color: #fff; }
+  @media (prefers-color-scheme: dark) { .tab.on { color: #160f33; } }
+  .n { display: inline-block; min-width: 22px; padding: 0 6px; margin-left: 6px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 800; text-align: center; }
+  .tab.on .n { background: rgba(255,255,255,.25); color: inherit; }
+  .tab-note { font-size: 13.5px; color: var(--muted); margin: 12px 0 0; }
+
+  .group { scroll-margin-top: 100px; }
+  .group h3 { font-size: 15px; margin: 18px 0 10px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .group h3 .tag { font-weight: 700; color: var(--primary); font-size: 12.5px; margin-left: 6px; background: var(--primary-soft); border-radius: 999px; padding: 0 8px; }
+  .group h3 .prog { font-weight: 700; color: var(--enrolled); font-size: 12.5px; margin-left: 6px; }
+  details.older { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 6px; }
+  details.older summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--muted); padding: 8px 0; }
+  details.older[open] summary { color: var(--ink); }
+  .calls { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .call { border: 1px solid var(--line); border-radius: 18px; padding: 12px 14px; background: var(--surface-2); cursor: pointer;
+          transition: transform .12s, border-color .12s, opacity .2s; position: relative; }
+  .call:hover { transform: translateY(-2px); border-color: var(--primary); }
+  .call::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 0 4px 4px 0; background: var(--live); }
+  .call.overdue::before { background: var(--lost); }
+  .call.hot::before { background: var(--hot); }
+  .call.confirm::before { background: var(--warn); }
+  .call.quiet::before { background: var(--quiet); }
+  .call.done { opacity: .55; }
+  .call.done:hover { opacity: 1; }
+  .call.done::before { background: var(--enrolled); }
+  .call-top { display: flex; gap: 10px; align-items: center; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 14px; flex: none; }
+  .call-name { font-weight: 800; font-size: 15.5px; line-height: 1.2; }
+  .call-meta { font-size: 12.5px; color: var(--muted); }
+  .when { margin-left: auto; font-size: 11.5px; font-weight: 800; white-space: nowrap; padding: 2px 8px; border-radius: 999px; background: var(--lost-soft); color: var(--lost); align-self: flex-start; }
+  .rank { margin-left: auto; font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--quiet-soft); color: var(--quiet); align-self: flex-start; }
+  .call-why { font-size: 14px; margin-top: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .why-list { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .call-foot { margin-top: 8px; font-size: 12px; display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+  .call-foot .refs { margin-left: auto; color: var(--muted); }
+  .markrow { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); align-items: center; }
+  .mini-btn { border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 3px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .mini-btn:hover { border-color: var(--primary); }
+  .mini-btn.go { background: var(--enrolled-soft); color: var(--enrolled); border-color: transparent; }
+
+  .badge { display: inline-block; border-radius: 8px; padding: 1px 8px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+  .b-hot { background: var(--hot-soft); color: var(--hot); }
+  .b-check, .b-dup { background: var(--warn-soft); color: var(--warn); }
+  .b-nr { background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+  .b-over { background: var(--lost-soft); color: var(--lost); }
+  .b-done { background: var(--enrolled-soft); color: var(--enrolled); }
+
+  .pill { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+  .s-enrolled { background: var(--enrolled-soft); color: var(--enrolled); } .s-lost { background: var(--lost-soft); color: var(--lost); }
+  .s-live { background: var(--live-soft); color: var(--live); } .s-quiet { background: var(--quiet-soft); color: var(--quiet); }
+
+  a.ref { color: var(--primary); cursor: pointer; font-weight: 700; text-decoration: none; border-bottom: 1px dotted currentColor; }
+  a.ref:hover { border-bottom-style: solid; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chipbtn { border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+  .chipbtn .c { color: var(--muted); font-weight: 800; margin-left: 5px; }
+  .chipbtn:hover { border-color: var(--primary); }
+  .chipbtn.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .chipbtn.on .c { color: rgba(255,255,255,.85); }
+  @media (prefers-color-scheme: dark) { .chipbtn.on, .chipbtn.on .c { color: #160f33; } }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; font-size: 14px; }
+  .filters label { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+  .count-note { color: var(--muted); font-size: 13px; margin-left: auto; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; max-height: 640px; overflow-y: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px; border-bottom: 1px solid var(--line); }
+  th { position: sticky; top: 0; background: var(--surface-2); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 800; z-index: 1; }
+  #table tbody tr { cursor: pointer; }
+  #table tbody tr:hover td { background: var(--primary-soft); }
+  .who { display: flex; gap: 10px; align-items: center; }
+  .who .avatar { width: 32px; height: 32px; font-size: 12px; }
+  .muted { color: var(--muted); }
+  .nowrap { white-space: nowrap; }
+  .empty { padding: 24px; text-align: center; color: var(--muted); }
+
+  .grid2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  .reason { display: grid; grid-template-columns: 170px 1fr 34px; gap: 10px; align-items: center; padding: 8px 6px; border-radius: 12px; cursor: pointer; }
+  .reason:hover, .src-row:hover { background: var(--primary-soft); }
+  .reason-track { height: 14px; background: var(--surface-2); border-radius: 7px; overflow: hidden; border: 1px solid var(--line); }
+  .reason-fill { height: 100%; background: linear-gradient(90deg, #f87171, #e5484d); border-radius: 7px; }
+  .reason-n { font-weight: 800; text-align: right; }
+  .reason-ids { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); margin-top: -4px; }
+  .src-row { display: grid; grid-template-columns: 150px 1fr 190px; gap: 12px; align-items: center; padding: 9px 6px; border-radius: 12px; cursor: pointer; }
+  @media (max-width: 700px) { .src-row { grid-template-columns: 1fr; gap: 4px; } }
+  .src-bar { display: flex; height: 16px; border-radius: 8px; overflow: hidden; gap: 2px; background: var(--surface-2); }
+  .src-bar span { display: block; height: 100%; }
+  .src-stat { font-size: 13px; color: var(--muted); }
+  .src-stat b { color: var(--ink); }
+  .dup { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; background: var(--surface-2); font-size: 14px; }
+
+  /* ---------- parent preview ---------- */
+  .preview-note { background: var(--warn-soft); color: var(--warn); border-radius: 14px; padding: 10px 14px; font-size: 14px; margin-bottom: 14px; }
+  .p-wrap { max-width: 560px; margin: 0 auto; }
+  .p-hero { background: var(--grad); color: #fff; border-radius: 24px; padding: 22px; box-shadow: var(--shadow); }
+  .p-hero .row { display: flex; gap: 14px; align-items: center; }
+  .p-hero .avatar { width: 54px; height: 54px; font-size: 19px; border: 3px solid rgba(255,255,255,.6); }
+  .p-next { margin-top: 16px; background: rgba(255,255,255,.15); border-radius: 16px; padding: 14px; }
+  .p-next .k { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; opacity: .85; font-weight: 700; }
+  .p-next .v { font-size: 19px; font-weight: 800; margin-top: 2px; }
+  .p-prog { margin-top: 14px; font-size: 13px; }
+  .p-prog .bar { height: 8px; background: rgba(255,255,255,.22); border-radius: 4px; overflow: hidden; margin-top: 5px; }
+  .p-prog .bar div { height: 100%; background: #fff; border-radius: 4px; }
+  .p-msg { margin-top: 10px; font-size: 14.5px; opacity: .95; }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li { display: flex; gap: 12px; padding: 10px 0; position: relative; }
+  .steps li:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 42px; bottom: -6px; width: 2px; background: var(--line); }
+  .steps .mark { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; font-weight: 800; font-size: 14px;
+                 background: var(--surface-2); border: 2px solid var(--line); color: var(--muted); }
+  .steps li.done .mark { background: var(--enrolled); border-color: var(--enrolled); color: #fff; }
+  .steps li.now .mark { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .steps li.stop .mark { background: var(--lost-soft); border-color: var(--lost); color: var(--lost); }
+  .steps .t { font-weight: 700; }
+  .steps .d { font-size: 13px; color: var(--muted); }
+  .p-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .p-mini { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; box-shadow: var(--shadow); }
+  .p-mini .k { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+  .p-mini .v { font-weight: 800; margin-top: 4px; }
+  .p-top { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+  .staff-check { font-size: 12.5px; color: var(--muted); margin-top: 14px; text-align: center; }
+
+  footer { margin-top: 26px; font-size: 13px; color: var(--muted); text-align: center; }
+
+  /* ---------- bottom tab bar (phone width) ---------- */
+  .bottomnav { display: none; }
+  @media (max-width: 720px) {
+    .bottomnav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; background: var(--surface); border-top: 1px solid var(--line);
+                 box-shadow: 0 -6px 20px rgba(60,40,120,.1); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+    .bottomnav a { flex: 1; text-align: center; font-size: 11.5px; font-weight: 700; color: var(--muted); text-decoration: none; padding: 4px 0; }
+    .bottomnav a svg { display: block; margin: 0 auto 2px; }
+    .bottomnav a:hover { color: var(--primary); }
+    .search { flex-basis: 100%; }
+  }
+
+  /* ---------- notes drawer ---------- */
+  .scrim { position: fixed; inset: 0; background: rgba(20,10,50,.45); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; }
+  .drawer { position: fixed; top: 0; right: 0; height: 100%; width: min(560px, 100vw); background: var(--surface); z-index: 50; border-radius: 24px 0 0 24px;
+            transform: translateX(100%); transition: transform .25s ease; display: flex; flex-direction: column; box-shadow: -8px 0 30px rgba(0,0,0,.2); }
+  body.drawer-open .scrim, body.modal-open .scrim { opacity: 1; pointer-events: auto; }
+  body.drawer-open .drawer { transform: none; }
+  .drawer-head { padding: 18px 20px 14px; border-bottom: 1px solid var(--line); display: flex; gap: 12px; align-items: center; }
+  .drawer-head h3 { margin: 0; font-size: 20px; }
+  .drawer-close { margin-left: auto; border: none; background: var(--surface-2); width: 34px; height: 34px; border-radius: 10px; cursor: pointer; font-size: 18px; flex: none; }
+  .drawer-body { padding: 14px 20px 30px; overflow-y: auto; }
+  .verdict { background: var(--primary-soft); border-radius: 16px; padding: 12px 14px; font-size: 14px; }
+  .verdict p { margin: 6px 0 0; }
+  .warnbox { background: var(--warn-soft); color: var(--warn); border-radius: 14px; padding: 9px 12px; margin-top: 10px; font-size: 14px; }
+  .timeline { margin: 16px 0 0; padding: 0; list-style: none; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .timeline li { position: relative; padding: 0 0 14px 28px; }
+  .timeline li::before { content: ""; position: absolute; left: 1px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--muted); }
+  .timeline li.hl::before { background: var(--primary); border-color: var(--primary); }
+  .timeline li.hl .tl-text { background: var(--hl); border-radius: 10px; padding: 6px 8px; margin-left: -8px; }
+  .tl-meta { font-size: 12px; color: var(--muted); }
+  .tl-tr { font-style: italic; color: var(--muted); font-size: 13.5px; }
+
+  /* ---------- help guide ---------- */
+  .modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; pointer-events: none; opacity: 0; transition: opacity .2s; }
+  body.modal-open .modal { opacity: 1; pointer-events: auto; }
+  .modal-box { background: var(--surface); border-radius: 24px; padding: 22px 24px; max-width: 520px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,.3); max-height: calc(100vh - 32px); overflow-y: auto; overflow-x: hidden; }
+  .modal-box h2 { margin: 0 0 4px; font-size: 21px; }
+  .modal-box ol { padding-left: 0; list-style: none; counter-reset: s; margin: 14px 0; }
+  .modal-box li { counter-increment: s; display: flex; gap: 12px; margin-bottom: 12px; font-size: 14.5px; }
+  .modal-box li::before { content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-weight: 800; display: grid; place-items: center; }
+
+  /* ---------- print: call sheet only ---------- */
+  #print-sheet { display: none; }
+  @media print {
+    body { background: #fff; color: #000; font-size: 11pt; }
+    .appbar, main, .drawer, .scrim, .bottomnav, .modal { display: none !important; }
+    #print-sheet { display: block; }
+    #print-sheet table { font-size: 9.5pt; }
+    #print-sheet th, #print-sheet td { border: 1px solid #999; padding: 4px 6px; position: static; background: none; color: #000; }
+    #print-sheet h1 { font-size: 15pt; margin: 0 0 2px; }
+    #print-sheet h2 { font-size: 12pt; margin: 14px 0 6px; }
+    #print-sheet tr { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="appbar-in">
+    <div class="logo" aria-hidden="true">S</div>
+    <div>
+      <div class="brand-name">Shikhar Admissions</div>
+      <div class="brand-sub" id="asof"></div>
+    </div>
+    <span class="demo" title="All people and notes in this demo are invented">Demo data</span>
+    <div class="spacer"></div>
+    <div class="viewas">
+      <span class="lbl">Viewing as</span>
+      <div class="seg" id="roles">
+        <button data-role="head" class="on">Admissions head</button>
+        <button data-role="counsellor">Counsellor</button>
+        <button data-role="parent">Parent preview</button>
+      </div>
+      <select id="pick-counsellor" aria-label="Choose counsellor" hidden></select>
+      <select id="pick-parent" aria-label="Choose family" hidden></select>
+    </div>
+    <label class="search" data-for="head counsellor">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search student, parent or id" aria-label="Search">
+    </label>
+    <button class="iconbtn" id="btn-big" title="Larger text" aria-label="Larger text" aria-pressed="false">A+</button>
+    <button class="iconbtn" id="btn-help" title="How to use this app" aria-label="How to use this app">?</button>
+  </div>
+</header>
+
+<main>
+  <noscript><div class="problem"><b>JavaScript is switched off.</b> Open this file in Chrome or Edge with JavaScript allowed.</div></noscript>
+  <div class="problem" id="problem" hidden></div>
+
+  <!-- ======== staff views (admissions head, counsellor) ======== -->
+  <section class="hero" id="hero" data-for="head counsellor"></section>
+  <div class="week" id="week" data-for="head counsellor"></div>
+  <div class="kpis" id="kpis" data-for="head counsellor"></div>
+  <div class="secondary" id="secondary" data-for="head"></div>
+
+  <div class="pipe" data-for="head">
+    <div class="pipe-head"><span><b>Pipeline</b> · tap a colour to filter</span><span id="pipe-total"></span></div>
+    <div class="pipe-bar" id="pipe-bar"></div>
+    <div class="pipe-legend" id="pipe-legend"></div>
+  </div>
+
+  <section class="card" id="calls-card" data-for="head counsellor">
+    <div class="card-head">
+      <div>
+        <h2>Calls this week</h2>
+        <p>Grouped by day. Tap a card for its notes; tick it off once you've called.</p>
+      </div>
+      <div class="actions">
+        <label class="muted" style="font-size:14px" data-for="head">Counsellor <select class="sel" id="f-counsellor"></select></label>
+        <button class="btn" id="btn-print">Print call sheet</button>
+        <button class="btn primary" id="btn-csv">Download call list</button>
+      </div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab on" id="tab-due"></button>
+      <button class="tab" id="tab-over"></button>
+      <button class="tab" id="tab-win"></button>
+    </div>
+    <p class="tab-note" id="tab-note"></p>
+    <div id="calls"></div>
+  </section>
+
+  <section class="card" id="table-card" data-for="head counsellor">
+    <div class="card-head">
+      <div>
+        <h2 id="table-title">All enquiries</h2>
+        <p>Status is decided from all of an enquiry's notes. Tap a row to see them.</p>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="filters">
+      <label data-for="head">Centre <select class="sel" id="f-centre"></select></label>
+      <label>Course <select class="sel" id="f-course"></select></label>
+      <label>Source <select class="sel" id="f-source"></select></label>
+      <label>Reason <select class="sel" id="f-reason"></select></label>
+      <button class="btn" id="f-clear">Reset</button>
+      <span class="count-note" id="f-count"></span>
+    </div>
+    <div class="table-wrap"><table id="table"></table></div>
+  </section>
+
+  <div id="insights" data-for="head" style="scroll-margin-top:90px">
+    <section class="card">
+      <div class="card-head"><div><h2>Where enquiries come from</h2>
+        <p>Taken from each enquiry's first note. Tap a row to see those families. This compares channels, not people.</p></div></div>
+      <div id="sources"></div>
+    </section>
+    <div class="grid2">
+      <section class="card">
+        <div class="card-head"><div><h2>Why families said no</h2><p>One main reason per lost enquiry. Tap a bar to see those families.</p></div></div>
+        <div id="reasons"></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><div><h2>Possible duplicate families</h2><p>Flagged, not merged. Someone at Shikhar should confirm.</p></div></div>
+        <div id="dups"></div>
+      </section>
+    </div>
+    <section class="card">
+      <div class="card-head"><div><h2>How each status is decided</h2></div></div>
+      <p style="margin:0;font-size:14px;line-height:1.9">
+        <span class="pill s-enrolled">✓ Enrolled</span> a note says enrolled, fees paid or admission done.
+        <span class="pill s-lost">✕ Lost</span> a note says not joining, joined elsewhere, or can't afford it.
+        A family that sounds unhappy but never says no (<span class="badge b-check">❓ Not a firm no</span>) is not closed by the app: it stays open and goes on this week's calls, and a counsellor decides.
+        <span class="pill s-live">● Live</span> neither, with a note in the last 21 days or a promised date still to come.
+        <span class="pill s-quiet">◐ Gone quiet</span> neither, with no note for over 21 days and no date still to come.
+        Dates like "after Diwali" are worked out from the note's date (Diwali was 8 Nov 2026).
+        An overdue follow-up counts as recent if it was promised in the last 14 days.
+      </p>
+    </section>
+  </div>
+
+  <!-- ======== parent preview ======== -->
+  <section id="parent" data-for="parent">
+    <div class="p-wrap">
+      <div class="preview-note"><b>Preview only.</b> This shows what a parent might see in a future app. In a real launch each parent would log in and see only
+        their own child. Parents never see counsellors' notes, other families or anyone's phone number.</div>
+      <div class="p-top"><div class="tabs" id="lang"><button class="tab on" data-lang="en">English</button><button class="tab" data-lang="hi">हिंदी</button></div></div>
+      <div id="parent-view"></div>
+    </div>
+  </section>
+
+  <footer>
+    Demo built on invented data from enquiry_notes.csv and counsellors.csv (copied into data.js).
+    Staff views show children's names and family details, so keep them within the admissions team.
+    The app suggests who to call; counsellors decide what to say, and only a counsellor closes an enquiry as lost. It does not score or rank counsellors.
+    Ticks for calls done are saved only in this browser on this computer.
+  </footer>
+</main>
+
+<nav class="bottomnav" data-for="head counsellor">
+  <a href="#hero"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today</a>
+  <a href="#calls-card"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Calls</a>
+  <a href="#table-card"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Enquiries</a>
+  <a href="#insights" data-for="head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</a>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Enquiry notes">
+  <div class="drawer-head"><div id="drawer-title" style="display:flex;gap:12px;align-items:center"></div><button class="drawer-close" id="drawer-close" aria-label="Close">&times;</button></div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<div class="modal" id="help" role="dialog" aria-modal="true" aria-labelledby="help-title">
+  <div class="modal-box">
+    <h2 id="help-title">How to use this app 👋</h2>
+    <div class="muted" style="font-size:14px">A one-minute tour. Open it again any time with the <b>?</b> button.</div>
+    <ol>
+      <li><div><b>Pick who you are.</b> Use "Viewing as" at the top: Admissions head sees everything, a Counsellor sees only their own families, and Parent preview shows what a parent might see.</div></li>
+      <li><div><b>Start with the purple card.</b> It says who to call next and how many follow-ups are overdue. The day strip below shows calls for each day this week.</div></li>
+      <li><div><b>Work through "Calls this week".</b> Tap a card to read every note behind it. Tap <b>✓ Mark done</b> and choose what happened; the card fades and the counts update.</div></li>
+      <li><div><b>Try "Win back"</b> on quiet days: families who went quiet, most promising first, with the reason.</div></li>
+      <li><div><b>Check before you act.</b> Yellow "Check" and "Possible duplicate" badges mean a person should confirm first. Every status links to the note it came from.</div></li>
+    </ol>
+    <div style="display:flex;justify-content:flex-end"><button class="btn primary" id="help-close">Got it</button></div>
+  </div>
+</div>
+
+<div id="print-sheet"></div>
+
+<script>
+  // If anything goes wrong, say so on the page instead of showing a blank screen.
+  function showProblem(text) {
+    var p = document.getElementById("problem");
+    p.innerHTML = text; p.hidden = false;
+  }
+  window.onerror = function (msg, src, line) {
+    showProblem("<b>Something went wrong:</b> " + msg + " (" + (src || "page").split("/").pop() + ", line " + line + ").");
+  };
+</script>
+<script src="data.js"></script>
+<script>
+(function () {
+  var D = window.SHIKHAR;
+  if (!D || !D.notes || !D.enquiries) {
+    showProblem("<b>data.js did not load.</b> Keep pipeline.html and data.js together in the same folder, then open pipeline.html again.");
+    return;
+  }
+
+  // ---------- helpers ----------
+  var DAY = 86400000;
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var MONTHS_LONG = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var WEEKDAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var WEEKDAYS_LONG = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var STATUS = {
+    enrolled: { label: "Enrolled", sym: "✓", cls: "s-enrolled", color: "var(--enrolled)" },
+    lost:     { label: "Lost", sym: "✕", cls: "s-lost", color: "var(--lost)" },
+    live:     { label: "Live", sym: "●", cls: "s-live", color: "var(--live)" },
+    quiet:    { label: "Gone quiet", sym: "◐", cls: "s-quiet", color: "var(--quiet)" }
+  };
+  var ORDER = ["enrolled", "live", "quiet", "lost"];
+  var RECENT_DAYS = 14;
+  var HEAD_NAME = "Vandana";   // Vandana Kohli runs admissions (README.md)
+  var OUTCOMES = ["Spoke: positive", "Spoke: not sure", "No answer", "Not interested"];
+  var DEMO_RE = /demo (attended|done)|attended (the )?demo/i;
+  var UPBEAT_RE = /sure to join|very positive|super positive|keen|will join|excellent response|very interested/i;
+
+  function toDate(s) { return new Date(s + "T00:00:00Z"); }
+  function fmt(s, withDay) { var d = toDate(s); return (withDay ? WEEKDAYS[d.getUTCDay()] + " " : "") + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()]; }
+  function fmtLong(s) { var d = toDate(s); return WEEKDAYS_LONG[d.getUTCDay()] + " " + d.getUTCDate() + " " + MONTHS_LONG[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+  function daysBetween(a, b) { return Math.round((toDate(b) - toDate(a)) / DAY); }
+  function addDays(s, n) { return new Date(toDate(s).getTime() + n * DAY).toISOString().slice(0, 10); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function $(id) { return document.getElementById(id); }
+  function byDate(a, b) { return a.j.promise.date < b.j.promise.date ? -1 : a.j.promise.date > b.j.promise.date ? 1 : 0; }
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+  function firstName(full) { var f = String(full).split(" ")[0]; return /\.$/.test(f) ? full : f; }
+  function load(key, def) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
+  function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* storage blocked: ticks just won't be remembered */ } }
+
+  var AV_COLOURS = ["#7c3aed", "#0ea5e9", "#10b981", "#f59e0b", "#ef4444", "#ec4899", "#14b8a6", "#6366f1"];
+  function avatar(name) {
+    var parts = String(name).replace(/\./g, "").split(" ").filter(Boolean);
+    var ini = (parts[0] ? parts[0][0] : "") + (parts[1] ? parts[1][0] : "");
+    var h = 0; for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+    return '<span class="avatar" style="background:' + AV_COLOURS[h % AV_COLOURS.length] + '">' + esc(ini.toUpperCase()) + '</span>';
+  }
+  var ICON = {
+    phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    alert: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0"/>',
+    spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8"/>'
+  };
+  function icon(name, colour, soft) {
+    return '<span class="ico" style="background:' + soft + ';color:' + colour + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + ICON[name] + '</svg></span>';
+  }
+
+  var today = D.today, tomorrow = addDays(today, 1), weekEnd = addDays(today, 7), recentCut = addDays(today, -RECENT_DAYS);
+
+  // ---------- build one record per enquiry ----------
+  var notesBy = {}, noteById = {};
+  D.notes.forEach(function (n) { (notesBy[n.enquiry_id] = notesBy[n.enquiry_id] || []).push(n); noteById[n.note_id] = n; });
+  var dupOf = {};
+  D.duplicates.forEach(function (d) { d.ids.forEach(function (id) { dupOf[id] = d; }); });
+  var centreOf = {};
+  D.counsellors.forEach(function (c) { centreOf[c.counsellor] = c.centre; });
+
+  function findNote(notes, re) { for (var i = 0; i < notes.length; i++) if (re.test(notes[i].note)) return notes[i]; return null; }
+  function findLastNote(notes, re) { for (var i = notes.length - 1; i >= 0; i--) if (re.test(notes[i].note)) return notes[i]; return null; }
+
+  // Where the family came from, read from the first note. "Not stated" when the note doesn't say.
+  var SOURCES = ["Referral", "School seminar", "Website form", "Phone enquiry", "Walk-in", "Not stated"];
+  function sourceOf(firstNote) {
+    var t = firstNote.note.toLowerCase();
+    if (t.indexOf("referral") >= 0) return "Referral";
+    if (t.indexOf("seminar") >= 0) return "School seminar";
+    if (t.indexOf("website form") >= 0) return "Website form";
+    if (t.indexOf("phone enquiry") >= 0) return "Phone enquiry";
+    if (t.indexOf("walk-in") >= 0) return "Walk-in";
+    return "Not stated";
+  }
+
+  var rows = D.enquiries.map(function (j) {
+    var notes = (notesBy[j.id] || []).slice().sort(function (a, b) {
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.note_id < b.note_id ? -1 : 1);
+    });
+    var first = notes[0], last = notes[notes.length - 1];
+    var sinceLast = daysBetween(last.date, today);
+    var status = j.outcome, statusWhy;
+    if (j.outcome === "open") {
+      var future = j.promise && j.promise.date >= today;
+      if (future || sinceLast <= D.quietDays) {
+        status = "live";
+        statusWhy = future ? "A promised date (" + fmt(j.promise.date) + ") is still to come." : "Last note was " + sinceLast + " days ago (21 or fewer).";
+      } else {
+        status = "quiet";
+        statusWhy = "No note for " + sinceLast + " days (over 21), and no promised date still to come.";
+      }
+    } else {
+      statusWhy = j.outcome === "enrolled" ? "A note records the enrolment." : "A note records that the family said no.";
+    }
+    var p = j.promise;
+    var overdue = j.outcome === "open" && p && p.date < today;
+    var r = {
+      id: j.id, j: j, notes: notes, status: status, statusWhy: statusWhy,
+      student: first.student, parent: first.parent, phone: first.phone, counsellor: first.counsellor,
+      centre: first.centre, course: first.course, lastDate: last.date, sinceLast: sinceLast, dup: dupOf[j.id] || null,
+      source: sourceOf(first), sourceNote: first.note_id,
+      due: j.outcome === "open" && p && p.date >= today && p.date <= weekEnd,
+      overdue: overdue, recent: overdue && p.date >= recentCut,
+      hot: !!(j.hot && status === "live" && p && p.date >= today),
+      // not a firm no: stays open and goes on this week's calls, so a counsellor decides whether to close it
+      confirm: !!(j.confirm && j.outcome === "open")
+    };
+    // "Win back" score for families who went quiet: upbeat notes and a demo count for, never being reached counts against.
+    if (status === "quiet") {
+      var why = [], score = 0;
+      var up = findLastNote(notes, UPBEAT_RE), demo = findNote(notes, DEMO_RE);
+      if (up) { score += 3; why.push({ t: "Upbeat note", n: up.note_id }); }
+      if (demo) { score += 2; why.push({ t: "Attended a demo", n: demo.note_id }); }
+      if (j.notReached) { score -= 3; why.push({ t: "Never reached after first contact" }); }
+      score -= sinceLast / 30;
+      why.push({ t: "Last note " + sinceLast + " days ago" });
+      r.win = { score: score, why: why };
+    }
+    return r;
+  });
+  var byId = {};
+  rows.forEach(function (r) { byId[r.id] = r; });
+  var dueList = rows.filter(function (r) { return r.due; }).sort(byDate);
+  var confirmList = rows.filter(function (r) { return r.confirm; }).sort(function (a, b) { return a.lastDate < b.lastDate ? 1 : a.lastDate > b.lastDate ? -1 : 0; });
+  var overList = rows.filter(function (r) { return r.overdue; }).sort(byDate);
+  var winList = rows.filter(function (r) { return r.win; }).sort(function (a, b) { return b.win.score - a.win.score; });
+
+  // ---------- state and scope ----------
+  var state = { role: "head", counsellor: D.counsellors[0].counsellor, parentId: "E025", lang: "en",
+                q: "", status: "action", centre: "", course: "", source: "", reason: "", tab: "due", callsWho: "", marking: "" };
+  var done = load("shikhar-demo-done", {});
+  function isDone(r) { return !!done[r.id]; }
+  function inScope(r) { return state.role !== "counsellor" || r.counsellor === state.counsellor; }
+  function inCalls(r) { return inScope(r) && (state.role !== "head" || !state.callsWho || r.counsellor === state.callsWho); }
+  function matchesSearch(r) {
+    if (!state.q) return true;
+    var hay = (r.id + " " + r.student + " " + r.parent + " " + r.counsellor + " " + r.course + " " + r.centre).toLowerCase();
+    return state.q.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+  }
+  function scoped() { return rows.filter(inScope); }
+  function countIn(list, s) { return list.filter(function (r) { return r.status === s; }).length; }
+
+  // ---------- small renderers ----------
+  function enqLink(id) { return '<a class="ref" data-enq="' + id + '">' + id + '</a>'; }
+  function noteLink(nid) { var n = noteById[nid]; return '<a class="ref" data-enq="' + n.enquiry_id + '" data-note="' + nid + '">' + nid + '</a>'; }
+  function pill(s) { return '<span class="pill ' + STATUS[s].cls + '">' + STATUS[s].sym + ' ' + STATUS[s].label + '</span>'; }
+  function badges(r) {
+    var t = "";
+    if (r.hot) t += '<span class="badge b-hot">🔥 Hot</span>';
+    if (r.overdue) t += '<span class="badge b-over">⏰ Overdue</span>';
+    if (r.confirm) t += '<span class="badge b-check" title="' + esc(r.j.unsure) + '">❓ Not a firm no</span>';
+    else if (r.j.unsure) t += '<span class="badge b-check" title="' + esc(r.j.unsure) + '">⚠ Check</span>';
+    if (r.dup) t += '<span class="badge b-dup">👥 Possible duplicate</span>';
+    if (r.j.notReached) t += '<span class="badge b-nr">📵 Not reached</span>';
+    return t;
+  }
+
+  // ---------- hero, week strip, tiles ----------
+  $("asof").textContent = "As of " + fmt(today, true) + " 2026";
+
+  function renderHero() {
+    var list = scoped();
+    var due = dueList.filter(inScope);
+    var recent = overList.filter(function (r) { return r.recent && inScope(r); });
+    var isHead = state.role === "head";
+    var name = isHead ? HEAD_NAME : firstName(state.counsellor);
+    var sub = fmtLong(today) + " · " + (isHead ? "Head of admissions" : "Counsellor, " + esc(centreOf[state.counsellor] || ""));
+    var t;
+    if (due.length) {
+      var next = due[0].j.promise.date;
+      var day = due.filter(function (r) { return r.j.promise.date === next; });
+      var dayDone = day.filter(isDone).length;
+      var when = next === today ? "today" : next === tomorrow ? "tomorrow (" + fmt(next, true) + ")" : "on " + fmt(next, true);
+      t = '<b>Next up ' + when + ': ' + plural(day.length, "family", "families") + '</b> to call or see: ' +
+          day.map(function (r) { return esc(r.student) + ' (' + enqLink(r.id) + ')'; }).join(", ") + '. ' +
+          (dayDone ? '<b>' + dayDone + ' of ' + day.length + ' done ✓</b> ' : '') +
+          plural(due.length, "call", "calls") + ' with a date this week in all.';
+    } else {
+      t = '<b>No calls due this week.</b>';
+    }
+    var conf = confirmList.filter(inScope);
+    if (conf.length) t += ' <b>' + plural(conf.length, "family", "families") + ' to confirm</b> (not a firm no): ' +
+      conf.map(function (r) { return esc(r.student) + ' (' + enqLink(r.id) + ')'; }).join(", ") + '.';
+    t += ' <b>' + plural(recent.length, "recent follow-up is", "recent follow-ups are") + ' overdue.</b>';
+    var side;
+    if (isHead) {
+      var en = countIn(list, "enrolled"), dec = en + countIn(list, "lost"), pct = dec ? Math.round(100 * en / dec) : 0;
+      var C = 2 * Math.PI * 38;
+      side = '<svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="Win rate ' + pct + ' percent"><circle cx="52" cy="52" r="38" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="12"/>' +
+             '<circle cx="52" cy="52" r="38" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (C * pct / 100).toFixed(1) + ' ' + C.toFixed(1) +
+             '" transform="rotate(-90 52 52)"/><text x="52" y="59" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">' + pct + '%</text></svg>' +
+             '<div class="ring-lbl">Win rate: ' + en + ' of ' + dec + ' families who decided</div>';
+    } else {
+      side = '<div class="mini"><div><b>' + due.length + '</b><span>' + (due.length === 1 ? 'call' : 'calls') + ' this week</span></div><div><b>' +
+             recent.length + '</b><span>recent overdue</span></div></div>';
+    }
+    $("hero").innerHTML = '<div class="hero-main"><h1 class="hello">Hello, ' + esc(name) + ' 👋</h1><div class="hero-sub">' + sub + '</div>' +
+      '<div class="hero-today">' + t + '</div></div><div class="hero-side">' + side + '</div>';
+  }
+
+  function renderWeek() {
+    var h = "";
+    for (var i = 0; i <= 7; i++) {
+      var d = addDays(today, i);
+      var n = dueList.filter(function (r) { return inScope(r) && r.j.promise.date === d; }).length;
+      var dt = toDate(d);
+      h += '<button class="day' + (i === 0 ? ' today' : '') + (n ? ' has' : '') + '" data-day="' + d + '"><div class="dw">' +
+           (i === 0 ? 'Today' : i === 1 ? 'Tmrw' : WEEKDAYS[dt.getUTCDay()]) + '</div><div class="dn">' + dt.getUTCDate() + '</div>' +
+           '<div class="dc">' + (n ? plural(n, "call", "calls") : "free") + '</div></button>';
+    }
+    $("week").innerHTML = h;
+  }
+  $("week").addEventListener("click", function (e) {
+    var b = e.target.closest(".day"); if (!b) return;
+    setTab("due");
+    var g = $("day-" + b.getAttribute("data-day"));
+    (g || $("calls-card")).scrollIntoView();
+  });
+
+  var kpiActions = [];
+  function renderKpis() {
+    var list = scoped();
+    var due = dueList.filter(inScope).concat(confirmList.filter(inScope)), over = overList.filter(inScope);
+    var rec = over.filter(function (r) { return r.recent; }).length;
+    var dueDone = due.filter(isDone).length;
+    var k = [
+      { n: due.length, l: "Calls this week", s: dueDone ? dueDone + " done ✓ · " + (due.length - dueDone) + " to go" : fmt(today) + " to " + fmt(weekEnd),
+        ic: icon("phone", "var(--primary)", "var(--primary-soft)"), go: function () { setTab("due"); $("calls-card").scrollIntoView(); } },
+      { n: over.length, l: "Overdue follow-ups", s: rec + " recent, " + (over.length - rec) + " older", ic: icon("alert", "var(--lost)", "var(--lost-soft)"),
+        go: function () { setTab("over"); $("calls-card").scrollIntoView(); } },
+      { n: countIn(list, "live"), l: "Live enquiries", s: "still in play", ic: icon("spark", "var(--live)", "var(--live-soft)"),
+        go: function () { filterTo({ status: "live" }); } }
+    ];
+    if (state.role === "head") {
+      k.push({ n: countIn(list, "enrolled"), l: "Enrolled", s: "since 1 August", ic: icon("check", "var(--enrolled)", "var(--enrolled-soft)"),
+               go: function () { filterTo({ status: "enrolled" }); } });
+    } else {
+      k.push({ n: countIn(list, "quiet"), l: "Gone quiet", s: "see the Win back list", ic: icon("moon", "var(--quiet)", "var(--quiet-soft)"),
+               go: function () { setTab("win"); $("calls-card").scrollIntoView(); } });
+    }
+    kpiActions = k;
+    $("kpis").innerHTML = k.map(function (x, i) {
+      return '<button class="kpi" data-kpi="' + i + '">' + x.ic + '<div><div class="num">' + x.n + '</div><div class="lbl">' + esc(x.l) +
+             '</div><div class="sub">' + esc(x.s) + '</div></div></button>';
+    }).join("");
+  }
+  $("kpis").addEventListener("click", function (e) { var b = e.target.closest(".kpi"); if (b) kpiActions[+b.getAttribute("data-kpi")].go(); });
+
+  // admissions head only: secondary line and pipeline bar
+  (function () {
+    var en = countIn(rows, "enrolled"), lo = countIn(rows, "lost"), dec = en + lo;
+    $("secondary").innerHTML =
+      '<button class="linkish" data-go="quiet">Gone quiet <b>' + countIn(rows, "quiet") + '</b></button>' +
+      '<button class="linkish" data-go="lost">Lost <b>' + lo + '</b></button>' +
+      '<button class="linkish" data-go="decided">Decided <b>' + dec + '</b> (' + en + ' enrolled, ' + lo + ' lost)</button>';
+    $("secondary").addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) filterTo({ status: b.getAttribute("data-go") }); });
+    $("pipe-total").textContent = rows.length + " enquiries · " + D.notes.length + " notes";
+    $("pipe-bar").innerHTML = ORDER.map(function (s) {
+      return '<button data-s="' + s + '" title="' + STATUS[s].label + ': ' + countIn(rows, s) + '" style="flex:' + countIn(rows, s) + ';background:' + STATUS[s].color + '"></button>';
+    }).join("");
+    $("pipe-legend").innerHTML = ORDER.map(function (s) {
+      return '<span><span class="dot" style="background:' + STATUS[s].color + '"></span>' + STATUS[s].label + ' <b>' + countIn(rows, s) +
+             '</b> <span class="muted">(' + Math.round(100 * countIn(rows, s) / rows.length) + '%)</span></span>';
+    }).join("");
+    $("pipe-bar").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) filterTo({ status: b.getAttribute("data-s") }); });
+  })();
+
+  // ---------- calls this week ----------
+  var names = D.counsellors.map(function (c) { return c.counsellor; });
+  $("f-counsellor").innerHTML = '<option value="">Everyone</option>' + names.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join("");
+  $("f-counsellor").onchange = function () { state.callsWho = this.value; renderCalls(); };
+
+  function setTab(t) {
+    state.tab = t;
+    $("tab-due").classList.toggle("on", t === "due");
+    $("tab-over").classList.toggle("on", t === "over");
+    $("tab-win").classList.toggle("on", t === "win");
+    renderCalls();
+  }
+  $("tab-due").onclick = function () { setTab("due"); };
+  $("tab-over").onclick = function () { setTab("over"); };
+  $("tab-win").onclick = function () { setTab("win"); };
+
+  function markRow(r) {
+    if (isDone(r)) {
+      return '<div class="markrow"><span class="badge b-done">✓ Done: ' + esc(done[r.id].o) + '</span>' +
+             '<button class="mini-btn" data-act="undo" data-id="' + r.id + '">Undo</button></div>';
+    }
+    if (state.marking === r.id) {
+      return '<div class="markrow"><span class="muted" style="font-size:12.5px">What happened?</span>' +
+             OUTCOMES.map(function (o, i) { return '<button class="mini-btn" data-act="outcome" data-id="' + r.id + '" data-o="' + i + '">' + esc(o) + '</button>'; }).join("") +
+             '<button class="mini-btn" data-act="cancel">Cancel</button></div>';
+    }
+    return '<div class="markrow"><button class="mini-btn go" data-act="mark" data-id="' + r.id + '">✓ Mark done</button></div>';
+  }
+
+  function card(r, mode) {
+    var p = r.j.promise, chip = "";
+    if (mode === "win") chip = '<span class="rank">#' + (winList.indexOf(r) + 1) + ' to win back</span>';
+    else if (mode === "confirm") chip = '<span class="when">to confirm</span>';
+    else if (r.overdue) chip = '<span class="when">' + daysBetween(p.date, today) + 'd overdue</span>';
+    var cls = "call" + (mode === "win" ? " quiet" : mode === "confirm" ? " confirm" : r.overdue ? " overdue" : r.hot ? " hot" : "") + (isDone(r) ? " done" : "");
+    var whyList = mode === "win" ? '<div class="why-list">' + r.win.why.map(function (w) { return esc(w.t) + (w.n ? ' (' + noteLink(w.n) + ')' : ''); }).join(" · ") + '</div>' : '';
+    return '<div class="' + cls + '" data-enq="' + r.id + '">' +
+      '<div class="call-top">' + avatar(r.student) + '<div><div class="call-name">' + esc(r.student) + '</div>' +
+      '<div class="call-meta">' + r.id + ' · ' + esc(r.course) + (state.role === "head" ? ' · ' + esc(r.counsellor) : '') + '</div></div>' + chip + '</div>' +
+      '<div class="call-why">' + esc(r.hot ? r.j.hot : r.j.summary) + '</div>' + whyList +
+      '<div class="call-foot">' + badges(r) + '<span class="refs">' + r.j.basis.map(noteLink).join(" ") + '</span></div>' + markRow(r) + '</div>';
+  }
+  function grid(list, mode) { return '<div class="calls">' + list.map(function (r) { return card(r, mode); }).join("") + '</div>'; }
+
+  function renderCalls() {
+    var ok = function (r) { return inCalls(r) && matchesSearch(r); };
+    var due = dueList.filter(ok), over = overList.filter(ok), win = winList.filter(ok), conf = confirmList.filter(ok);
+    $("tab-due").innerHTML = 'Due this week<span class="n">' + (due.length + conf.length) + '</span>';
+    $("tab-over").innerHTML = 'Overdue<span class="n">' + over.length + '</span>';
+    $("tab-win").innerHTML = 'Win back<span class="n">' + win.length + '</span>';
+    var h = "", note = "";
+    if (state.tab === "due") {
+      note = "Promised dates from " + fmt(today) + " to " + fmt(weekEnd) + ". Hot leads come first each day.";
+      if (conf.length) {
+        var cDone = conf.filter(isDone).length;
+        h += '<div class="group" id="day-confirm"><h3>To confirm this week: not a firm no<span class="n">' + conf.length + '</span>' +
+             (cDone ? '<span class="prog">✓ ' + cDone + ' of ' + conf.length + ' done</span>' : '') + '</h3>' +
+             '<p class="muted" style="margin:0 0 8px;font-size:13.5px">These families sounded unhappy but never said no. The app has not closed them: call, then record what they said. Only a counsellor closes an enquiry.</p>' +
+             grid(conf, "confirm") + '</div>';
+      }
+      var days = due.map(function (r) { return r.j.promise.date; }).filter(function (d, i, a) { return a.indexOf(d) === i; });
+      days.forEach(function (d) {
+        var list = due.filter(function (r) { return r.j.promise.date === d; }).sort(function (a, b) { return (b.hot ? 1 : 0) - (a.hot ? 1 : 0); });
+        var nDone = list.filter(isDone).length;
+        h += '<div class="group" id="day-' + d + '"><h3>' + fmt(d, true) + '<span class="n">' + list.length + '</span>' +
+             (d === today ? '<span class="tag">today</span>' : d === tomorrow ? '<span class="tag">tomorrow</span>' : '') +
+             (nDone ? '<span class="prog">✓ ' + nDone + ' of ' + list.length + ' done</span>' : '') + '</h3>' + grid(list) + '</div>';
+      });
+    } else if (state.tab === "over") {
+      note = "A date was promised and has passed with no note since. Newest first.";
+      var newestFirst = function (a, b) { return -byDate(a, b); };
+      var recent = over.filter(function (r) { return r.recent; }).sort(newestFirst);
+      var older = over.filter(function (r) { return !r.recent; }).sort(newestFirst);
+      h += '<div class="group"><h3>Recent: promised in the last ' + RECENT_DAYS + ' days<span class="n">' + recent.length + '</span></h3>' +
+           (recent.length ? grid(recent) : '<div class="empty">None.</div>') + '</div>';
+      if (older.length) h += '<details class="older"><summary>Older, probably cold (' + older.length + '): promised before ' + fmt(recentCut) + '</summary>' + grid(older) + '</details>';
+    } else {
+      note = "Families who went quiet, most promising first: an upbeat note counts +3, a demo +2, never being reached −3, and older notes count a little less.";
+      h = win.length ? grid(win, "win") : "";
+    }
+    $("tab-note").textContent = note;
+    $("calls").innerHTML = h || '<div class="empty">Nothing here 🎉</div>';
+  }
+
+  function refreshAfterTick() { save("shikhar-demo-done", done); renderHero(); renderKpis(); renderCalls(); }
+
+  // ---------- enquiries table ----------
+  function renderChips() {
+    var list = scoped();
+    var chips = [
+      ["action", "Needs action", countIn(list, "live") + countIn(list, "quiet")],
+      ["live", "Live", countIn(list, "live")],
+      ["quiet", "Gone quiet", countIn(list, "quiet")],
+      ["enrolled", "Enrolled", countIn(list, "enrolled")],
+      ["lost", "Lost", countIn(list, "lost")],
+      ["decided", "Decided", countIn(list, "enrolled") + countIn(list, "lost")],
+      ["", "All", list.length]
+    ];
+    $("chips").innerHTML = chips.map(function (c) {
+      return '<button class="chipbtn' + (state.status === c[0] ? ' on' : '') + '" data-st="' + c[0] + '">' + c[1] + '<span class="c">' + c[2] + '</span></button>';
+    }).join("");
+  }
+  $("chips").addEventListener("click", function (e) {
+    var b = e.target.closest(".chipbtn"); if (!b) return;
+    state.status = b.getAttribute("data-st"); renderChips(); renderTable();
+  });
+
+  function options(sel, items) { $(sel).innerHTML = items.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join(""); }
+  function uniq(list) { return list.filter(function (x, i, a) { return a.indexOf(x) === i; }); }
+  options("f-centre", [["", "All"]].concat(uniq(D.counsellors.map(function (c) { return c.centre; })).map(function (c) { return [c, c]; })));
+  options("f-course", [["", "All"]].concat(uniq(rows.map(function (r) { return r.course; })).sort().map(function (c) { return [c, c]; })));
+  options("f-source", [["", "Any"]].concat(SOURCES.map(function (c) { return [c, c]; })));
+  options("f-reason", [["", "Any"]].concat(D.reasons.map(function (c) { return [c, c]; })));
+
+  function filterTo(f) {
+    state.status = f.status == null ? "" : f.status; state.centre = ""; state.course = ""; state.source = f.source || ""; state.reason = f.reason || "";
+    syncFilters(); renderTable(); $("table-card").scrollIntoView();
+  }
+  function syncFilters() { renderChips(); ["centre", "course", "source", "reason"].forEach(function (k) { $("f-" + k).value = state[k]; }); }
+  ["centre", "course", "source", "reason"].forEach(function (k) { $("f-" + k).onchange = function () { state[k] = this.value; renderTable(); }; });
+  $("f-clear").onclick = function () { state.status = "action"; state.centre = state.course = state.source = state.reason = ""; syncFilters(); renderTable(); };
+
+  function renderTable() {
+    $("table-title").textContent = state.role === "counsellor" ? "My enquiries" : "All enquiries";
+    var base = scoped();
+    var list = base.filter(function (r) {
+      if (state.status === "action") { if (r.status !== "live" && r.status !== "quiet") return false; }
+      else if (state.status === "decided") { if (r.status !== "enrolled" && r.status !== "lost") return false; }
+      else if (state.status && r.status !== state.status) return false;
+      if (state.centre && r.centre !== state.centre) return false;
+      if (state.course && r.course !== state.course) return false;
+      if (state.source && r.source !== state.source) return false;
+      if (state.reason && r.j.reason !== state.reason) return false;
+      return matchesSearch(r);
+    });
+    $("f-count").textContent = list.length + " of " + base.length + " shown";
+    var h = '<thead><tr><th>Student</th><th>Status</th>' + (state.role === "head" ? '<th>Counsellor</th>' : '') +
+            '<th>Course</th><th>Last note</th><th>What the notes say</th><th>Notes</th></tr></thead><tbody>';
+    list.forEach(function (r) {
+      var say = (r.j.reason ? '<b>' + esc(r.j.reason) + ':</b> ' : r.j.leaning ? '<b>Leaning: ' + esc(r.j.leaning) + ' (not a firm no):</b> ' : '') + esc(r.j.summary);
+      h += '<tr data-enq="' + r.id + '"><td><div class="who">' + avatar(r.student) + '<div><b>' + esc(r.student) + '</b><div class="muted">' + enqLink(r.id) +
+           ' · ' + esc(r.parent) + '</div><div>' + badges(r) + '</div></div></div></td><td>' + pill(r.status) + '</td>' +
+           (state.role === "head" ? '<td>' + esc(r.counsellor) + '<div class="muted">' + esc(r.centre) + '</div></td>' : '') +
+           '<td>' + esc(r.course) + '<div class="muted">' + esc(r.source) + '</div></td><td class="nowrap">' + fmt(r.lastDate) + '<div class="muted">' + r.sinceLast + ' days ago</div></td><td>' + say + '</td>' +
+           '<td>' + r.j.basis.map(noteLink).join(" ") + '</td></tr>';
+    });
+    if (!list.length) h += '<tr><td colspan="7" class="empty">No enquiries match these filters.</td></tr>';
+    $("table").innerHTML = h + '</tbody>';
+  }
+
+  // ---------- insights (admissions head) ----------
+  (function () {
+    // sources
+    var maxN = 0;
+    var srcRows = SOURCES.map(function (s) {
+      var list = rows.filter(function (r) { return r.source === s; });
+      maxN = Math.max(maxN, list.length);
+      return { s: s, list: list };
+    }).filter(function (x) { return x.list.length; }).sort(function (a, b) { return b.list.length - a.list.length; });
+    $("sources").innerHTML = srcRows.map(function (x) {
+      var en = countIn(x.list, "enrolled"), lo = countIn(x.list, "lost"), dec = en + lo;
+      var bar = ORDER.map(function (s) {
+        var n = countIn(x.list, s);
+        return n ? '<span title="' + STATUS[s].label + ': ' + n + '" style="width:' + (100 * n / maxN) + '%;background:' + STATUS[s].color + '"></span>' : '';
+      }).join("");
+      return '<div class="src-row" data-src="' + esc(x.s) + '"><div><b>' + esc(x.s) + '</b></div><div class="src-bar">' + bar + '</div>' +
+             '<div class="src-stat"><b>' + x.list.length + '</b> enquiries · <b>' + en + '</b> enrolled' + (dec ? ' (' + en + ' of ' + dec + ' decided)' : '') + '</div></div>';
+    }).join("") + '<div class="pipe-legend" style="margin:10px 6px 0">' + ORDER.map(function (s) {
+      return '<span><span class="dot" style="background:' + STATUS[s].color + '"></span>' + STATUS[s].label + '</span>';
+    }).join("") + '</div><p class="muted" style="font-size:13px;margin:8px 6px 0">Small numbers: treat differences between channels as a hint, not proof.</p>';
+    $("sources").addEventListener("click", function (e) { var b = e.target.closest(".src-row"); if (b) filterTo({ status: "", source: b.getAttribute("data-src") }); });
+
+    // reasons
+    var lost = rows.filter(function (r) { return r.status === "lost"; });
+    var tally = D.reasons.map(function (reason) {
+      return { reason: reason, list: lost.filter(function (r) { return r.j.reason === reason; }) };
+    }).sort(function (a, b) { return b.list.length - a.list.length; });
+    var max = Math.max.apply(null, tally.map(function (t) { return t.list.length; }));
+    var leaningOf = function (reason) { return confirmList.filter(function (r) { return r.j.leaning === reason; }); };
+    $("reasons").innerHTML = tally.map(function (t) {
+      var lean = leaningOf(t.reason);
+      return '<div class="reason" data-reason="' + esc(t.reason) + '"><div>' + esc(t.reason) + '</div>' +
+        '<div class="reason-track"><div class="reason-fill" style="width:' + (max ? 100 * t.list.length / max : 0) + '%"></div></div>' +
+        '<div class="reason-n">' + t.list.length + '</div>' +
+        '<div class="reason-ids">' + t.list.map(function (r) { return enqLink(r.id) + (r.j.unsure ? '*' : ''); }).join(", ") +
+        (lean.length ? '<br><span class="muted">Not counted yet, still to confirm: ' + lean.map(function (r) { return enqLink(r.id); }).join(", ") + '</span>' : '') + '</div></div>';
+    }).join("") + '<p class="muted" style="font-size:13px;margin:10px 6px 0">' + lost.length + ' families lost in total, each with a firm no in the notes. ' +
+      plural(confirmList.length, "family sounds", "families sound") + ' unhappy but never said no; they stay open on this week\'s calls until a counsellor confirms.</p>';
+    $("reasons").addEventListener("click", function (e) {
+      if (e.target.closest("a.ref")) return;
+      var b = e.target.closest(".reason"); if (b) filterTo({ status: "lost", reason: b.getAttribute("data-reason") });
+    });
+
+    // duplicates
+    $("dups").innerHTML = D.duplicates.map(function (d) {
+      return '<div class="dup"><b>' + d.ids.map(enqLink).join(" and ") + '</b><div class="muted" style="margin:2px 0 6px">' + esc(d.why) + '</div>' +
+        d.ids.map(function (id) { return id + ' ' + pill(byId[id].status) + ' <span class="muted">' + esc(byId[id].counsellor) + '</span>'; }).join("<br>") + '</div>';
+    }).join("");
+  })();
+
+  // ---------- parent preview (English / Hindi) ----------
+  var HI_MONTHS = ["जन", "फ़र", "मार्च", "अप्रै", "मई", "जून", "जुला", "अग", "सित", "अक्टू", "नव", "दिस"];
+  var HI_DAYS = ["रवि", "सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि"];
+  var TEXT = {
+    en: {
+      hi: "Hi {p} 👋", admission: "{c}'s admission", journey: "{c}'s journey", next: "Next step",
+      visit: "Campus visit", decision: "Your decision", call: "A call from your counsellor",
+      welcomeK: "Welcome!", welcomeV: "🎉 {c} is enrolled at Shikhar", closedK: "Enquiry closed", closedV: "We'd be glad to talk again any time",
+      reachK: "We've been trying to reach you", reachV: "Please call your centre when convenient", soon: "Your counsellor will be in touch soon",
+      s1: "Enquiry received", sDemoDone: "Demo class attended", sDemoBooked: "Demo class booked", bookedOn: "Booked on {d}", sDemo: "Demo class", notBooked: "Not booked yet",
+      sFeesDone: "Fees and options discussed", sFees: "Fees and options", toDiscuss: "To discuss", sJoined: "Joined Shikhar", sNo: "Decided not to join",
+      sDecide: "Your decision", dueBy: "Due {d}", pending: "Pending",
+      stepOf: "Step {x} of {y}", allDone: "All steps done", closed: "Closed",
+      mBook: "Next, let's book a demo class so {c} can try a lesson.", mBooked: "{c}'s demo class is booked. We look forward to seeing you!",
+      mFees: "Demo done ✓. Next is a chat about fees and instalments.", mDecide: "Fees discussed ✓. Next is your decision.",
+      mEnrolled: "All done! See you in class.", mLost: "Thank you for considering Shikhar.",
+      counsellor: "Your counsellor", centre: "{x} centre", course: "Course"
+    },
+    hi: {
+      hi: "नमस्ते {p} 👋", admission: "{c} का प्रवेश", journey: "{c} की प्रवेश यात्रा", next: "अगला कदम",
+      visit: "कैंपस विज़िट", decision: "आपका निर्णय", call: "आपके काउंसलर का कॉल",
+      welcomeK: "स्वागत है!", welcomeV: "🎉 {c} का शिखर में दाख़िला हो गया है", closedK: "पूछताछ बंद", closedV: "हम कभी भी फिर से बात करके ख़ुश होंगे",
+      reachK: "हम आपसे संपर्क करने की कोशिश कर रहे हैं", reachV: "सुविधा हो तो कृपया अपने सेंटर पर कॉल करें", soon: "आपके काउंसलर जल्द ही संपर्क करेंगे",
+      s1: "पूछताछ मिली", sDemoDone: "डेमो क्लास में शामिल हुए", sDemoBooked: "डेमो क्लास बुक हुई", bookedOn: "{d} को बुक हुई", sDemo: "डेमो क्लास", notBooked: "अभी बुक नहीं हुई",
+      sFeesDone: "फ़ीस और विकल्पों पर बात हुई", sFees: "फ़ीस और विकल्प", toDiscuss: "बात होनी है", sJoined: "शिखर में शामिल हुए", sNo: "शामिल न होने का निर्णय",
+      sDecide: "आपका निर्णय", dueBy: "{d} तक", pending: "बाक़ी",
+      stepOf: "चरण {x} / {y}", allDone: "सभी चरण पूरे", closed: "बंद",
+      mBook: "अब डेमो क्लास बुक करें, ताकि {c} एक क्लास आज़मा सकें।", mBooked: "{c} की डेमो क्लास बुक हो गई है। आपसे मिलने का इंतज़ार रहेगा!",
+      mFees: "डेमो हो गया ✓। अब फ़ीस और किस्तों पर बात होगी।", mDecide: "फ़ीस पर बात हो गई ✓। अब आपका निर्णय।",
+      mEnrolled: "सब पूरा हो गया! क्लास में मिलते हैं।", mLost: "शिखर पर विचार करने के लिए धन्यवाद।",
+      counsellor: "आपके काउंसलर", centre: "{x} सेंटर", course: "कोर्स"
+    }
+  };
+  function T(key, vars) {
+    var s = TEXT[state.lang][key] || TEXT.en[key];
+    return s.replace(/\{(\w)\}/g, function (_, k) { return vars && vars[k] != null ? vars[k] : ""; });
+  }
+  function pfmt(s) {
+    if (state.lang === "en") return fmt(s, true);
+    var d = toDate(s); return HI_DAYS[d.getUTCDay()] + " " + d.getUTCDate() + " " + HI_MONTHS[d.getUTCMonth()];
+  }
+  $("lang").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-lang]"); if (!b) return;
+    state.lang = b.getAttribute("data-lang");
+    [].forEach.call($("lang").children, function (x) { x.classList.toggle("on", x === b); });
+    renderParent();
+  });
+
+  function renderParent() {
+    var r = byId[state.parentId]; if (!r) return;
+    var c = firstName(r.student), pn = firstName(r.parent), p = r.j.promise;
+    var demoDone = findNote(r.notes, DEMO_RE);
+    var demoBooked = findNote(r.notes, /demo (class )?booked/i);
+    var fees = findNote(r.notes, /fee (discussion|talk)|instalment plan/i);
+    var closing = r.j.basis.length ? noteById[r.j.basis[r.j.basis.length - 1]] : r.notes[r.notes.length - 1];
+    var open = r.status === "live" || r.status === "quiet";
+
+    var next;
+    if (r.status === "enrolled") next = { k: T("welcomeK"), v: T("welcomeV", { c: c }) };
+    else if (r.status === "lost") next = { k: T("closedK"), v: T("closedV") };
+    else if (p && p.date >= today) {
+      var w = p.working.toLowerCase();
+      var what = w.indexOf("visit") >= 0 ? T("visit") : w.indexOf("confirm") >= 0 ? T("decision") : T("call");
+      next = { k: T("next"), v: what + " · " + pfmt(p.date) };
+    } else if (r.j.notReached) next = { k: T("reachK"), v: T("reachV") };
+    else next = { k: T("next"), v: T("soon") };
+
+    var steps = [
+      { t: T("s1"), d: pfmt(r.notes[0].date), s: "done" },
+      demoDone ? { t: T("sDemoDone"), d: pfmt(demoDone.date), s: "done" }
+               : demoBooked ? { t: T("sDemoBooked"), d: T("bookedOn", { d: pfmt(demoBooked.date) }), s: "now" }
+                            : { t: T("sDemo"), d: T("notBooked"), s: open ? "now" : "" },
+      fees ? { t: T("sFeesDone"), d: pfmt(fees.date), s: "done" } : open ? { t: T("sFees"), d: T("toDiscuss"), s: "" } : null,
+      r.status === "enrolled" ? { t: T("sJoined"), d: pfmt(closing.date), s: "done" }
+        : r.status === "lost" ? { t: T("sNo"), d: pfmt(closing.date), s: "stop" }
+        : { t: T("sDecide"), d: p && p.date >= today ? T("dueBy", { d: pfmt(p.date) }) : T("pending"), s: "" }
+    ].filter(Boolean);
+    var nowSeen = false;
+    steps.forEach(function (s) { if (s.s === "now") { if (nowSeen) s.s = ""; nowSeen = true; } });
+    if (!nowSeen && open) { for (var i = 0; i < steps.length; i++) if (!steps[i].s) { steps[i].s = "now"; break; } }
+
+    // progress and stage message
+    var doneSteps = steps.filter(function (s) { return s.s === "done"; }).length;
+    var nowIdx = -1; steps.forEach(function (s, i) { if (s.s === "now" && nowIdx < 0) nowIdx = i; });
+    var progLabel = r.status === "enrolled" ? T("allDone") : r.status === "lost" ? T("closed") : T("stepOf", { x: nowIdx + 1, y: steps.length });
+    var pct = r.status === "enrolled" ? 100 : Math.round(100 * doneSteps / steps.length);
+    var msg = r.status === "enrolled" ? T("mEnrolled") : r.status === "lost" ? T("mLost")
+            : !demoDone && !demoBooked ? T("mBook", { c: c }) : !demoDone ? T("mBooked", { c: c }) : !fees ? T("mFees") : T("mDecide");
+
+    var h = '<div class="p-hero"><div class="row">' + avatar(r.student) + '<div><div style="font-size:22px;font-weight:800">' + esc(T("hi", { p: pn })) + '</div>' +
+      '<div style="opacity:.85;font-size:14px">' + esc(T("admission", { c: c })) + ' · ' + esc(r.course) + '</div></div></div>' +
+      '<div class="p-next"><div class="k">' + esc(next.k) + '</div><div class="v">' + esc(next.v) + '</div></div>' +
+      '<div class="p-prog"><b>' + esc(progLabel) + '</b><div class="bar"><div style="width:' + pct + '%"></div></div></div>' +
+      '<div class="p-msg">' + esc(msg) + '</div></div>';
+    h += '<div class="card" style="margin-top:14px"><div class="card-head"><div><h2>' + esc(T("journey", { c: c })) + '</h2></div></div><ol class="steps">' +
+      steps.map(function (s, i) {
+        return '<li class="' + s.s + '"><span class="mark">' + (s.s === "done" ? "✓" : s.s === "stop" ? "✕" : i + 1) + '</span><div><div class="t">' + esc(s.t) +
+               '</div><div class="d">' + esc(s.d) + '</div></div></li>';
+      }).join("") + '</ol></div>';
+    h += '<div class="p-cards"><div class="p-mini"><div class="k">' + esc(T("counsellor")) + '</div><div class="v">' + esc(r.counsellor) + '</div><div class="muted" style="font-size:13px">' +
+      esc(T("centre", { x: r.centre })) + '</div></div><div class="p-mini"><div class="k">' + esc(T("course")) + '</div><div class="v">' + esc(r.course) + '</div><div class="muted" style="font-size:13px">' +
+      esc(r.centre) + '</div></div></div>';
+    h += '<div class="staff-check">Staff check (not shown to parents): built from ' + enqLink(r.id) + ', notes ' + r.notes.map(function (n) { return noteLink(n.note_id); }).join(", ") + '.' +
+      (state.lang === "hi" ? ' Hindi text was written by Claude; ask a Hindi speaker to check it before real use.' : '') + '</div>';
+    $("parent-view").innerHTML = h;
+  }
+
+  // ---------- role switch ----------
+  $("pick-counsellor").innerHTML = names.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join("");
+  $("pick-parent").innerHTML = rows.slice().sort(function (a, b) { return a.student < b.student ? -1 : 1; }).map(function (r) {
+    return '<option value="' + r.id + '">' + esc(r.student) + ' · parent ' + esc(r.parent) + ' (' + r.id + ')</option>';
+  }).join("");
+  $("pick-parent").value = state.parentId;
+  $("roles").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setRole(b.getAttribute("data-role")); });
+  $("pick-counsellor").onchange = function () { state.counsellor = this.value; renderAll(); };
+  $("pick-parent").onchange = function () { state.parentId = this.value; renderParent(); };
+
+  function setRole(role) {
+    state.role = role; state.marking = "";
+    state.q = ""; $("q").value = "";
+    state.status = "action"; state.centre = state.course = state.source = state.reason = ""; state.callsWho = ""; $("f-counsellor").value = "";
+    [].forEach.call($("roles").children, function (b) { b.classList.toggle("on", b.getAttribute("data-role") === role); });
+    $("pick-counsellor").hidden = role !== "counsellor";
+    $("pick-parent").hidden = role !== "parent";
+    $("pick-counsellor").value = state.counsellor;
+    closeDrawer();
+    renderAll();
+    window.scrollTo(0, 0);
+  }
+  function renderAll() {
+    document.querySelectorAll("[data-for]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-for").split(" ").indexOf(state.role) < 0;
+    });
+    if (state.role === "parent") { renderParent(); return; }
+    renderHero(); renderWeek(); renderKpis(); renderCalls(); syncFilters(); renderTable();
+  }
+
+  // ---------- notes drawer ----------
+  function openEnquiry(id, highlightNote) {
+    var r = byId[id]; if (!r) return;
+    var hl = {};
+    if (highlightNote) hl[highlightNote] = true; else r.j.basis.forEach(function (n) { hl[n] = true; });
+    $("drawer-title").innerHTML = avatar(r.student) + '<div><h3>' + esc(r.student) + '</h3><div class="muted" style="font-size:13px">' + r.id + ' · parent ' + esc(r.parent) +
+      '<br>' + esc(r.course) + ' · ' + esc(r.counsellor) + ', ' + esc(r.centre) + '</div></div>';
+    var b = '<div class="verdict">' + pill(r.status) + ' ' + badges(r) +
+      '<p>' + (r.j.reason ? '<b>Reason: ' + esc(r.j.reason) + '.</b> ' : r.j.leaning ? '<b>Leaning: ' + esc(r.j.leaning) + ', not a firm no.</b> ' : '') + esc(r.j.summary) + '</p>' +
+      '<p class="muted">' + esc(r.statusWhy) + '</p>';
+    if (r.j.promise) b += '<p><b>Promised date: ' + fmt(r.j.promise.date, true) + '</b> (' + noteLink(r.j.promise.note) + '). <span class="muted">' + esc(r.j.promise.working) + '</span></p>';
+    if (r.hot) b += '<p><b>Why it is hot:</b> ' + esc(r.j.hot) + '</p>';
+    if (r.win) b += '<p><b>Win back rank #' + (winList.indexOf(r) + 1) + ' of ' + winList.length + ':</b> ' +
+                    r.win.why.map(function (w) { return esc(w.t) + (w.n ? ' (' + noteLink(w.n) + ')' : ''); }).join(" · ") + '</p>';
+    if (isDone(r)) b += '<p><b>✓ Marked done in this browser:</b> ' + esc(done[r.id].o) + '</p>';
+    b += '<p>Source: <b>' + esc(r.source) + '</b> (from ' + noteLink(r.sourceNote) + '). Based on ' + r.j.basis.map(noteLink).join(", ") + ' (highlighted below).</p></div>';
+    if (r.confirm) b += '<div class="warnbox"><b>❓ Not a firm no.</b> The app has kept this family open and put it on this week\'s calls. ' + esc(r.j.unsure) + '</div>';
+    else if (r.j.unsure) b += '<div class="warnbox"><b>⚠ Check:</b> ' + esc(r.j.unsure) + '</div>';
+    if (r.dup) b += '<div class="warnbox"><b>👥 Possible duplicate</b> of ' + r.dup.ids.filter(function (x) { return x !== r.id; }).map(enqLink).join(", ") + '. ' + esc(r.dup.why) + '</div>';
+    b += '<h4 style="margin:18px 0 0">All ' + r.notes.length + ' notes, oldest first</h4><ul class="timeline">';
+    r.notes.forEach(function (n) {
+      b += '<li id="tl-' + n.note_id + '"' + (hl[n.note_id] ? ' class="hl"' : '') + '><div class="tl-meta">' + n.note_id + ' · ' + fmt(n.date, true) + ' · ' +
+           esc(n.counsellor) + ', ' + esc(n.centre) + '</div><div class="tl-text">' + esc(n.note) +
+           (D.translations[n.note_id] ? '<div class="tl-tr">In plain English: ' + esc(D.translations[n.note_id]) + '</div>' : '') + '</div></li>';
+    });
+    b += '</ul><p class="muted" style="font-size:12px">Phone (masked in the source): ' + esc(r.phone) + '</p>';
+    $("drawer-body").innerHTML = b;
+    document.body.classList.add("drawer-open");
+    var t = highlightNote && $("tl-" + highlightNote);
+    if (t) t.scrollIntoView({ block: "center" }); else $("drawer-body").scrollTop = 0;
+  }
+  function closeDrawer() { document.body.classList.remove("drawer-open"); }
+  $("drawer-close").onclick = closeDrawer;
+
+  // ---------- help guide and larger text ----------
+  function openHelp() { document.body.classList.add("modal-open"); $("help-close").focus(); }
+  function closeHelp() { document.body.classList.remove("modal-open"); save("shikhar-demo-help-seen", true); }
+  $("btn-help").onclick = openHelp;
+  $("help-close").onclick = closeHelp;
+  $("help").addEventListener("click", function (e) { if (e.target === $("help")) closeHelp(); });
+  function setBig(on) {
+    document.body.classList.toggle("big", on);
+    $("btn-big").classList.toggle("on", on);
+    $("btn-big").setAttribute("aria-pressed", on ? "true" : "false");
+    save("shikhar-demo-big", on);
+  }
+  $("btn-big").onclick = function () { setBig(!document.body.classList.contains("big")); };
+  $("scrim").onclick = function () { closeDrawer(); closeHelp(); };
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeDrawer(); closeHelp(); } });
+
+  // ---------- one click handler for links, ticks and cards ----------
+  document.addEventListener("click", function (e) {
+    var act = e.target.closest("[data-act]");
+    if (act) {
+      e.stopPropagation();
+      var a = act.getAttribute("data-act"), id = act.getAttribute("data-id");
+      if (a === "mark") state.marking = id;
+      else if (a === "cancel") state.marking = "";
+      else if (a === "outcome") { done[id] = { o: OUTCOMES[+act.getAttribute("data-o")], at: today }; state.marking = ""; }
+      else if (a === "undo") { delete done[id]; }
+      refreshAfterTick();
+      return;
+    }
+    var link = e.target.closest("a.ref");
+    if (link) { e.preventDefault(); e.stopPropagation(); openEnquiry(link.getAttribute("data-enq"), link.getAttribute("data-note")); return; }
+    if (e.target.closest(".drawer") || e.target.closest(".modal")) return;
+    var host = e.target.closest(".call[data-enq], #table tbody tr[data-enq]");
+    if (host) openEnquiry(host.getAttribute("data-enq"));
+  });
+
+  // ---------- search ----------
+  $("q").addEventListener("input", function () { state.q = this.value.trim(); renderCalls(); renderTable(); });
+
+  // ---------- CSV download and print (follow the current view and counsellor filter) ----------
+  function callLists() {
+    var due = dueList.filter(inCalls), over = overList.filter(inCalls);
+    return { confirm: confirmList.filter(inCalls), due: due, recent: over.filter(function (r) { return r.recent; }), older: over.filter(function (r) { return !r.recent; }) };
+  }
+  function whoFor() { return state.role === "counsellor" ? state.counsellor : state.callsWho; }
+  function csvCell(v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  $("btn-csv").onclick = function () {
+    var L = callLists();
+    var lines = [["List", "Enquiry", "Student", "Parent", "Phone (masked)", "Counsellor", "Centre", "Course", "Source", "Promised date", "Days overdue", "Hot", "Check",
+                  "What the notes say", "How the date was worked out", "Notes", "Done (this browser)"]];
+    function add(list, label) {
+      list.forEach(function (r) {
+        var p = r.j.promise || {};
+        lines.push([label, r.id, r.student, r.parent, r.phone, r.counsellor, r.centre, r.course, r.source, p.date || "",
+          r.overdue ? daysBetween(p.date, today) : "", r.hot ? r.j.hot : "", r.j.unsure || "", r.j.summary, p.working || "", r.j.basis.join(" "), isDone(r) ? done[r.id].o : ""]);
+      });
+    }
+    add(L.confirm, "To confirm (not a firm no)"); add(L.due, "Due this week"); add(L.recent, "Overdue (recent)"); add(L.older, "Overdue (older)");
+    var text = lines.map(function (l) { return l.map(csvCell).join(","); }).join("\r\n");
+    var blob = new Blob(["﻿" + text], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "shikhar-call-list-" + today + (whoFor() ? "-" + slug(whoFor()) : "") + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  };
+  $("btn-print").onclick = function () {
+    var L = callLists();
+    function table(list, overdue) {
+      if (!list.length) return '<p>None.</p>';
+      return '<table style="border-collapse:collapse;width:100%"><tr><th>Done</th><th>Enquiry</th><th>Student / parent</th><th>Phone</th><th>Counsellor</th><th>' +
+        (overdue ? 'Was due' : 'Due') + '</th><th>Why</th><th>Outcome</th></tr>' +
+        list.map(function (r) {
+          return '<tr><td style="width:34px">' + (isDone(r) ? '&#9745;' : '&#9744;') + '</td><td>' + r.id + '</td><td>' + esc(r.student) + '<br>' + esc(r.parent) + '</td><td class="nowrap">' + esc(r.phone) +
+            '</td><td>' + esc(r.counsellor) + '<br>' + esc(r.centre) + '</td><td class="nowrap">' + (r.j.promise ? fmt(r.j.promise.date, true) : 'This week') +
+            (overdue ? '<br>' + daysBetween(r.j.promise.date, today) + ' days ago' : '') + '</td><td>' +
+            esc(r.hot ? r.j.hot : r.j.summary) + (r.j.unsure ? '<br><i>Check: ' + esc(r.j.unsure) + '</i>' : '') +
+            '</td><td style="width:120px">' + (isDone(r) ? esc(done[r.id].o) : '') + '</td></tr>';
+        }).join("") + '</table>';
+    }
+    $("print-sheet").innerHTML = '<h1>Shikhar Admissions: call sheet' + (whoFor() ? ' for ' + esc(whoFor()) : '') + '</h1>' +
+      '<div>As of ' + fmt(today, true) + ' 2026 · Demo data · Keep within the admissions team</div>' +
+      (L.confirm.length ? '<h2>To confirm this week: not a firm no (' + L.confirm.length + ')</h2>' + table(L.confirm, false) : '') +
+      '<h2>Due ' + fmt(today) + ' to ' + fmt(weekEnd) + ' (' + L.due.length + ')</h2>' + table(L.due, false) +
+      '<h2>Overdue, recent (' + L.recent.length + ')</h2>' + table(L.recent, true) +
+      '<h2>Overdue, older (' + L.older.length + ')</h2>' + table(L.older, true);
+    window.print();
+  };
+
+  // ---------- first render ----------
+  if (load("shikhar-demo-big", false)) setBig(true);
+  renderAll();
+  if (!load("shikhar-demo-help-seen", false)) openHelp();
+  window.PIPELINE = { rows: rows, due: dueList, overdue: overList, win: winList, state: state, setRole: setRole, done: done };
+})();
+</script>
+</body>
+</html>
