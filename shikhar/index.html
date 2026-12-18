@@ -1200,7 +1200,12 @@
   $("q").addEventListener("input", function () { state.q = this.value.trim(); renderSearch(); renderCalls(); renderTable(); });
   $("q").addEventListener("focus", renderSearch);
   $("q").addEventListener("keydown", function (e) {
-    if (e.key === "Enter") { $("sresults").hidden = true; $("table-card").scrollIntoView(); }
+    if (e.key === "Enter") {
+      // Enter keeps the list open; with exactly one match it opens that family's notes.
+      e.preventDefault();
+      var hits = scoped().filter(matchesSearch);
+      if (hits.length === 1) { $("sresults").hidden = true; openEnquiry(hits[0].id); } else renderSearch();
+    }
     if (e.key === "Escape") { $("sresults").hidden = true; }
   });
 
