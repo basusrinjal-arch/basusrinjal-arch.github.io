@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Shikhar Admissions App</title>
 <meta name="claude:search" content="A demo admissions app for a coaching institute, built on invented enquiry notes. Staff see who to call this week, overdue follow-ups, families to win back and why families said no, with every status linked to its notes. It looks like a violet mobile-style edtech app, with views for an admissions head, a counsellor and a parent preview in English or Hindi. Also known as a sales pipeline, lead tracker or CRM dashboard.">
 
 <style>
   :root {
-    --bg: #f6f4ff; --surface: #ffffff; --surface-2: #faf9ff; --ink: #1f1b33; --muted: #6c6885; --line: #ebe7f7;
-    --primary: #6d3cf0; --primary-2: #8b5cf6; --primary-soft: #efe9ff;
-    --grad: linear-gradient(135deg, #34178a 0%, #5b2ee0 55%, #8b5cf6 100%);
+    --bg: #f8f7fc; --surface: #ffffff; --surface-2: #fbfaff; --ink: #1f1b33; --muted: #625e7a; --line: #ece8f6;
+    --primary: #6d3cf0; --primary-2: #8b5cf6; --primary-soft: #f1ecff;
+    --grad: linear-gradient(135deg, #f1ecff 0%, #eaf2ff 100%);
+    --grad-strong: linear-gradient(135deg, #5b2ee0 0%, #8b5cf6 100%);
     --enrolled: #0f9f6e; --enrolled-soft: #dcf7ec; --lost: #e5484d; --lost-soft: #fde7e8;
     --live: #0c8ce9; --live-soft: #e0f1fd; --quiet: #c97f05; --quiet-soft: #fdf1d8;
     --hot: #f2600c; --hot-soft: #ffe9dc; --warn: #9a6700; --warn-soft: #fff4d1; --hl: #fff3b8;
     --shadow: 0 2px 6px rgba(60,40,120,.06), 0 10px 30px rgba(60,40,120,.08); --radius: 20px;
   }
-  @media (prefers-color-scheme: dark) {
+  @media not all {
     :root {
       --bg: #120f1f; --surface: #1b1730; --surface-2: #221d3a; --ink: #eeeaff; --muted: #a59fc4; --line: #2e2850;
       --primary: #a78bfa; --primary-2: #c4b5fd; --primary-soft: #2a2250;
@@ -37,21 +39,22 @@
   body.big main, body.big .drawer-body, body.big .drawer-head, body.big .modal-box { zoom: 1.15; }
 
   /* ---------- app bar ---------- */
-  .appbar { position: sticky; top: 0; z-index: 30; background: var(--grad); color: #fff; box-shadow: 0 4px 20px rgba(52,23,138,.25); }
+  .appbar { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); color: var(--ink);
+            border-bottom: 1px solid var(--line); box-shadow: 0 2px 14px rgba(60,40,120,.06); }
   .appbar-in { max-width: 1200px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .logo { width: 38px; height: 38px; border-radius: 12px; background: #fff; color: #5b2ee0; display: grid; place-items: center; font-weight: 900; font-size: 20px; flex: none; }
+  .logo { width: 38px; height: 38px; border-radius: 12px; background: var(--grad-strong); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 20px; flex: none; }
   .brand-name { font-weight: 800; font-size: 17px; line-height: 1.1; letter-spacing: -.01em; }
-  .brand-sub { font-size: 12px; opacity: .8; }
+  .brand-sub { font-size: 12px; color: var(--muted); }
   .demo { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #ffd54a; color: #3a2a00; white-space: nowrap; }
   .spacer { flex: 1; }
   .viewas { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .viewas .lbl { font-size: 12px; opacity: .8; }
-  .seg { display: inline-flex; background: rgba(255,255,255,.14); border-radius: 12px; padding: 3px; gap: 2px; }
-  .seg button { border: none; background: none; color: #fff; padding: 6px 12px; border-radius: 9px; cursor: pointer; font-weight: 600; font-size: 13.5px; white-space: nowrap; }
-  .seg button.on { background: #fff; color: #4a22c9; }
-  .appbar select { border: none; border-radius: 10px; padding: 7px 10px; background: rgba(255,255,255,.95); color: #2a1f5c; font-weight: 600; max-width: 260px; }
-  .iconbtn { border: none; width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.16); color: #fff; cursor: pointer; font-weight: 800; font-size: 14px; flex: none; }
-  .iconbtn:hover, .iconbtn.on { background: #fff; color: #4a22c9; }
+  .viewas .lbl { font-size: 12px; color: var(--muted); }
+  .seg { display: inline-flex; background: var(--primary-soft); border-radius: 12px; padding: 3px; gap: 2px; }
+  .seg button { border: none; background: none; color: var(--primary); padding: 6px 12px; border-radius: 9px; cursor: pointer; font-weight: 600; font-size: 13.5px; white-space: nowrap; }
+  .seg button.on { background: var(--primary); color: #fff; }
+  .appbar select { border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; background: #fff; color: var(--ink); font-weight: 600; max-width: 260px; }
+  .iconbtn { border: none; width: 34px; height: 34px; border-radius: 10px; background: var(--primary-soft); color: var(--primary); cursor: pointer; font-weight: 800; font-size: 14px; flex: none; }
+  .iconbtn:hover, .iconbtn.on { background: var(--primary); color: #fff; }
   .searchwrap { position: relative; flex: 0 1 280px; min-width: 190px; }
   .search { position: relative; display: block; }
   .sresults { position: absolute; top: calc(100% + 6px); left: 0; right: 0; min-width: 300px; background: var(--surface); color: var(--ink);
@@ -63,28 +66,27 @@
   .snone { padding: 10px; }
   .sall { display: block; width: 100%; margin-top: 4px; padding: 8px; border: none; border-top: 1px solid var(--line); background: none; color: var(--primary); font-weight: 700; cursor: pointer; border-radius: 0 0 10px 10px; }
   .sall:hover { background: var(--primary-soft); }
-  .search input { width: 100%; padding: 8px 12px 8px 34px; border-radius: 12px; border: none; background: rgba(255,255,255,.16); color: #fff; outline: none; }
-  .search input::placeholder { color: rgba(255,255,255,.75); }
-  .search input:focus { background: rgba(255,255,255,.26); }
-  .search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); opacity: .8; }
+  .search input { width: 100%; padding: 8px 12px 8px 34px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); outline: none; }
+  .search input::placeholder { color: var(--muted); }
+  .search input:focus { background: #fff; border-color: var(--primary); }
+  .search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); }
 
   main { max-width: 1200px; margin: 0 auto; padding: 20px 16px 90px; }
   .problem { background: var(--warn-soft); color: var(--warn); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
 
   /* ---------- hero ---------- */
-  .hero { scroll-margin-top: 90px; background: var(--grad); color: #fff; border-radius: 24px; padding: 22px 24px; display: flex; gap: 20px; align-items: center; box-shadow: var(--shadow); position: relative; overflow: hidden; }
-  .hero::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: rgba(255,255,255,.08); }
+  .hero { scroll-margin-top: 140px; background: var(--grad); color: var(--ink); border: 1px solid #e3dbff; border-radius: 24px; padding: 22px 24px; display: flex; gap: 20px; align-items: center; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: rgba(109,60,240,.06); }
   .hero-main { flex: 1; position: relative; z-index: 1; }
   .hello { font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin: 0; }
-  .hero-sub { opacity: .85; font-size: 14px; margin-top: 2px; }
-  .hero-today { margin-top: 12px; background: rgba(255,255,255,.13); border-radius: 14px; padding: 12px 14px; font-size: 15px; }
-  .hero-today a.ref { color: #fff; border-bottom-color: rgba(255,255,255,.7); }
+  .hero-sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .hero-today { margin-top: 12px; background: rgba(255,255,255,.8); border-radius: 14px; padding: 12px 14px; font-size: 15px; }
   .hero-side { position: relative; z-index: 1; text-align: center; flex: none; }
-  .ring-lbl { font-size: 12.5px; opacity: .9; margin: 4px auto 0; max-width: 130px; }
+  .ring-lbl { font-size: 12.5px; color: var(--muted); margin: 4px auto 0; max-width: 130px; }
   .mini { display: flex; gap: 10px; }
-  .mini div { background: rgba(255,255,255,.15); border-radius: 14px; padding: 10px 14px; min-width: 92px; }
+  .mini div { background: rgba(255,255,255,.8); border-radius: 14px; padding: 10px 14px; min-width: 92px; }
   .mini b { display: block; font-size: 26px; line-height: 1.1; }
-  .mini span { font-size: 12px; opacity: .9; }
+  .mini span { font-size: 12px; color: var(--muted); }
   @media (max-width: 700px) { .hero { flex-direction: column; align-items: stretch; } .hello { font-size: 22px; } }
 
   /* ---------- week strip ---------- */
@@ -98,7 +100,7 @@
   .day.today { background: var(--primary); border-color: var(--primary); color: #fff; }
   .day.today .dw { color: rgba(255,255,255,.85); }
   .day.today .dc { background: rgba(255,255,255,.22); color: #fff; }
-  @media (prefers-color-scheme: dark) { .day.today { color: #160f33; } .day.today .dw { color: #2a1f5c; } .day.today .dc { color: #160f33; } }
+  @media not all { .day.today { color: #160f33; } .day.today .dw { color: #2a1f5c; } .day.today .dc { color: #160f33; } }
 
   /* ---------- tiles ---------- */
   .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
@@ -124,7 +126,7 @@
   .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
 
   /* ---------- sections ---------- */
-  .card { scroll-margin-top: 90px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 20px; margin-top: 18px; box-shadow: var(--shadow); }
+  .card { scroll-margin-top: 140px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 20px; margin-top: 18px; box-shadow: var(--shadow); }
   .card-head { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
   .card-head h2 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
   .card-head p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
@@ -132,18 +134,18 @@
   .btn { border: 1px solid var(--line); background: var(--surface-2); border-radius: 12px; padding: 8px 14px; cursor: pointer; font-size: 14px; font-weight: 700; }
   .btn:hover { border-color: var(--primary); }
   .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-  @media (prefers-color-scheme: dark) { .btn.primary { color: #160f33; } }
+  @media not all { .btn.primary { color: #160f33; } }
   select.sel { padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--ink); }
 
   .tabs { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 4px; gap: 4px; flex-wrap: wrap; }
   .tab { border: none; background: none; padding: 7px 16px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 14px; color: var(--muted); }
   .tab.on { background: var(--primary); color: #fff; }
-  @media (prefers-color-scheme: dark) { .tab.on { color: #160f33; } }
+  @media not all { .tab.on { color: #160f33; } }
   .n { display: inline-block; min-width: 22px; padding: 0 6px; margin-left: 6px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 800; text-align: center; }
   .tab.on .n { background: rgba(255,255,255,.25); color: inherit; }
   .tab-note { font-size: 13.5px; color: var(--muted); margin: 12px 0 0; }
 
-  .group { scroll-margin-top: 100px; }
+  .group { scroll-margin-top: 150px; }
   .group h3 { font-size: 15px; margin: 18px 0 10px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
   .group h3 .tag { font-weight: 700; color: var(--primary); font-size: 12.5px; margin-left: 6px; background: var(--primary-soft); border-radius: 999px; padding: 0 8px; }
   .group h3 .prog { font-weight: 700; color: var(--enrolled); font-size: 12.5px; margin-left: 6px; }
@@ -197,7 +199,7 @@
   .chipbtn:hover { border-color: var(--primary); }
   .chipbtn.on { background: var(--primary); border-color: var(--primary); color: #fff; }
   .chipbtn.on .c { color: rgba(255,255,255,.85); }
-  @media (prefers-color-scheme: dark) { .chipbtn.on, .chipbtn.on .c { color: #160f33; } }
+  @media not all { .chipbtn.on, .chipbtn.on .c { color: #160f33; } }
   .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; font-size: 14px; }
   .filters label { display: flex; align-items: center; gap: 6px; color: var(--muted); }
   .count-note { color: var(--muted); font-size: 13px; margin-left: auto; }
@@ -247,15 +249,15 @@
   /* ---------- parent preview ---------- */
   .preview-note { background: var(--warn-soft); color: var(--warn); border-radius: 14px; padding: 10px 14px; font-size: 14px; margin-bottom: 14px; }
   .p-wrap { max-width: 560px; margin: 0 auto; }
-  .p-hero { background: var(--grad); color: #fff; border-radius: 24px; padding: 22px; box-shadow: var(--shadow); }
+  .p-hero { background: var(--grad); color: var(--ink); border: 1px solid #e3dbff; border-radius: 24px; padding: 22px; box-shadow: var(--shadow); }
   .p-hero .row { display: flex; gap: 14px; align-items: center; }
   .p-hero .avatar { width: 54px; height: 54px; font-size: 19px; border: 3px solid rgba(255,255,255,.6); }
-  .p-next { margin-top: 16px; background: rgba(255,255,255,.15); border-radius: 16px; padding: 14px; }
+  .p-next { margin-top: 16px; background: rgba(255,255,255,.8); border-radius: 16px; padding: 14px; }
   .p-next .k { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; opacity: .85; font-weight: 700; }
   .p-next .v { font-size: 19px; font-weight: 800; margin-top: 2px; }
   .p-prog { margin-top: 14px; font-size: 13px; }
-  .p-prog .bar { height: 8px; background: rgba(255,255,255,.22); border-radius: 4px; overflow: hidden; margin-top: 5px; }
-  .p-prog .bar div { height: 100%; background: #fff; border-radius: 4px; }
+  .p-prog .bar { height: 8px; background: rgba(109,60,240,.15); border-radius: 4px; overflow: hidden; margin-top: 5px; }
+  .p-prog .bar div { height: 100%; background: var(--primary); border-radius: 4px; }
   .p-msg { margin-top: 10px; font-size: 14.5px; opacity: .95; }
   .steps { list-style: none; margin: 0; padding: 0; }
   .steps li { display: flex; gap: 12px; padding: 10px 0; position: relative; }
@@ -319,26 +321,57 @@
   .modal-box li::before { content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-weight: 800; display: grid; place-items: center; }
 
   /* ---------- tour card, toast, tap-to-explain ---------- */
-  .tourcard { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--primary);
-              border-radius: 16px; padding: 10px 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
-  .tc-ico { font-size: 22px; }
-  .tc-txt { flex: 1; min-width: 180px; font-size: 14.5px; }
-  .tc-x { border: none; background: none; font-size: 22px; cursor: pointer; color: var(--muted); width: 34px; height: 34px; border-radius: 10px; }
-  .tc-x:hover { background: var(--surface-2); }
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: #1f1b33; color: #fff; padding: 10px 14px; border-radius: 14px;
            box-shadow: 0 10px 30px rgba(0,0,0,.3); display: flex; gap: 12px; align-items: center; z-index: 70; opacity: 0; pointer-events: none;
            transition: opacity .2s, transform .2s; font-size: 14px; max-width: calc(100vw - 32px); }
   .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
   .toast .mini-btn { background: rgba(255,255,255,.16); color: #fff; border-color: transparent; }
-  @media (prefers-color-scheme: dark) { .toast { background: #3a3266; } }
+  @media not all { .toast { background: #3a3266; } }
   @media (max-width: 720px) { .toast { bottom: 78px; } }
   .tip { position: fixed; z-index: 80; max-width: 280px; background: #1f1b33; color: #fff; font-size: 13.5px; line-height: 1.45; padding: 9px 12px;
          border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
-  @media (prefers-color-scheme: dark) { .tip { background: #3a3266; } }
+  @media not all { .tip { background: #3a3266; } }
   [data-tip] { cursor: help; }
   .info { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; margin-left: 5px; vertical-align: 1px;
           background: var(--primary-soft); color: var(--primary); font: 700 12px/1 Georgia, serif; font-style: italic; }
   .tab.on .info { background: rgba(255,255,255,.25); color: inherit; }
+
+  /* ---------- enquiries table as cards on phones ---------- */
+  @media (max-width: 640px) {
+    .table-wrap { max-height: none; border: none; overflow: visible; }
+    #table thead { display: none; }
+    #table, #table tbody, #table tr, #table td { display: block; width: 100%; }
+    #table tbody tr { border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; margin-bottom: 10px; background: var(--surface-2); }
+    #table td { border: 0; padding: 3px 0; }
+    #table td.nowrap { white-space: normal; }
+    #table td[data-l]::before { content: attr(data-l) ": "; font-weight: 700; color: var(--muted); font-size: 13px; }
+    #table td[data-l] .muted { display: inline; }
+    #table td[data-l] .muted::before { content: " · "; }
+  }
+
+  /* ---------- section bar (desktop) ---------- */
+  .secrow { border-top: 1px solid var(--line); }
+  .secrow-in { max-width: 1200px; margin: 0 auto; padding: 0 16px; display: flex; gap: 4px; overflow-x: auto; }
+  .secrow a { padding: 9px 12px 7px; font-size: 14px; font-weight: 700; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; white-space: nowrap; }
+  .secrow a:hover { color: var(--primary); }
+  .secrow a.on { color: var(--primary); border-bottom-color: var(--primary); }
+  @media (max-width: 720px) { .secrow { display: none; } }
+
+  /* ---------- profile button and "Viewing as" menu (phones) ---------- */
+  .whobtn { display: none; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 3px 10px 3px 3px;
+            cursor: pointer; font-weight: 700; font-size: 13px; color: var(--ink); }
+  .whobtn .avatar { width: 30px; height: 30px; font-size: 12px; }
+  @media (max-width: 720px) {
+    .whobtn { display: inline-flex; }
+    .viewas { display: none; position: absolute; top: calc(100% - 6px); right: 12px; left: 12px; z-index: 46; background: #fff; border: 1px solid var(--line);
+              border-radius: 16px; box-shadow: 0 12px 40px rgba(20,10,50,.18); padding: 12px; flex-direction: column; align-items: stretch; }
+    body.who-open .viewas { display: flex; }
+    .viewas .seg { flex-wrap: wrap; }
+    .viewas select { max-width: none; width: 100%; }
+    .searchwrap { order: 10; }
+    .progbar { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+    .progbar .chipbtn, .progbar .lbl { flex: none; }
+  }
 
   /* ---------- readability: small labels no smaller than 13px ---------- */
   .badge, .pill, .when, .rank, .n, .day .dw, .day .dc, .call-meta, .call-foot, .why-list, .kpi .sub, .prog-s, .tl-meta, .sres .m, .snone,
@@ -388,21 +421,20 @@
       </label>
       <div class="sresults" id="sresults" hidden></div>
     </div>
+    <button class="whobtn" id="btn-who" aria-label="Viewing as" aria-expanded="false"></button>
     <button class="iconbtn" id="btn-big" title="Larger text" aria-label="Larger text" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="display:block;margin:auto"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     <button class="iconbtn" id="btn-help" title="How to use this app" aria-label="How to use this app">?</button>
   </div>
+  <nav class="secrow" data-for="head counsellor" aria-label="Sections">
+    <div class="secrow-in" id="secrow">
+      <a href="#hero">Today</a><a href="#prog-card">Programmes</a><a href="#calls-card">Calls</a><a href="#table-card">Enquiries</a><a href="#insights" data-for="head">Insights</a>
+    </div>
+  </nav>
 </header>
 
 <main>
   <noscript><div class="problem"><b>JavaScript is switched off.</b> Open this file in Chrome or Edge with JavaScript allowed.</div></noscript>
   <div class="problem" id="problem" hidden></div>
-
-  <div class="tourcard" id="tourcard" hidden>
-    <span class="tc-ico" aria-hidden="true">👋</span>
-    <div class="tc-txt"><b>New here?</b> Take the one-minute tour to see how the app works. Tap any coloured badge to see what it means.</div>
-    <button class="btn primary" id="tour-go">Take the tour</button>
-    <button class="tc-x" id="tour-x" aria-label="Dismiss">&times;</button>
-  </div>
 
   <!-- ======== staff views (admissions head, counsellor) ======== -->
   <div class="chips progbar" id="progbar" data-for="head counsellor"></div>
@@ -463,7 +495,7 @@
     <div class="table-wrap"><table id="table"></table></div>
   </section>
 
-  <div id="insights" data-for="head" style="scroll-margin-top:90px">
+  <div id="insights" data-for="head" style="scroll-margin-top:140px">
     <section class="card">
       <div class="card-head"><div><h2>Where enquiries come from</h2>
         <p>Taken from each enquiry's first note. Tap a row to see those families. This compares channels, not people.</p></div></div>
@@ -530,12 +562,16 @@
     <div class="muted" style="font-size:14px">A one-minute tour. Open it again any time with the <b>?</b> button.</div>
     <ol>
       <li><div><b>Pick who you are.</b> Use "Viewing as" at the top: Admissions head sees everything, a Counsellor sees only their own families, and Parent preview shows what a parent might see.</div></li>
-      <li><div><b>Start with the purple card.</b> It says who to call next and how many follow-ups are overdue. The day strip below shows calls for each day this week.</div></li>
+      <li><div><b>Start with the "Hello" card at the top.</b> It says who to call next and how many follow-ups are overdue. The day strip below shows calls for each day this week.</div></li>
       <li><div><b>Work through "Calls this week".</b> Tap a card to read every note behind it. Tap <b>✓ Mark done</b> and choose what happened; the card fades and the counts update.</div></li>
       <li><div><b>Try "Win back"</b> on quiet days: families who went quiet, most promising first, with the reason.</div></li>
       <li><div><b>Check before you act.</b> Yellow "Check" and "Possible duplicate" badges mean a person should confirm first. Every status links to the note it came from.</div></li>
+      <li><div><b>Not sure what something means?</b> Tap any coloured badge, status or small <span class="info" style="cursor:default">i</span> to see a one-line explanation.</div></li>
     </ol>
-    <div style="display:flex;justify-content:flex-end"><button class="btn primary" id="help-close">Got it</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);cursor:pointer"><input type="checkbox" id="help-off" style="width:18px;height:18px"> Don't show this again</label>
+      <button class="btn primary" id="help-close">Got it</button>
+    </div>
   </div>
 </div>
 
@@ -587,6 +623,12 @@
   function fmtLong(s) { var d = toDate(s); return WEEKDAYS_LONG[d.getUTCDay()] + " " + d.getUTCDate() + " " + MONTHS_LONG[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
   function daysBetween(a, b) { return Math.round((toDate(b) - toDate(a)) / DAY); }
   function addDays(s, n) { return new Date(toDate(s).getTime() + n * DAY).toISOString().slice(0, 10); }
+  // Friendly dates relative to "today" (20 Nov 2026): "tomorrow", "in 3 days", "yesterday", "11 days ago".
+  function rel(d) {
+    var n = Math.round((toDate(d) - toDate(D.today)) / DAY);
+    return n === 0 ? "today" : n === 1 ? "tomorrow" : n === -1 ? "yesterday" : n > 1 ? "in " + n + " days" : (-n) + " days ago";
+  }
+  function ago(d) { var n = Math.round((toDate(D.today) - toDate(d)) / DAY); return n === 0 ? "today" : n === 1 ? "yesterday" : n + " days ago"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function $(id) { return document.getElementById(id); }
   function byDate(a, b) { return a.j.promise.date < b.j.promise.date ? -1 : a.j.promise.date > b.j.promise.date ? 1 : 0; }
@@ -765,7 +807,7 @@
       var next = due[0].j.promise.date;
       var day = due.filter(function (r) { return r.j.promise.date === next; });
       var dayDone = day.filter(isDone).length;
-      var when = next === today ? "today" : next === tomorrow ? "tomorrow (" + fmt(next, true) + ")" : "on " + fmt(next, true);
+      var when = next === today ? "today" : next === tomorrow ? "tomorrow (" + fmt(next, true) + ")" : "on " + fmt(next, true) + " (" + rel(next) + ")";
       t = '<b>Next up ' + when + ': ' + plural(day.length, "family", "families") + '</b> to call or see: ' +
           day.map(function (r) { return esc(r.student) + ' (' + enqLink(r.id) + ')'; }).join(", ") + '. ' +
           (dayDone ? '<b>' + dayDone + ' of ' + day.length + ' done ✓</b> ' : '') +
@@ -781,9 +823,9 @@
     if (isHead) {
       var en = countIn(list, "enrolled"), dec = en + countIn(list, "lost"), pct = dec ? Math.round(100 * en / dec) : 0;
       var C = 2 * Math.PI * 38;
-      side = '<svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="Win rate ' + pct + ' percent"><circle cx="52" cy="52" r="38" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="12"/>' +
-             '<circle cx="52" cy="52" r="38" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (C * pct / 100).toFixed(1) + ' ' + C.toFixed(1) +
-             '" transform="rotate(-90 52 52)"/><text x="52" y="59" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">' + pct + '%</text></svg>' +
+      side = '<svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="Win rate ' + pct + ' percent"><circle cx="52" cy="52" r="38" fill="none" stroke="rgba(109,60,240,.15)" stroke-width="12"/>' +
+             '<circle cx="52" cy="52" r="38" fill="none" stroke="#6d3cf0" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (C * pct / 100).toFixed(1) + ' ' + C.toFixed(1) +
+             '" transform="rotate(-90 52 52)"/><text x="52" y="59" text-anchor="middle" fill="#4a22c9" font-size="22" font-weight="800">' + pct + '%</text></svg>' +
              '<div class="ring-lbl">Win rate: ' + en + ' of ' + dec + ' families who decided</div>';
     } else {
       side = '<div class="mini"><div><b>' + due.length + '</b><span>' + (due.length === 1 ? 'call' : 'calls') + ' this week</span></div><div><b>' +
@@ -930,7 +972,7 @@
     var p = r.j.promise, chip = "";
     if (mode === "win") chip = '<span class="rank">#' + (winList.indexOf(r) + 1) + ' to win back</span>';
     else if (mode === "confirm") chip = '<span class="when">to confirm</span>';
-    else if (r.overdue) chip = '<span class="when">' + daysBetween(p.date, today) + 'd overdue</span>';
+    else if (r.overdue) chip = '<span class="when">' + plural(daysBetween(p.date, today), "day", "days") + ' overdue</span>';
     var cls = "call" + (mode === "win" ? " quiet" : mode === "confirm" ? " confirm" : r.overdue ? " overdue" : r.hot ? " hot" : "") + (isDone(r) ? " done" : "");
     var whyList = mode === "win" ? '<div class="why-list">' + r.win.why.map(function (w) { return esc(w.t) + (w.n ? ' (' + noteLink(w.n) + ')' : ''); }).join(" · ") + '</div>' : '';
     return '<div class="' + cls + '" data-enq="' + r.id + '">' +
@@ -962,7 +1004,7 @@
         var list = due.filter(function (r) { return r.j.promise.date === d; }).sort(function (a, b) { return (b.hot ? 1 : 0) - (a.hot ? 1 : 0); });
         var nDone = list.filter(isDone).length;
         h += '<div class="group" id="day-' + d + '"><h3>' + fmt(d, true) + '<span class="n">' + list.length + '</span>' +
-             (d === today ? '<span class="tag">today</span>' : d === tomorrow ? '<span class="tag">tomorrow</span>' : '') +
+             '<span class="tag">' + rel(d) + '</span>' +
              (nDone ? '<span class="prog">✓ ' + nDone + ' of ' + list.length + ' done</span>' : '') + '</h3>' + grid(list) + '</div>';
       });
     } else if (state.tab === "over") {
@@ -1050,10 +1092,11 @@
     list.forEach(function (r) {
       var say = (r.j.reason ? '<b>' + esc(r.j.reason) + ':</b> ' : r.j.leaning ? '<b>Leaning: ' + esc(r.j.leaning) + ' (not a firm no):</b> ' : '') + esc(r.j.summary);
       h += '<tr data-enq="' + r.id + '"><td><div class="who">' + avatar(r.student) + '<div><b>' + esc(r.student) + '</b><div class="muted">' + enqLink(r.id) +
-           ' · ' + esc(r.parent) + '</div><div>' + badges(r) + '</div></div></div></td><td>' + pill(r.status) + '</td>' +
-           (state.role === "head" ? '<td>' + esc(r.counsellor) + '<div class="muted">' + esc(r.centre) + '</div></td>' : '') +
-           '<td>' + esc(r.course) + '<div class="muted">' + esc(r.source) + '</div></td><td class="nowrap">' + fmt(r.lastDate) + '<div class="muted">' + r.sinceLast + ' days ago</div></td><td>' + say + '</td>' +
-           '<td>' + r.j.basis.map(noteLink).join(" ") + '</td></tr>';
+           ' · ' + esc(r.parent) + '</div><div>' + badges(r) + '</div></div></div></td><td data-l="Status">' + pill(r.status) + '</td>' +
+           (state.role === "head" ? '<td data-l="Counsellor">' + esc(r.counsellor) + '<div class="muted">' + esc(r.centre) + '</div></td>' : '') +
+           '<td data-l="Course">' + esc(r.course) + '<div class="muted">' + esc(r.source) + '</div></td>' +
+           '<td class="nowrap" data-l="Last note">' + fmt(r.lastDate) + '<div class="muted">' + ago(r.lastDate) + '</div></td>' +
+           '<td data-l="Notes say">' + say + '</td><td data-l="Note ids">' + r.j.basis.map(noteLink).join(" ") + '</td></tr>';
     });
     if (!list.length) h += '<tr><td colspan="7" class="empty">No enquiries match these filters.</td></tr>';
     $("table").innerHTML = h + '</tbody>';
@@ -1230,6 +1273,31 @@
   $("pick-counsellor").onchange = function () { state.counsellor = this.value; renderAll(); };
   $("pick-parent").onchange = function () { state.parentId = this.value; renderParent(); };
 
+  // Phones: "Viewing as" lives behind a profile button, like an app's account menu.
+  function updateWho() {
+    var name = state.role === "head" ? "Vandana Kohli" : state.role === "counsellor" ? state.counsellor : (byId[state.parentId] || {}).parent || "Parent";
+    var role = state.role === "head" ? "Head" : state.role === "counsellor" ? "Counsellor" : "Parent";
+    $("btn-who").innerHTML = avatar(name) + '<span>' + esc(role) + ' ▾</span>';
+  }
+  $("btn-who").onclick = function () {
+    var open = document.body.classList.toggle("who-open");
+    this.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".viewas") && !e.target.closest("#btn-who")) { document.body.classList.remove("who-open"); $("btn-who").setAttribute("aria-expanded", "false"); }
+  });
+
+  // Desktop: underline the section you're looking at in the section bar.
+  if ("IntersectionObserver" in window) {
+    var secLinks = [].slice.call(document.querySelectorAll("#secrow a"));
+    var secWatch = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) secLinks.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id); });
+      });
+    }, { rootMargin: "-160px 0px -55% 0px" });
+    ["hero", "prog-card", "calls-card", "table-card", "insights"].forEach(function (id) { secWatch.observe($(id)); });
+  }
+
   function setRole(role) {
     state.role = role; state.marking = "";
     state.q = ""; $("q").value = ""; $("sresults").hidden = true;
@@ -1253,6 +1321,7 @@
   }
   // Remember who you are viewing as, the programme, the family and the calls tab, so a refresh reopens the same view.
   function saveView() {
+    updateWho();
     save("shikhar-demo-view", { role: state.role, counsellor: state.counsellor, parentId: state.parentId, lang: state.lang, prog: state.prog, tab: state.tab });
   }
 
@@ -1266,7 +1335,7 @@
     var b = '<div class="verdict">' + pill(r.status) + ' ' + badges(r) +
       '<p>' + (r.j.reason ? '<b>Reason: ' + esc(r.j.reason) + '.</b> ' : r.j.leaning ? '<b>Leaning: ' + esc(r.j.leaning) + ', not a firm no.</b> ' : '') + esc(r.j.summary) + '</p>' +
       '<p class="muted">' + esc(r.statusWhy) + '</p>';
-    if (r.j.promise) b += '<p><b>Promised date: ' + fmt(r.j.promise.date, true) + '</b> (' + noteLink(r.j.promise.note) + '). <span class="muted">' + esc(r.j.promise.working) + '</span></p>';
+    if (r.j.promise) b += '<p><b>Promised date: ' + fmt(r.j.promise.date, true) + ' · ' + rel(r.j.promise.date) + '</b> (' + noteLink(r.j.promise.note) + '). <span class="muted">' + esc(r.j.promise.working) + '</span></p>';
     if (r.hot) b += '<p><b>Why it is hot:</b> ' + esc(r.j.hot) + '</p>';
     if (r.win) b += '<p><b>Win back rank #' + (winList.indexOf(r) + 1) + ' of ' + winList.length + ':</b> ' +
                     r.win.why.map(function (w) { return esc(w.t) + (w.n ? ' (' + noteLink(w.n) + ')' : ''); }).join(" · ") + '</p>';
@@ -1292,14 +1361,12 @@
 
   // ---------- help guide and larger text ----------
   function openHelp() { document.body.classList.add("modal-open"); $("help-close").focus(); }
+  // The guide pops up each time the app opens, unless the viewer ticked "Don't show this again".
   function closeHelp() {
     if (!document.body.classList.contains("modal-open")) return;
-    document.body.classList.remove("modal-open"); hideTour();
+    document.body.classList.remove("modal-open");
+    save("shikhar-demo-help-off", $("help-off").checked);
   }
-  // The tour is offered in a small card instead of a pop-up, so it never blocks the page.
-  function hideTour() { $("tourcard").hidden = true; save("shikhar-demo-help-seen", true); }
-  $("tour-go").onclick = function () { hideTour(); openHelp(); };
-  $("tour-x").onclick = hideTour;
 
   // Tap a badge, status or ⓘ to see what it means. Runs first (capture), so the tap doesn't also open a card or switch a tab.
   function hideTip() { $("tip").hidden = true; }
@@ -1458,7 +1525,8 @@
   [].forEach.call($("lang").children, function (x) { x.classList.toggle("on", x.getAttribute("data-lang") === state.lang); });
   ["due", "over", "win"].forEach(function (t) { $("tab-" + t).classList.toggle("on", t === state.tab); });
   renderAll();
-  $("tourcard").hidden = !!load("shikhar-demo-help-seen", false);
+  $("help-off").checked = !!load("shikhar-demo-help-off", false);
+  if (!$("help-off").checked) openHelp();
   window.PIPELINE = { rows: rows, due: dueList, overdue: overList, win: winList, state: state, setRole: setRole, done: done };
 })();
 </script>
