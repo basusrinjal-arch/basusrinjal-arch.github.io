@@ -518,20 +518,11 @@ nav a:hover{color:var(--ink);background:var(--panel2)}
 .term-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:13px;color:var(--mute)}
 .dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
 .term-bar b{color:var(--ink);font-weight:600}
-.term-bar .live{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--acc);font-family:var(--mono)}
-.term-bar .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
-.term-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
-.pane{padding:14px;position:relative}
-.pane + .pane{border-left:1px solid var(--line)}
-.pane .lab{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
-.pane .lab b{color:var(--ink);font-family:var(--mono);font-weight:600}
-.pane svg{display:block;width:100%;height:auto;margin-top:8px}
-.stack-panes{display:grid;grid-template-rows:auto auto}
-.stack-panes .pane + .pane{border-left:0;border-top:1px solid var(--line)}
-.ticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-.tick{background:var(--panel2);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--mute)}
-.tick b{display:block;font-family:var(--mono);color:var(--ink);font-size:15px}
-.tick .up{color:var(--acc)}.tick .dn{color:var(--down)}
+.term-bar .vid-btn{margin-left:auto;display:flex;align-items:center;gap:6px;font:inherit;font-family:var(--mono);font-size:12px;color:var(--acc);background:none;border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer}
+.term-bar .vid-btn:hover{border-color:var(--acc)}
+.term-bar .vid-btn::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.term-bar .vid-btn[aria-pressed="true"]::before{background:var(--mute)}
+.term-vid{display:block;width:100%;height:auto;aspect-ratio:16/10;background:#0b0e11}
 .term-note{font-size:13px;color:var(--mute);padding:8px 14px;border-top:1px solid var(--line)}
 
 /* kpis */
@@ -705,8 +696,6 @@ footer p{color:var(--mute);font-size:15px}
   .badges{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:560px){
-  .term-body{grid-template-columns:minmax(0,1fr)}
-  .pane + .pane{border-left:0;border-top:1px solid var(--line)}
   .edu-row{grid-template-columns:64px minmax(0,1fr)}
   .edu-row .sc{grid-column:2;text-align:left;margin-top:-10px}
   .toggle .tl-txt{display:none}
@@ -749,31 +738,11 @@ footer p{color:var(--mute);font-size:15px}
           <div class="links" id="hero-links"></div>
         </div>
 
-        <figure class="term" style="margin:0" aria-label="Illustration of the Finterm India market terminal">
-          <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><b>Finterm India</b> market view<span class="live">LIVE</span></div>
-          <div class="term-body">
-            <div class="pane">
-              <div class="lab">Index · intraday <b id="px-last"></b></div>
-              <svg id="candles" viewBox="0 0 400 230" aria-hidden="true"></svg>
-            </div>
-            <div class="stack-panes">
-              <div class="pane">
-                <div class="lab">Portfolio loss distribution</div>
-                <svg id="loss" viewBox="0 0 220 110" aria-hidden="true"></svg>
-                <div class="lab" style="margin-top:6px"><span>Expected loss</span><span style="color:var(--down)">99.9% tail</span></div>
-              </div>
-              <div class="pane">
-                <div class="lab">Flows &amp; options</div>
-                <div class="ticks">
-                  <div class="tick">FII net<b class="dn">−₹1,240 Cr</b></div>
-                  <div class="tick">DII net<b class="up">+₹2,015 Cr</b></div>
-                  <div class="tick">PCR<b>1.08</b></div>
-                  <div class="tick">ATM IV<b>13.4%</b></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <figcaption class="term-note">Illustration with sample figures, styled after Finterm India. <a href="https://basusrinjal-arch.github.io/finterm-india/" target="_blank" rel="noopener">Open the live terminal ↗</a></figcaption>
+        <figure class="term" style="margin:0" aria-label="Screen recording of Finterm India">
+          <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><b>Finterm India</b> market view<button type="button" class="vid-btn" id="hero-vid-btn" aria-controls="hero-vid" aria-pressed="false">Pause</button></div>
+          <video class="term-vid" id="hero-vid" muted loop playsinline preload="none" poster="images/finterm-loop-poster.jpg" width="1200" height="750"
+            aria-label="Real Finterm India screens: a Reliance price chart, a sector heatmap, a watchlist, a backtest and the SIP planner"><source src="images/finterm-loop.mp4" type="video/mp4"></video>
+          <figcaption class="term-note">Real screens from Finterm India with live NSE prices, recorded 19 Dec 2026. <a href="https://basusrinjal-arch.github.io/finterm-india/" target="_blank" rel="noopener">Open the live terminal ↗</a></figcaption>
         </figure>
       </div>
 
@@ -1107,48 +1076,15 @@ footer p{color:var(--mute);font-size:15px}
     .catch(() => {})
     .finally(() => clearTimeout(timer));
 
-  /* hero illustration */
-  let seed = 7;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const N = 34, W = 400, H = 230, padB = 44;
-  let price = 100; const bars = [];
-  for (let i = 0; i < N; i++) {
-    const o = price, c = o + (rnd() - 0.44) * 3.2;
-    const h = Math.max(o, c) + rnd() * 1.4, l = Math.min(o, c) - rnd() * 1.4;
-    bars.push({ o, c, h, l, v: 0.3 + rnd() * 0.7 }); price = c;
-  }
-  const hi = Math.max(...bars.map(b => b.h)), lo = Math.min(...bars.map(b => b.l));
-  const y = v => 8 + (hi - v) / (hi - lo) * (H - padB - 16);
-  const step = W / N, bw = step * 0.56;
-  let svg = "";
-  for (let g = 1; g < 4; g++) svg += `<line x1="0" x2="${W}" y1="${(H - padB) * g / 4}" y2="${(H - padB) * g / 4}" stroke="var(--line)" stroke-dasharray="3 5"/>`;
-  bars.forEach((b, i) => {
-    const x = i * step + step / 2, up = b.c >= b.o, col = up ? "var(--acc)" : "var(--down)";
-    svg += `<line x1="${x}" x2="${x}" y1="${y(b.h)}" y2="${y(b.l)}" stroke="${col}" stroke-width="1.4"/>`;
-    svg += `<rect x="${x - bw / 2}" y="${y(Math.max(b.o, b.c))}" width="${bw}" height="${Math.max(1.5, Math.abs(y(b.o) - y(b.c)))}" fill="${col}" rx="1"/>`;
-    svg += `<rect x="${x - bw / 2}" y="${H - b.v * 34}" width="${bw}" height="${b.v * 34}" fill="${col}" opacity=".35"/>`;
-  });
-  let ma = "";
-  bars.forEach((b, i) => { if (i < 4) return; const m = bars.slice(i - 4, i + 1).reduce((s, x) => s + x.c, 0) / 5; ma += `${ma ? "L" : "M"}${i * step + step / 2},${y(m)}`; });
-  svg += `<path d="${ma}" fill="none" stroke="var(--ink)" stroke-opacity=".55" stroke-width="1.6"/>`;
-  $("candles").innerHTML = svg;
-  $("px-last").textContent = (bars[N - 1].c * 245.8).toLocaleString("en-IN", { maximumFractionDigits: 0 });
-
-  /* loss distribution: skewed curve with shaded tail */
-  const LW = 220, LH = 110, pts = [];
-  for (let i = 0; i <= 60; i++) { const t = i / 60, x = t * LW; const d = (t ** 1.2) * Math.exp(-((t * 6.5) ** 1.15)) ; pts.push([x, d]); }
-  const dmax = Math.max(...pts.map(p => p[1]));
-  const py = d => LH - 6 - d / dmax * (LH - 16);
-  const line = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${py(p[1]).toFixed(1)}`).join("");
-  const tailX = LW * 0.62, el = LW * 0.2;
-  const tail = pts.filter(p => p[0] >= tailX);
-  let ls = `<path d="${line}L${LW},${LH - 6}L0,${LH - 6}Z" fill="var(--acc)" opacity=".14"/>`;
-  ls += `<path d="M${tailX},${LH - 6}${tail.map(p => `L${p[0].toFixed(1)},${py(p[1]).toFixed(1)}`).join("")}L${LW},${LH - 6}Z" fill="var(--down)" opacity=".5"/>`;
-  ls += `<path d="${line}" fill="none" stroke="var(--acc)" stroke-width="2"/>`;
-  ls += `<line x1="${el}" x2="${el}" y1="8" y2="${LH - 6}" stroke="var(--ink)" stroke-opacity=".5" stroke-dasharray="3 3"/>`;
-  ls += `<line x1="${tailX}" x2="${tailX}" y1="8" y2="${LH - 6}" stroke="var(--down)" stroke-dasharray="3 3"/>`;
-  ls += `<line x1="0" x2="${LW}" y1="${LH - 6}" y2="${LH - 6}" stroke="var(--line)"/>`;
-  $("loss").innerHTML = ls;
+  /* hero loop: plays only while on screen; never starts by itself for people who ask for reduced motion */
+  const hv = $("hero-vid"), hb = $("hero-vid-btn");
+  let userPaused = matchMedia("(prefers-reduced-motion: reduce)").matches, onScreen = false;
+  const syncBtn = () => { hb.textContent = hv.paused ? "Play" : "Pause"; hb.setAttribute("aria-pressed", String(hv.paused)); };
+  const playIfWanted = () => { if (onScreen && !userPaused) hv.play().catch(() => {}); else hv.pause(); };
+  hv.addEventListener("play", syncBtn); hv.addEventListener("pause", syncBtn);
+  hb.addEventListener("click", () => { userPaused = !hv.paused; if (userPaused) hv.pause(); else { onScreen = true; playIfWanted(); } });
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; playIfWanted(); }, { threshold: 0.25 }).observe(hv);
+  syncBtn();
 
   /* theme toggle: dark by default, choice remembered */
   const root = document.documentElement;
