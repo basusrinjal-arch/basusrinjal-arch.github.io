@@ -387,14 +387,16 @@ const DATA = {
     "finterm": {
       finding: "A free market terminal for NSE/BSE that labels every number as live or simulated",
       kpis: [
-        { v: "12", l: "modules, from quotes to backtests" },
+        { v: "14", l: "modules, from quotes to backtests" },
         { v: "3-level", l: "data fallback: direct, proxy, seeded" },
         { v: "₹0", l: "running cost: no paid API or keys" },
         { v: "Tested", l: "CI runs the suite before every deploy" }
       ],
       built: "Vanilla HTML, CSS and JavaScript · Chart.js · serverless proxy for AI · GitHub Actions",
       blocks: [
-        { type: "chips", title: "Modules", items: ["Analyse", "Technical", "Forecast", "Options & Greeks", "Macro & FII/DII flows", "Earnings", "Heatmap", "News sentiment", "Alerts", "Backtest", "Portfolio & risk", "Screener"] },
+        { type: "video", title: "Demo: seven new tools in one minute", src: "images/finterm-demo.mp4", poster: "images/finterm-demo-poster.jpg",
+          note: "Recorded on the live site with real NSE prices and a demo portfolio. No sound; the captions explain each step." },
+        { type: "chips", title: "Modules", items: ["Analyse", "Technical", "Forecast", "Options & Greeks", "Macro & FII/DII flows", "Earnings", "Heatmap", "News sentiment", "Alerts", "Backtest", "Portfolio & risk", "Watchlist & compare", "Screener", "Goal & SIP planner"] },
         { type: "steps", title: "How the data layer stays honest", items: [
           "Fetch quotes and history directly from Yahoo Finance's chart endpoint.",
           "If the browser blocks it, retry through a read-only proxy.",
@@ -405,7 +407,7 @@ const DATA = {
         { type: "pages", title: "Models inside", items: [
           { name: "Forecast", text: "Drift and volatility fitted to a year of daily log returns, projected as a lognormal median path with 68% and 90% cones." },
           { name: "Options", text: "Black-Scholes pricing for NIFTY and BANKNIFTY with Delta, Gamma, Theta and Vega, using the RBI repo rate as the risk-free rate." },
-          { name: "Backtest", text: "Five strategies with next-open fills, 15 bp costs per side, dividend-adjusted prices and Sharpe in excess of the repo rate." },
+          { name: "Backtest", text: "Five strategies with next-open fills, 15 bp costs per side, dividend-adjusted prices and Sharpe in excess of the repo rate, plus a walk-forward test that re-picks settings every six months using only past data." },
           { name: "Portfolio risk", text: "Volatility, beta, historical 95% VaR, risk contributions and a correlation heatmap; compares current weights with equal weight, minimum volatility and risk parity." }
         ] }
       ],
@@ -683,6 +685,7 @@ nav a:hover{color:var(--ink);background:var(--panel2)}
 .gal figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--panel2)}
 .gal img{display:block;width:100%;height:auto;aspect-ratio:1325/745;object-fit:contain;background:#f6f6f6}
 .gal figcaption{flex:1}
+.vid{display:block;width:100%;max-width:420px;height:auto;aspect-ratio:4/5;margin:14px auto 0;border-radius:10px;border:1px solid var(--line);background:#0b0e11}
 .gal figcaption{background:var(--panel2);color:var(--mute);font-size:14px;padding:10px 14px}
 .gal figcaption b{color:var(--ink)}
 .gal-ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
@@ -964,6 +967,7 @@ footer p{color:var(--mute);font-size:15px}
     <div class="gal" tabindex="0" aria-label="${esc(b.title)}, use left and right arrow keys">${b.items.map((g, i) => `
       <figure><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="${i ? "lazy" : "eager"}" width="1325" height="745"><figcaption><b>${esc(g.name)}</b> ${esc(g.text || "")}</figcaption></figure>`).join("")}</div>
     <div class="gal-ctl"><button type="button" data-gal="-1" aria-label="Previous page">‹ Previous</button><span class="gal-n num">1 / ${b.items.length}</span><button type="button" data-gal="1" aria-label="Next page">Next ›</button></div>`;
+  const blockVideo = b => `<video class="vid" controls preload="none" playsinline width="720" height="900" poster="${esc(b.poster)}" aria-label="${esc(b.title)}"><source src="${esc(b.src)}" type="video/mp4"><a href="${esc(b.src)}">Download the video</a></video>`;
   const lineCharts = [];
   const blockLine = (b, i) => {
     lineCharts.push({ id: `lc-${i}`, b });
@@ -1004,8 +1008,8 @@ footer p{color:var(--mute);font-size:15px}
     const body = c.blocks.map((b, i) => {
       const inner = b.type === "bars" ? blockBars(b) : b.type === "waterfall" ? blockWaterfall(b) : b.type === "table" ? blockTable(b)
         : b.type === "steps" ? blockSteps(b) : b.type === "pages" ? blockPages(b) : b.type === "chips" ? blockChips(b) : b.type === "line" ? blockLine(b, i)
-        : b.type === "gallery" ? blockGallery(b) : "";
-      const wide = b.type === "line" || b.type === "gallery" || b.type === "waterfall" || (b.type === "table" && b.head.length > 4) || (b.type === "pages" && b.items.length > 2);
+        : b.type === "gallery" ? blockGallery(b) : b.type === "video" ? blockVideo(b) : "";
+      const wide = b.type === "line" || b.type === "gallery" || b.type === "video" || b.type === "waterfall" || (b.type === "table" && b.head.length > 4) || (b.type === "pages" && b.items.length > 2);
       return `<section class="blk ${wide ? "wide" : ""}"><h3>${esc(b.title)}</h3>${inner}${b.note ? `<p class="bn">${esc(b.note)}</p>` : ""}</section>`;
     }).join("");
     $("case-body").innerHTML = `
