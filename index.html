@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Srinjal Basu portfolio</title>
+<title>Srinjal Basu | Credit Risk, Valuation & Market Data</title>
 <meta name="claude:search" content="A personal portfolio dashboard for a finance professional, showing projects in valuation, credit risk and live market data, plus experience, skills, certifications and education. Visitors filter project cards by area, open a case study for each project with charts such as a reserve-walk waterfall, peer bars and a cash-cycle line chart, and browse public GitHub repositories. It looks like a dark market terminal with teal accents, an illustrated chart panel and large key figures, with a light mode. Also a personal website, résumé site or analyst profile page.">
 <meta name="description" content="Valuation, credit risk and market data. Built Finterm, a live NSE/BSE terminal, and IFRS 9 & PD-LGD models.">
 <link rel="canonical" href="https://basusrinjal-arch.github.io/">
@@ -44,6 +44,19 @@ const DATA = {
     github: "https://github.com/basusrinjal-arch"
   },
   githubUser: "basusrinjal-arch",
+
+  /* LinkedIn posts. Replace each url with the post's own link (post → ⋯ → Copy link to post). */
+  posts: [
+    { date: "16 Dec 2026", title: "Same numbers. Different answer.",
+      text: "Why a loan-loss reserve walk gives a different story depending on the order you check the factors, and how averaging over all 5,040 orders fixes it.",
+      url: "https://www.linkedin.com/in/srinjal-basu-08677122a/recent-activity/all/" },
+    { date: "14 Dec 2026", title: "What's new in Finterm India",
+      text: "An update on Finterm India, my free, live NSE/BSE market terminal, and the tools I've added to it.",
+      url: "https://www.linkedin.com/in/srinjal-basu-08677122a/recent-activity/all/" }
+  ],
+
+  /* Visitor counter: your GoatCounter site code, e.g. "srinjal" for srinjal.goatcounter.com. Empty = off. */
+  goatcounter: "",
 
   kpis: [
     { value: "6", label: "Projects" },
@@ -106,7 +119,7 @@ const DATA = {
       text: "Portfolio credit risk model computing Expected and Unexpected Loss for correlated multi-borrower portfolios; simulated correlated defaults via Monte Carlo with Cholesky decomposition and applied the Vasicek single-factor model to derive worst-case default rates and risk-weighted assets.",
       result: "EL · UL · RWA", resultNote: "Monte Carlo + Vasicek",
       area: ["Credit Risk"],
-      tags: ["Credit Risk", "Python", "Monte Carlo"]
+      tags: ["Credit Risk", "Excel", "Monte Carlo"]
     },
     {
       id: "ecl",
@@ -496,6 +509,14 @@ nav a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:10
 nav a:hover{color:var(--ink);background:var(--panel2)}
 .toggle{flex:none;height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 14px "Inter",sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
 .toggle svg{width:18px;height:18px}
+.menu-btn{display:none;flex:none;margin-left:auto;height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 14px "Inter",sans-serif;cursor:pointer;align-items:center;gap:8px}
+.menu-btn svg{width:18px;height:18px}
+@media (max-width:1100px){
+  .menu-btn{display:flex}
+  nav.scroll{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;gap:2px;padding:8px max(4vw,16px) 14px;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgb(0 0 0/.25)}
+  .top.open nav.scroll{display:flex}
+  nav.scroll a{padding:12px 10px;font-size:16px}
+}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -612,6 +633,12 @@ nav a:hover{color:var(--ink);background:var(--panel2)}
 .repo p{color:var(--mute);font-size:15px}
 .repo .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:auto;padding-top:6px}
 .gh-note{font-size:14px;color:var(--mute);margin-top:14px}
+.gh-note a{color:var(--acc);font-weight:600}
+.post h3{font-family:var(--head);font-size:18px;color:var(--ink)}
+.post .meta{margin:0;padding:0}
+.post .more{margin-top:auto;padding-top:6px;color:var(--acc);font-weight:600;font-size:15px}
+.contact{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.contact p{color:var(--mute);max-width:56ch;margin-top:8px}
 
 /* project card case button */
 .open-case{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:0 16px;border-radius:10px;border:1px solid var(--acc);background:transparent;color:var(--acc);font:600 15px "Inter",sans-serif;cursor:pointer}
@@ -714,9 +741,12 @@ footer p{color:var(--mute);font-size:15px}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top">Srinjal<span>.</span></a>
-    <nav class="scroll" aria-label="Sections">
-      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#github">GitHub</a>
+    <nav class="scroll" id="site-nav" aria-label="Sections">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#posts">Posts</a><a href="#github">GitHub</a><a href="#contact">Contact</a>
     </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu
+    </button>
     <button class="toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <span class="tl-txt" id="theme-label">Light</span>
@@ -802,11 +832,31 @@ footer p{color:var(--mute);font-size:15px}
     </div>
   </section>
 
+  <section class="band" id="posts">
+    <div class="wrap">
+      <div class="sec-head"><h2>Posts</h2><p>Short write-ups on LinkedIn about what I'm building and what I found.</p></div>
+      <div class="repos" id="post-list"></div>
+      <p class="gh-note"><a id="posts-all" href="#" target="_blank" rel="noopener">All my posts on LinkedIn ↗</a></p>
+    </div>
+  </section>
+
   <section class="band" id="github">
     <div class="wrap">
       <div class="sec-head"><h2>On GitHub</h2><p id="gh-sub">Public repositories, most recently updated first.</p></div>
       <div class="repos" id="repos"></div>
       <p class="gh-note" id="gh-note"></p>
+    </div>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Get in touch</h2>
+          <p>Questions about a model, a role, or Finterm? The quickest way to reach me is a LinkedIn message.</p>
+        </div>
+        <a class="btn primary" id="contact-btn" href="#" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>
+      </div>
     </div>
   </section>
 </main>
@@ -1047,6 +1097,47 @@ footer p{color:var(--mute);font-size:15px}
   $("certs").innerHTML = D.certifications.map(c => `<div class="cert"><b>${esc(c.title)}</b><div class="is"><span>${esc(c.issuer)}</span><span class="num">${esc(c.year)}</span></div></div>`).join("");
   $("ach").innerHTML = D.achievements.map(a => `<div><span class="num">${esc(a.when)}</span>${esc(a.text)}</div>`).join("");
 
+  /* menu for narrow screens */
+  {
+    const top = document.querySelector(".top"), mb = $("menu-btn");
+    const setMenu = open => { top.classList.toggle("open", open); mb.setAttribute("aria-expanded", String(open)); };
+    mb.addEventListener("click", () => setMenu(!top.classList.contains("open")));
+    $("site-nav").addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && top.classList.contains("open")) { setMenu(false); mb.focus(); } });
+    document.addEventListener("click", e => { if (top.classList.contains("open") && !top.contains(e.target)) setMenu(false); });
+  }
+
+  /* posts */
+  {
+    const posts = (D.posts || []).filter(p => p.url);
+    $("post-list").innerHTML = posts.map(p => `
+      <a class="repo post" href="${esc(p.url)}" target="_blank" rel="noopener">
+        <span class="meta"><span>${esc(p.date)}</span></span>
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.text)}</p>
+        <span class="more">Read on LinkedIn ↗</span>
+      </a>`).join("");
+    $("posts-all").href = D.links.linkedin.replace(/\/$/, "") + "/recent-activity/all/";
+    if (!posts.length) $("post-list").style.display = "none";
+  }
+
+  /* contact */
+  $("contact-btn").href = D.links.linkedin;
+
+  /* visitor counter (GoatCounter: no cookies, no personal data). Counts page views and case-study opens. */
+  if (/^[a-z0-9-]+$/.test(D.goatcounter || "")) {
+    const gs = document.createElement("script");
+    gs.async = true; gs.src = "https://gc.zgo.at/count.js";
+    gs.dataset.goatcounter = `https://${D.goatcounter}.goatcounter.com/count`;
+    document.head.appendChild(gs);
+    const countCase = () => {
+      const m = location.hash.match(/^#case-([\w-]+)$/);
+      if (m && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "case-" + m[1], title: "Case study: " + m[1], event: true });
+    };
+    window.addEventListener("hashchange", countCase);
+    gs.addEventListener("load", countCase);
+  }
+
   /* footer */
   $("yr").textContent = new Date().getFullYear();
   $("foot-name").textContent = D.name;
@@ -1055,7 +1146,8 @@ footer p{color:var(--mute);font-size:15px}
   /* github: live, with snapshot fallback */
   const fmtDate = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); };
   const drawRepos = repos => {
-    const list = repos.filter(r => !r.fork).sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+    const own = `${D.githubUser}.github.io`.toLowerCase();
+    const list = repos.filter(r => !r.fork && String(r.name).toLowerCase() !== own).sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
     $("repos").innerHTML = list.length ? list.map(r => `
       <a class="repo" href="${esc(r.html_url)}" target="_blank" rel="noopener">
         <h3>${esc(r.name)}</h3>
