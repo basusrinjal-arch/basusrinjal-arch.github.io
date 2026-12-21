@@ -16,6 +16,21 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Srinjal Basu portfolio: name, headline and a real Finterm India screen showing the Reliance price chart">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Srinjal Basu",
+  "url": "https://basusrinjal-arch.github.io/",
+  "image": "https://basusrinjal-arch.github.io/images/profile.jpg",
+  "description": "Valuation, credit risk and market data. Built Finterm India, a live NSE/BSE terminal, and IFRS 9 ECL and PD-LGD credit risk models.",
+  "knowsAbout": ["Credit risk modelling", "IFRS 9 expected credit loss", "Valuation", "Financial modelling", "Monte Carlo simulation", "Power BI", "Python", "Excel"],
+  "sameAs": [
+    "https://www.linkedin.com/in/srinjal-basu-08677122a",
+    "https://github.com/basusrinjal-arch"
+  ]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232fd3bd'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='700' font-size='28' text-anchor='middle' fill='%2304201c'%3ESB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,6 +120,7 @@ const DATA = {
   projects: [
     {
       id: "finterm",
+      short: "Finterm India",
       title: "Finterm India: Live Market Data Terminal",
       text: "Built and operate a live Indian market trade terminal combining real-time equities, option chains, Greeks, news-sentiment scoring and RBI/FII-DII flows: an end-to-end data product from vendor APIs to user-facing analytics.",
       result: "Live", resultNote: "equities · options · Greeks · flows",
@@ -115,6 +131,7 @@ const DATA = {
     },
     {
       id: "pd-lgd",
+      short: "PD-LGD model",
       title: "Quantitative Credit Risk Model (PD-LGD)",
       text: "Portfolio credit risk model computing Expected and Unexpected Loss for correlated multi-borrower portfolios; simulated correlated defaults via Monte Carlo with Cholesky decomposition and applied the Vasicek single-factor model to derive worst-case default rates and risk-weighted assets.",
       result: "EL · UL · RWA", resultNote: "Monte Carlo + Vasicek",
@@ -124,6 +141,7 @@ const DATA = {
     },
     {
       id: "ecl",
+      short: "ECL reserve walk",
       title: "ECL Reserve Walk & Reporting Pack (IFRS 9)",
       text: "Designed an IFRS 9 ECL engine over a 14,400-loan retail book and a seven-driver reserve walk explaining quarter-on-quarter movement, delivered as a 12-tab Excel workbook and Power BI model for management reporting.",
       result: "14,400 loans", resultNote: "7-driver reserve walk",
@@ -133,6 +151,7 @@ const DATA = {
     },
     {
       id: "working-capital",
+      short: "Auto-components working capital",
       title: "Working Capital & Cost Diagnostic: Indian Auto Components",
       text: "Benchmarked cash conversion cycle and cost structure of Sundram Fasteners, Endurance, Uno Minda and Bharat Forge over FY22–FY26; found Sundram's CCC lengthened 36–55 days while Endurance and Bharat Forge shortened theirs, doubling its gap to the peer median, robust to alternative cost definitions.",
       result: "+36–55 days", resultNote: "Sundram CCC, FY22–FY26",
@@ -141,6 +160,7 @@ const DATA = {
     },
     {
       id: "pidilite",
+      short: "Pidilite peer benchmarking",
       title: "Financial Ratio & Peer Benchmarking: Pidilite Industries",
       text: "8-sheet Excel model of 25 ratios with DuPont and trend analysis over FY22–FY26, benchmarked against five listed peers; found ROCE of 27.8% vs a 16.5% peer average and a cash conversion cycle cut from 97 to 67 days.",
       result: "27.8% ROCE", resultNote: "vs 16.5% peer average",
@@ -149,6 +169,7 @@ const DATA = {
     },
     {
       id: "power-bi",
+      short: "Power BI dashboard",
       title: "Power BI Revenue Dashboard: Pinnacle Electronics Inc",
       text: "Power BI dashboard using DAX and data modelling to track ₹75.93 million revenue across 14,868 customers; identified Consumer Electronics (90.31% of revenue) and high-income demographics (60.62%) as core drivers.",
       result: "₹75.93M", resultNote: "revenue across 14,868 customers",
@@ -433,9 +454,28 @@ const DATA = {
   skills: [
     { group: "Finance", items: ["Financial Modelling", "Valuation", "Credit Risk Modelling", "IFRS 9 / ECL", "M&A Deal Evaluation", "Equity Research", "Corporate Finance & Working Capital", "Business Process Analysis"] },
     { group: "Data", items: ["Data Analysis & Visualisation", "Monte Carlo Simulation"] },
-    { group: "Tools", items: ["Excel", "Power BI (DAX)", "Python"] },
+    { group: "Tools", items: ["Excel", "Power BI (DAX)", "Python", "JavaScript"] },
     { group: "Working with people", items: ["Stakeholder Management", "Event & Operations Management"] }
   ],
+  /* Where each skill shows up. A project id opens its case study; { exp: "label" } links to Experience.
+     Skills not listed here stay as plain chips. */
+  skillProof: {
+    "Financial Modelling": ["ecl", "pd-lgd", "pidilite", "working-capital"],
+    "Valuation": ["pidilite", { exp: "M&A case evaluation" }],
+    "Credit Risk Modelling": ["ecl", "pd-lgd"],
+    "IFRS 9 / ECL": ["ecl"],
+    "M&A Deal Evaluation": [{ exp: "Virtus Capitalis case competition" }],
+    "Equity Research": ["pidilite", { exp: "NEEV sector report" }],
+    "Corporate Finance & Working Capital": ["working-capital", "pidilite"],
+    "Data Analysis & Visualisation": ["power-bi", "finterm"],
+    "Monte Carlo Simulation": ["pd-lgd"],
+    "Excel": ["ecl", "pd-lgd", "pidilite", "working-capital"],
+    "Power BI (DAX)": ["power-bi", "ecl"],
+    "Python": ["ecl"],
+    "JavaScript": ["finterm"],
+    "Stakeholder Management": [{ exp: "Virtus Capitalis case competition" }],
+    "Event & Operations Management": [{ exp: "Virtus Capitalis case competition" }]
+  },
 
   education: [
     { year: "2028", title: "Post Graduate Diploma in Management (PGDM)", place: "Great Lakes Institute of Management, Gurgaon", score: "Pursuing" },
@@ -607,6 +647,13 @@ nav a:hover{color:var(--ink);background:var(--panel2)}
 .sk{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
 .sk .chips{margin-top:12px}
 .sk .chip{font-size:14px;padding:7px 12px}
+.sk .chip.skill{font:inherit;font-size:14px;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.sk .chip.skill::after{content:"+";color:var(--acc);font-weight:600}
+.sk .chip.skill:hover{border-color:var(--acc)}
+.sk .chip.skill[aria-expanded="true"]{border-color:var(--acc);background:var(--panel)}
+.sk .chip.skill[aria-expanded="true"]::after{content:"−"}
+.sk .proof{margin-top:12px;font-size:14px;color:var(--mute)}
+.sk .proof a{color:var(--acc);font-weight:600}
 
 /* education */
 .edu{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
@@ -809,7 +856,7 @@ footer p{color:var(--mute);font-size:15px}
 
   <section class="band" id="skills">
     <div class="wrap">
-      <div class="sec-head"><h2>Skills</h2></div>
+      <div class="sec-head"><h2>Skills</h2><p>Tap a skill to see where I used it.</p></div>
       <div class="skills" id="skill-groups"></div>
     </div>
   </section>
@@ -1094,7 +1141,25 @@ footer p{color:var(--mute);font-size:15px}
   fromHash();
 
   /* skills, education, certs, achievements */
-  $("skill-groups").innerHTML = D.skills.map(g => `<div class="sk"><h3>${esc(g.group)}</h3>${chips(g.items)}</div>`).join("");
+  /* Skills: a chip with proof is a button that lists the case studies (or experience) behind it. */
+  const proofOf = D.skillProof || {};
+  const shortTitle = id => { const p = D.projects.find(x => x.id === id); return p ? (p.short || p.title.split(/[:(]/)[0].trim()) : ""; };
+  const proofLinks = list => list.map(x => typeof x === "string"
+    ? (D.cases[x] && shortTitle(x) ? `<a href="#case-${esc(x)}">${esc(shortTitle(x))}</a>` : "")
+    : `<a href="#experience">${esc(x.exp)}</a>`).filter(Boolean).join(" · ");
+  $("skill-groups").innerHTML = D.skills.map((g, gi) => `<div class="sk"><h3>${esc(g.group)}</h3><div class="chips">${g.items.map(s =>
+    proofOf[s] && proofLinks(proofOf[s])
+      ? `<button type="button" class="chip skill" aria-expanded="false" aria-controls="proof-${gi}" data-skill="${esc(s)}">${esc(s)}</button>`
+      : `<span class="chip">${esc(s)}</span>`).join("")}</div><p class="proof" id="proof-${gi}" aria-live="polite" hidden></p></div>`).join("");
+  $("skill-groups").addEventListener("click", e => {
+    const b = e.target.closest("button.skill"); if (!b) return;
+    const box = b.closest(".sk"), out = box.querySelector(".proof"), open = b.getAttribute("aria-expanded") === "true";
+    box.querySelectorAll("button.skill").forEach(x => x.setAttribute("aria-expanded", "false"));
+    if (open) { out.hidden = true; out.innerHTML = ""; return; }
+    b.setAttribute("aria-expanded", "true");
+    out.innerHTML = `<b>${esc(b.dataset.skill)}:</b> ${proofLinks(proofOf[b.dataset.skill])}`;
+    out.hidden = false;
+  });
   $("edu").innerHTML = D.education.map(e => `<div class="edu-row"><span class="yr">${esc(e.year)}</span><div><b>${esc(e.title)}</b><div class="pl">${esc(e.place)}</div></div><span class="sc">${esc(e.score)}</span></div>`).join("");
   $("certs").innerHTML = D.certifications.map(c => `<div class="cert"><b>${esc(c.title)}</b><div class="is"><span>${esc(c.issuer)}</span><span class="num">${esc(c.year)}</span></div></div>`).join("");
   $("ach").innerHTML = D.achievements.map(a => `<div><span class="num">${esc(a.when)}</span>${esc(a.text)}</div>`).join("");
@@ -1173,7 +1238,9 @@ footer p{color:var(--mute);font-size:15px}
 
   /* hero loop: plays only while on screen; never starts by itself for people who ask for reduced motion */
   const hv = $("hero-vid"), hb = $("hero-vid-btn");
-  let userPaused = matchMedia("(prefers-reduced-motion: reduce)").matches, onScreen = false;
+  /* ...and waits for a tap on Data Saver or a slow (2G/3G) connection, to spare the ~900 KB download */
+  const conn = navigator.connection, lowData = !!(conn && (conn.saveData || /2g|3g/.test(conn.effectiveType || "")));
+  let userPaused = matchMedia("(prefers-reduced-motion: reduce)").matches || lowData, onScreen = false;
   const syncBtn = () => { hb.textContent = hv.paused ? "Play" : "Pause"; hb.setAttribute("aria-pressed", String(hv.paused)); };
   const playIfWanted = () => { if (onScreen && !userPaused) hv.play().catch(() => {}); else hv.pause(); };
   hv.addEventListener("play", syncBtn); hv.addEventListener("pause", syncBtn);
