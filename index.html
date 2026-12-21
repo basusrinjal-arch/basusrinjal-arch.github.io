@@ -1148,8 +1148,9 @@ footer p{color:var(--mute);font-size:15px}
   /* github: live, with snapshot fallback */
   const fmtDate = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); };
   const drawRepos = repos => {
-    const own = `${D.githubUser}.github.io`.toLowerCase();
-    const list = repos.filter(r => !r.fork && String(r.name).toLowerCase() !== own).sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+    /* Hide this site's own repo and the profile-README repo. */
+    const own = [`${D.githubUser}.github.io`, D.githubUser].map(s => s.toLowerCase());
+    const list = repos.filter(r => !r.fork && !own.includes(String(r.name).toLowerCase())).sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
     $("repos").innerHTML = list.length ? list.map(r => `
       <a class="repo" href="${esc(r.html_url)}" target="_blank" rel="noopener">
         <h3>${esc(r.name)}</h3>
