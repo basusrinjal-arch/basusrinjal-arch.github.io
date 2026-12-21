@@ -119,7 +119,8 @@ const DATA = {
       text: "Portfolio credit risk model computing Expected and Unexpected Loss for correlated multi-borrower portfolios; simulated correlated defaults via Monte Carlo with Cholesky decomposition and applied the Vasicek single-factor model to derive worst-case default rates and risk-weighted assets.",
       result: "EL · UL · RWA", resultNote: "Monte Carlo + Vasicek",
       area: ["Credit Risk"],
-      tags: ["Credit Risk", "Excel", "Monte Carlo"]
+      tags: ["Credit Risk", "Excel", "Monte Carlo"],
+      link: "https://github.com/basusrinjal-arch/RISK-PROJECTS/tree/main/pd-lgd-model"
     },
     {
       id: "ecl",
@@ -127,7 +128,8 @@ const DATA = {
       text: "Designed an IFRS 9 ECL engine over a 14,400-loan retail book and a seven-driver reserve walk explaining quarter-on-quarter movement, delivered as a 12-tab Excel workbook and Power BI model for management reporting.",
       result: "14,400 loans", resultNote: "7-driver reserve walk",
       area: ["Credit Risk", "Analytics"],
-      tags: ["Credit Risk", "Excel", "Power BI"]
+      tags: ["Credit Risk", "Excel", "Power BI"],
+      link: "https://github.com/basusrinjal-arch/RISK-PROJECTS/tree/main/ecl-reserve-walk"
     },
     {
       id: "working-capital",
@@ -457,10 +459,10 @@ const DATA = {
 
   /* Shown when the live GitHub request can't run (for example inside a sandboxed viewer). */
   repoSnapshot: {
-    date: "12 Dec 2026",
+    date: "22 Dec 2026",
     repos: [
       { name: "finterm-india", description: "Live NSE/BSE financial terminal — real-time quotes, technical analysis, statistical forecasting, options pricing", language: "JavaScript", stargazers_count: 0, pushed_at: "2026-12-12T12:40:36Z", html_url: "https://github.com/basusrinjal-arch/finterm-india" },
-      { name: "RISK-PROJECTS", description: "There will be set of Risk Projects", language: null, stargazers_count: 0, pushed_at: "2026-06-19T19:43:52Z", html_url: "https://github.com/basusrinjal-arch/RISK-PROJECTS" }
+      { name: "RISK-PROJECTS", description: "Credit risk models with their files: an IFRS 9 ECL reserve walk (Python, Excel, Power BI) and a PD-LGD model with Monte Carlo and Vasicek capital (Excel)", language: "Python", stargazers_count: 0, pushed_at: "2026-12-22T00:00:00Z", html_url: "https://github.com/basusrinjal-arch/RISK-PROJECTS" }
     ]
   }
 };
@@ -1039,7 +1041,7 @@ footer p{color:var(--mute);font-size:15px}
       <div class="kpis">${c.kpis.map(k => `<div class="kpi"><b>${esc(k.v)}</b><span>${esc(k.l)}</span></div>`).join("")}</div>
       <div class="blocks">${body}</div>
       ${c.source ? `<p class="src">${esc(c.source)}</p>` : ""}
-      ${p.link ? `<p class="src"><a href="${esc(p.link)}" target="_blank" rel="noopener">View the code on GitHub →</a></p>` : ""}`;
+      ${p.link ? `<p class="src"><a href="${esc(p.link)}" target="_blank" rel="noopener">View the files on GitHub →</a></p>` : ""}`;
     lineCharts.forEach(lc => { const el = document.getElementById(lc.id); if (el) lineRO.observe(el); drawLine(lc); });
   };
   const showCase = id => {
