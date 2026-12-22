@@ -35,6 +35,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<!-- Just the rupee sign (about 4 KB). Must come after the line above: without it, each rupee sign pulls in the full extended fonts (about 170 KB). -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap&text=%E2%82%B9" rel="stylesheet">
 
 <script>
 /* ===== Edit everything about the page here ===== */
@@ -452,7 +454,7 @@ const DATA = {
   },
 
   skills: [
-    { group: "Finance", items: ["Financial Modelling", "Valuation", "Credit Risk Modelling", "IFRS 9 / ECL", "M&A Deal Evaluation", "Equity Research", "Corporate Finance & Working Capital", "Business Process Analysis"] },
+    { group: "Finance", items: ["Financial Modelling", "Valuation", "Credit Risk Modelling", "IFRS 9 / ECL", "M&A Deal Evaluation", "Equity Research", "Corporate Finance & Working Capital"] },
     { group: "Data", items: ["Data Analysis & Visualisation", "Monte Carlo Simulation"] },
     { group: "Tools", items: ["Excel", "Power BI (DAX)", "Python", "JavaScript"] },
     { group: "Working with people", items: ["Stakeholder Management", "Event & Operations Management"] }
@@ -925,7 +927,7 @@ footer p{color:var(--mute);font-size:15px}
 
 <footer>
   <div class="wrap">
-    <p>© <span id="yr"></span> <span id="foot-name"></span> · Financial analysis, credit risk and market data tools</p>
+    <p>© <span id="yr"></span> <span id="foot-name"></span> · Financial analysis, credit risk and market data tools<span id="foot-updated"></span></p>
     <div class="links" id="foot-links" style="margin:0"></div>
   </div>
 </footer>
@@ -1069,7 +1071,15 @@ footer p{color:var(--mute);font-size:15px}
   const lineRO = new ResizeObserver(() => lineCharts.forEach(drawLine));
 
   const caseIds = D.projects.filter(p => D.cases[p.id]).map(p => p.id);
-  let lastOpener = null;
+  /* Where the visitor was when they opened a case study, so closing it puts them back there.
+     Stays null when the page was opened straight on a #case- link; closing then goes to Projects. */
+  let cameFrom = null;
+  document.addEventListener("click", e => {
+    const el = e.target.closest('a[href^="#case-"], button[data-case]');
+    if (!el || $("case").contains(el) || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const sec = el.closest("section[id]");
+    cameFrom = { el, y: scrollY, hash: location.hash, name: sec && sec.id !== "projects" ? sec.querySelector("h2").textContent : "" };
+  }, true);
   const renderCase = id => {
     const p = D.projects.find(x => x.id === id), c = D.cases[id];
     lineCharts.length = 0; lineRO.disconnect();
@@ -1094,24 +1104,32 @@ footer p{color:var(--mute);font-size:15px}
   const showCase = id => {
     const box = $("case");
     if (!id || !D.cases[id]) {
-      if (!box.hidden) { box.hidden = true; document.body.style.overflow = ""; lineRO.disconnect(); if (lastOpener && document.contains(lastOpener)) lastOpener.focus(); }
+      if (!box.hidden) { box.hidden = true; document.body.style.overflow = ""; lineRO.disconnect(); if (cameFrom && document.contains(cameFrom.el)) cameFrom.el.focus({ preventScroll: true }); cameFrom = null; }
       return;
     }
     box.hidden = false; box.scrollTop = 0; document.body.style.overflow = "hidden";
     renderCase(id);
+    $("case-close").textContent = cameFrom && cameFrom.name ? `← Back to ${cameFrom.name}` : "← All projects";
     $("case-close").focus();
   };
   const fromHash = () => { const h = location.hash.slice(1); showCase(h.startsWith("case-") ? h.slice(5) : null); };
   const go = id => { location.hash = id ? `case-${id}` : "projects"; };
+  const closeCase = () => {
+    const from = cameFrom;
+    if (!from) return go(null);
+    history.replaceState(null, "", location.pathname + location.search + from.hash);
+    showCase(null);
+    scrollTo({ top: from.y, behavior: "instant" });
+  };
   $("proj-grid").addEventListener("click", e => {
     const b = e.target.closest("button[data-case]"); if (!b) return;
-    lastOpener = b; go(b.dataset.case);
+    go(b.dataset.case);
   });
-  $("case-close").addEventListener("click", () => go(null));
+  $("case-close").addEventListener("click", closeCase);
   const moveCase = d => { const cur = location.hash.slice(6), i = caseIds.indexOf(cur); go(caseIds[(i + d + caseIds.length) % caseIds.length]); };
   $("case-prev").addEventListener("click", () => moveCase(-1));
   $("case-next").addEventListener("click", () => moveCase(1));
-  $("case").addEventListener("click", e => { if (e.target.id === "case") go(null); });
+  $("case").addEventListener("click", e => { if (e.target.id === "case") closeCase(); });
 
   /* gallery: native scroller with buttons, arrow keys and a page counter */
   const galCount = (gal, i) => { gal.dataset.i = i; const n = gal.parentElement.querySelector(".gal-n"); if (n) n.textContent = `${i + 1} / ${gal.children.length}`; };
@@ -1136,7 +1154,7 @@ footer p{color:var(--mute);font-size:15px}
     clearTimeout(galTimer);
     galTimer = setTimeout(() => { delete g.dataset.busy; galCount(g, Math.round(g.scrollLeft / g.clientWidth)); }, 150);
   }, true);
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("case").hidden) go(null); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("case").hidden) closeCase(); });
   window.addEventListener("hashchange", fromHash);
   fromHash();
 
@@ -1212,6 +1230,11 @@ footer p{color:var(--mute);font-size:15px}
 
   /* github: live, with snapshot fallback */
   const fmtDate = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); };
+  /* Footer date: when this page was last published, from the server. Without that header browsers report "now", so skip it. */
+  {
+    const pub = new Date(document.lastModified);
+    if (location.protocol.startsWith("http") && Date.now() - pub > 60000) $("foot-updated").textContent = ` · Last updated ${fmtDate(pub)}`;
+  }
   const drawRepos = repos => {
     /* Hide this site's own repo and the profile-README repo. */
     const own = [`${D.githubUser}.github.io`, D.githubUser].map(s => s.toLowerCase());
