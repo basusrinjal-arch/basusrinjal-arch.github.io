@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://basusrinjal-arch.github.io/">
 <meta property="og:title" content="Srinjal Basu | Valuation, Credit Risk & Market Data Projects">
 <meta property="og:description" content="Case studies from my own models: IFRS 9 ECL reserve walk, PD-LGD credit risk, peer benchmarking, a Power BI dashboard and Finterm India, a live NSE/BSE terminal.">
-<meta property="og:image" content="https://basusrinjal-arch.github.io/og-v3.png">
+<meta property="og:image" content="https://basusrinjal-arch.github.io/og-v4.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Srinjal Basu portfolio: name, headline and a real Finterm India screen showing the Reliance price chart">
@@ -48,7 +48,7 @@ const DATA = {
   location: "Gurgaon / Kolkata, India",
   /* One string per paragraph. */
   bio: [
-    "I build things that turn financial data into decisions. Since June 2026 I've been building Finterm India, a live NSE/BSE market terminal: real-time equities and option chains, Black-Scholes Greeks, news-sentiment scoring, RSI screens, and RBI policy rates alongside FII/DII flows.",
+    "I build things that turn financial data into decisions. Since June 2026 I've been building Finterm India, a live NSE/BSE market terminal: stock prices and charts, Black-Scholes option prices and Greeks, strategy backtests, portfolio risk and stress tests, and RBI policy rates alongside FII/DII flows.",
     "On the credit side, I built an IFRS 9 ECL engine over a 14,400-loan retail book with a seven-driver reserve walk, and a portfolio PD-LGD model using Monte Carlo simulation, Cholesky decomposition and the Vasicek model.",
     "On the corporate finance side, I've benchmarked working capital across Indian auto-component makers and run a 25-ratio peer analysis of Pidilite.",
     "Most recently I evaluated 45 M&A submissions for Virtus Capitalis, Finception's national case competition, and shortlisted the 15 finalists."
@@ -124,8 +124,8 @@ const DATA = {
       id: "finterm",
       short: "Finterm India",
       title: "Finterm India: Live Market Data Terminal",
-      text: "Built and operate a live Indian market trade terminal combining real-time equities, option chains, Greeks, news-sentiment scoring and RBI/FII-DII flows: an end-to-end data product from vendor APIs to user-facing analytics.",
-      result: "Live", resultNote: "equities · options · Greeks · flows",
+      text: "Built and operate a live Indian market trade terminal combining stock prices, option pricing and Greeks, backtests, portfolio risk and RBI/FII-DII flows: an end-to-end data product from vendor APIs to user-facing analytics.",
+      result: "Live", resultNote: "stocks · options · backtests · portfolio",
       area: ["Markets"],
       tags: ["Markets", "JavaScript", "Data Product"],
       link: "https://github.com/basusrinjal-arch/finterm-india",
@@ -432,9 +432,9 @@ const DATA = {
       ],
       built: "Vanilla HTML, CSS and JavaScript · Chart.js · serverless proxy for AI · GitHub Actions",
       blocks: [
-        { type: "video", title: "Demo: seven new tools in one minute", src: "images/finterm-demo.mp4", poster: "images/finterm-demo-poster.jpg",
-          note: "Recorded on the live site with real NSE prices and a demo portfolio. No sound; the captions explain each step." },
-        { type: "chips", title: "Modules", items: ["Analyse", "Technical", "Forecast", "Options & Greeks", "Macro & FII/DII flows", "Earnings", "Heatmap", "News sentiment", "Alerts", "Backtest", "Portfolio & risk", "Watchlist & compare", "Screener", "Goal & SIP planner"] },
+        { type: "video", title: "Demo: the new design in one minute", src: "images/finterm-demo-v2.mp4", poster: "images/finterm-demo-poster-v2.jpg",
+          note: "Real screens from the live site, with NSE prices of 24 Dec 2026 and a demo portfolio. No sound; the captions explain each step." },
+        { type: "chips", title: "Modules", items: ["Analyse", "Technical", "Forecast", "Options & Greeks", "Macro & FII/DII flows", "Earnings", "Heatmap", "News links", "Alerts", "Backtest", "Portfolio, tax & risk", "Watchlist & compare", "Screener", "Goal & SIP planner"] },
         { type: "steps", title: "How the data layer stays honest", items: [
           "Fetch quotes and history directly from Yahoo Finance's chart endpoint.",
           "If the browser blocks it, retry through a read-only proxy.",
@@ -587,7 +587,7 @@ nav a:hover{color:var(--ink);background:var(--panel2)}
 .term-bar .vid-btn:hover{border-color:var(--acc)}
 .term-bar .vid-btn::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
 .term-bar .vid-btn[aria-pressed="true"]::before{background:var(--mute)}
-.term-vid{display:block;width:100%;height:auto;aspect-ratio:16/10;background:#0b0e11}
+.term-vid{display:block;width:100%;height:auto;aspect-ratio:16/10;background:#e9edf1}
 .term-note{font-size:13px;color:var(--mute);padding:8px 14px;border-top:1px solid var(--line)}
 
 /* kpis */
@@ -821,9 +821,9 @@ footer p{color:var(--mute);font-size:15px}
 
         <figure class="term" style="margin:0" aria-label="Screen recording of Finterm India">
           <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><b>Finterm India</b> market view<button type="button" class="vid-btn" id="hero-vid-btn" aria-controls="hero-vid" aria-pressed="false">Pause</button></div>
-          <video class="term-vid" id="hero-vid" muted loop playsinline preload="none" poster="images/finterm-loop-poster.jpg" width="1200" height="750"
-            aria-label="Real Finterm India screens: a Reliance price chart, a sector heatmap, a watchlist, a backtest and the SIP planner"><source src="images/finterm-loop.mp4" type="video/mp4"></video>
-          <figcaption class="term-note">Real screens from Finterm India with live NSE prices, recorded 19 Dec 2026. <a href="https://basusrinjal-arch.github.io/finterm-india/" target="_blank" rel="noopener">Open the live terminal ↗</a></figcaption>
+          <video class="term-vid" id="hero-vid" muted loop playsinline preload="none" poster="images/finterm-loop-poster-v2.jpg" width="1200" height="750"
+            aria-label="Real Finterm India screens: a Reliance price chart beside a watchlist, a candlestick chart, a NIFTY 50 heatmap, a demo portfolio, a backtest and the SIP planner"><source src="images/finterm-loop-v2.mp4" type="video/mp4"></video>
+          <figcaption class="term-note">Real screens from Finterm India, with NSE prices of 24 Dec 2026. <a href="https://basusrinjal-arch.github.io/finterm-india/" target="_blank" rel="noopener">Open the live terminal ↗</a></figcaption>
         </figure>
       </div>
 
