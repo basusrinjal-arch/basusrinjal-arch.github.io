@@ -423,10 +423,10 @@ const DATA = {
     },
 
     "finterm": {
-      finding: "A free market terminal for NSE/BSE that labels every number as live or simulated",
+      finding: "A free market terminal for NSE/BSE that shows where each price comes from",
       kpis: [
         { v: "14", l: "modules, from quotes to backtests" },
-        { v: "3-level", l: "data fallback: direct, proxy, seeded" },
+        { v: "4-level", l: "data fallback: direct, proxy, last NSE close, seeded" },
         { v: "₹0", l: "running cost: no paid API or keys" },
         { v: "Tested", l: "CI runs the suite before every deploy" }
       ],
@@ -438,13 +438,15 @@ const DATA = {
         { type: "steps", title: "How the data layer stays honest", items: [
           "Fetch quotes and history directly from Yahoo Finance's chart endpoint.",
           "If the browser blocks it, retry through a read-only proxy.",
-          "If both fail, fall back to seeded data, and stamp the quote SIMULATED instead of LIVE.",
+          "If both fail, show the last NSE close with its date. If the price chart can't load, say so instead of drawing an invented one.",
+          "Use seeded data only for symbols with no NSE close on file, and stamp it SIMULATED instead of LIVE.",
+          "Take P/E, market cap and dividend yield from NSE's daily reports, and mark older stored figures such as beta and ROE as SAMPLE.",
           "Every request times out (6s direct, 12s via proxy); quotes cache for 30 seconds and history for 10 minutes.",
           "After four failures in a row, live calls pause for 60 seconds and the status bar says so."
         ] },
         { type: "pages", title: "Models inside", items: [
           { name: "Forecast", text: "Drift and volatility fitted to a year of daily log returns, projected as a lognormal median path with 68% and 90% cones." },
-          { name: "Options", text: "Black-Scholes pricing for NIFTY and BANKNIFTY with Delta, Gamma, Theta and Vega, using the RBI repo rate as the risk-free rate." },
+          { name: "Options", text: "Black-Scholes prices and Greeks for NIFTY and BANKNIFTY next to NSE's closing prices, for real expiry dates and lot sizes. Payoff charts for up to six options show breakevens, the most you can make or lose, and a model chance of profit." },
           { name: "Backtest", text: "Five strategies with next-open fills, 15 bp costs per side, dividend-adjusted prices and Sharpe in excess of the repo rate, plus a walk-forward test that re-picks settings every six months using only past data." },
           { name: "Portfolio risk", text: "Volatility, beta, historical 95% VaR, risk contributions and a correlation heatmap; compares current weights with equal weight, minimum volatility and risk parity." }
         ] }
