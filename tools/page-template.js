@@ -78,7 +78,11 @@ ${gc}</body>
 /* Turns the page into the 1200 x 630 link picture for one project. */
 window.showOg = async id => {
   location.hash = ""; await new Promise(r => setTimeout(r, 150));
-  const p = DATA.projects.find(x => x.id === id), fig = document.querySelectorAll(".proj .fig")[DATA.projects.indexOf(p)];
+  const p = DATA.projects.find(x => x.id === id), card = document.getElementById(`open-${id}`).closest(".proj");
+  let fig = card.querySelector(".fig");
+  if (fig) fig.querySelectorAll(".clip, .clip-btn").forEach(e => e.remove());
+  else { fig = document.createElement("div"); fig.className = "fig img"; const m = new Image(); m.src = p.fig.img; m.alt = p.fig.alt; m.width = p.fig.w; m.height = p.fig.h; fig.appendChild(m); }
+  fig.classList.remove("has-clip");
   const o = document.createElement("div"); o.id = "og";
   o.innerHTML = `<style>
     #og{position:fixed;inset:0;z-index:99;background:#fff;display:grid;grid-template-columns:500px 1fr;gap:44px;padding:48px;align-items:center}

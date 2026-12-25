@@ -44,6 +44,10 @@ window.motion = (() => {
       const bars = wf ? walkBars(hb) : [...hb.querySelectorAll(".hb-t i")].map((b, i) => held(b, GROW, { duration: 700, delay: i * 70 }));
       onView(hb, charts_, () => { bars.forEach(a => a.play()); if (wf) playWalk(hb); });
     });
+    box.querySelectorAll(".flow").forEach(f => {
+      const a = [...f.children].map((li, i) => held(li, [{ opacity: 0, transform: "translateX(-10px)" }, { opacity: 1, transform: "none" }], { duration: 320, delay: i * 190 }));
+      onView(f, charts_, () => a.forEach(x => x.play()));
+    });
     box.querySelectorAll("svg").forEach(svg => {
       const plot = svg.querySelector(".plot"), steps = [...svg.querySelectorAll("rect.step")];
       const a = plot ? [held(plot, WIPE, { duration: 1100, easing: "ease-in-out" })] : steps.map((r, i) => held(r, RISE, { duration: 260, delay: i * 130 }));
@@ -55,7 +59,30 @@ window.motion = (() => {
     const hb = b.closest(".blk").querySelector(".hb.wf");
     if (still()) return;
     hb.querySelectorAll(".hb-t i").forEach(i => i.getAnimations().forEach(a => a.cancel()));
+    hb.querySelectorAll("button[data-why]").forEach(x => x.setAttribute("aria-pressed", "false"));
     walkBars(hb).forEach(a => a.play()); playWalk(hb);
+  });
+
+  /* ---- a driver someone picks: stop the walk, mark the row and say why it moved ---- */
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button[data-why]"); if (!b) return;
+    const hb = b.closest(".hb"), row = b.closest(".hb-row"), blk = b.closest(".blk"), now = blk.querySelector(".walk-now"), why = blk.querySelector(".why");
+    (walks.get(hb) || []).forEach(clearTimeout);
+    hb.querySelectorAll(".hb-t i").forEach(i => i.getAnimations().forEach(a => a.finish()));
+    hb.querySelectorAll(".hb-row").forEach(r => r.classList.toggle("now", r === row));
+    hb.querySelectorAll("button[data-why]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    now.textContent = row.dataset.say;
+    why.textContent = b.dataset.why; const t = document.createElement("b"); t.textContent = b.textContent; why.prepend(t);
+  });
+
+  /* ---- the tour: numbered points on a picture, by tap or one after another ---- */
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".spot, button[data-tour]"); if (!b) return;
+    const fig = b.closest("figure"), all = [...fig.querySelectorAll(".spot")], next = fig.querySelector("button[data-tour]"), tip = fig.querySelector(".tip");
+    const s = b.classList.contains("spot") ? b : all[(all.findIndex(x => x.getAttribute("aria-pressed") === "true") + 1) % all.length], i = all.indexOf(s);
+    all.forEach(x => x.setAttribute("aria-pressed", String(x === s)));
+    tip.textContent = s.dataset.d; const t = document.createElement("b"); t.textContent = `${i + 1}. ${s.dataset.t}`; tip.prepend(t);
+    next.textContent = i === all.length - 1 ? "Start again" : `Next point (${i + 1}/${all.length})`;
   });
 
   /* ---- numbers that count up; the written number is always what is left on the page ---- */
@@ -110,6 +137,14 @@ window.motion = (() => {
     (scroller || window).addEventListener("scroll", set, { passive: true }); addEventListener("resize", set); set();
   };
 
+  /* ---- the experience line fills as the page moves past it ---- */
+  const trail = box => {
+    const line = document.createElement("i"); line.className = "trail"; line.setAttribute("aria-hidden", "true"); box.appendChild(line);
+    if (still()) return;
+    const set = () => { const r = box.getBoundingClientRect(); line.style.transform = `scaleY(${Math.max(0, Math.min(1, (innerHeight * .62 - r.top) / r.height))})`; };
+    addEventListener("scroll", set, { passive: true }); addEventListener("resize", set); set();
+  };
+
   /* ---- the two-loan model: same formula as the workbook, UL = sqrt(UL1^2 + UL2^2 + 2 x rho x UL1 x UL2) ---- */
   const rupees = v => "₹" + Math.round(v).toLocaleString("en-IN");
   const twoLoans = (loans, rho) => {
@@ -130,5 +165,5 @@ window.motion = (() => {
     r.setAttribute("aria-valuetext", rho.toFixed(2) + ", unexpected loss " + rupees(m.ul));
   });
 
-  return { charts, count, reveal, swap, grow, progress, twoLoans, tryText, rupees };
+  return { charts, count, reveal, swap, grow, progress, trail, twoLoans, tryText, rupees };
 })();

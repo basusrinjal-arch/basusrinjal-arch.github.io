@@ -76,6 +76,14 @@ const DATA = {
   /* Visitor counter: your GoatCounter site code, e.g. "srinjal" for srinjal.goatcounter.com. Empty = off. */
   goatcounter: "srinjalbasu",
 
+  /* The strip at the top: index closes from Finterm's nightly NSE file. These figures show, with their date, if that file can't be read.
+     index: [name, symbol in the file]; snapshot values are [close, previous close]. */
+  market: {
+    file: "https://basusrinjal-arch.github.io/finterm-india/data/stocks.json",
+    index: [["NIFTY 50", "^NSEI"], ["NIFTY Bank", "^NSEBANK"], ["NIFTY IT", "^CNXIT"]],
+    snapshot: { date: "2026-12-24", "^NSEI": [25280.4, 25526], "^NSEBANK": [62977.1, 62990.5], "^CNXIT": [31582.5, 32353.1] }
+  },
+
   /* Results under the intro. Each one links to where it comes from. */
   kpis: [
     { value: "14,400", label: "loans scored in my IFRS 9 reserve model", href: "#case-ecl" },
@@ -87,6 +95,7 @@ const DATA = {
   experience: [
     {
       featured: true,
+      logo: { src: "images/logo-crest.png", alt: "CREST, the annual management fest" },
       role: "Unstop SPOC & Case Evaluator",
       org: "Virtus Capitalis (M&A case competition), CREST 2026 · Finception Club, Great Lakes Gurgaon",
       when: "Nov–Dec 2026",
@@ -104,6 +113,7 @@ const DATA = {
       tags: ["M&A", "Valuation", "Deal Evaluation", "Operations"]
     },
     {
+      logo: { src: "images/logo-finception.png", alt: "Finception" },
       role: "Co-author, NEEV Investment Fund Initiative",
       org: "Finception Club, Great Lakes Gurgaon",
       when: "Aug 2026 – Present",
@@ -113,6 +123,7 @@ const DATA = {
       tags: ["Equity Research", "Sector Analysis"]
     },
     {
+      logo: { src: "images/logo-great-lakes.png", alt: "Great Lakes Gurgaon" },
       role: "Member, Finception Club",
       org: "Great Lakes Institute of Management Gurgaon",
       when: "Aug 2026 – Present",
@@ -134,6 +145,13 @@ const DATA = {
       title: "Finterm India: Live Market Data Terminal",
       text: "A free NSE/BSE market terminal I built and run: prices and charts, option payoffs, strategy backtests, and portfolio risk. Every price shows where it came from.",
       fig: { img: "images/finterm-payoff.jpg", w: 1020, h: 746, alt: "Finterm India option payoff chart for a NIFTY 25,300 call: most you can lose ₹7,420, breakeven 25,414" },
+      /* The large showcase: one screen per button. */
+      screens: [
+        { name: "Options", src: "images/finterm-screen-options.jpg", text: "What an option can make or lose, where it breaks even, and a model chance of profit.", alt: "Finterm India option payoff chart for a NIFTY 25,300 call: most you can lose ₹7,420, breakeven 25,414" },
+        { name: "Charts", src: "images/finterm-screen-technical.jpg", text: "Candles, volume and moving averages, with the RSI and MACD readings spelled out.", alt: "Finterm India candlestick chart of Reliance with moving averages, volume and indicator values" },
+        { name: "Backtest", src: "images/finterm-screen-backtest.jpg", text: "A strategy tested only on days it had not seen. Here it lost 13.0% while holding the stock made 10.1%.", alt: "Finterm India walk-forward test on HDFC Bank: strategy down 13.0%, buy and hold up 10.1%" },
+        { name: "Stress test", src: "images/finterm-screen-stress.jpg", text: "What past crashes would have done to a portfolio. The holdings shown are a demo.", alt: "Finterm India stress test of a demo portfolio in the 2008, 2020, 2021-22 and 2024-25 sell-offs" }
+      ],
       area: ["Markets"],
       tags: ["Markets", "JavaScript", "Data Product"],
       link: "https://github.com/basusrinjal-arch/finterm-india",
@@ -147,6 +165,7 @@ const DATA = {
       title: "Quantitative Credit Risk Model (PD-LGD)",
       text: "Expected and unexpected loss for a portfolio of loans, with linked defaults simulated by Monte Carlo and Cholesky, and capital from the Vasicek model.",
       fig: { title: "Unexpected loss, ₹: linked defaults raise it", block: 1 },
+      clip: { src: "images/clip-pd-lgd.mp4", of: "the Excel model" },
       area: ["Credit Risk"],
       tags: ["Credit Risk", "Excel", "Monte Carlo"],
       link: "https://github.com/basusrinjal-arch/RISK-PROJECTS/tree/main/pd-lgd-model"
@@ -159,6 +178,7 @@ const DATA = {
       title: "ECL Reserve Walk & Reporting Pack (IFRS 9)",
       text: "An IFRS 9 engine over 14,400 loans, and a seven-driver walk that explains why the reserve rose 20.9% while the book grew only 1.9%.",
       fig: { title: "Loan-loss reserve, ₹ crore (scale starts at 18)", block: 0 },
+      clip: { src: "images/clip-ecl.mp4", of: "the Excel workbook" },
       area: ["Credit Risk", "Analytics"],
       tags: ["Credit Risk", "Excel", "Power BI"],
       link: "https://github.com/basusrinjal-arch/RISK-PROJECTS/tree/main/ecl-reserve-walk"
@@ -171,6 +191,7 @@ const DATA = {
       title: "Working Capital & Cost Diagnostic: Indian Auto Components",
       text: "Four auto-parts makers over five years. Sundram Fasteners' cash cycle stretched by up to 55 days while Endurance and Bharat Forge shortened theirs.",
       fig: { title: "Cash conversion cycle, days", block: 0 },
+      clip: { src: "images/clip-working-capital.mp4", of: "the Excel model" },
       area: ["Corporate Finance"],
       tags: ["Corporate Finance", "Excel"]
     },
@@ -182,6 +203,7 @@ const DATA = {
       title: "Financial Ratio & Peer Benchmarking: Pidilite Industries",
       text: "An 8-sheet Excel model of 25 ratios against five listed peers, with DuPont and trend analysis over FY22–FY26.",
       fig: { title: "Return on capital (ROCE), FY26", block: 0 },
+      clip: { src: "images/clip-pidilite.mp4", of: "the Excel model" },
       area: ["Valuation", "Corporate Finance"],
       tags: ["Valuation", "Equity Research", "Excel"]
     },
@@ -193,6 +215,7 @@ const DATA = {
       title: "Power BI Revenue Dashboard: Pinnacle Electronics Inc",
       text: "A Power BI report on ₹75.93 million revenue and 14,868 customers. One category, Consumer Electronics, brings in 90% of it.",
       fig: { img: "images/pbi-thumb.jpg", w: 664, h: 485, alt: "Power BI chart of weekly revenue and profit, 2023 to 2025, with cards for quantity sold and return rate" },
+      clip: { src: "images/clip-power-bi.mp4", of: "the Power BI report" },
       area: ["Analytics"],
       tags: ["Power BI", "DAX", "Analytics"]
     }
@@ -202,6 +225,13 @@ const DATA = {
   /* Case studies: one per project id. Block types: bars, waterfall, line, table, steps, chips, pages, text. */
   cases: {
     "ecl": {
+      flow: [
+        { t: "Loan book", d: "14,400 loans in five retail segments" },
+        { t: "Stage each loan", d: "1 healthy, 2 slipping, 3 in default" },
+        { parts: [["PD", "How likely is a default?"], ["LGD", "How much would be lost?"], ["EAD", "How much would be owed?"]] },
+        { t: "Weigh three futures", d: "Upside, base and downside" },
+        { t: "Reserve", d: "₹23.73 Cr, with overlays", hi: true }
+      ],
       finding: "The reserve rose 20.9% while the book grew 1.9%: credit quality and the macro forecast drove it, not volume",
       kpis: [
         { v: "₹19.64 → ₹23.73 Cr", l: "ECL allowance, Q1 to Q2" },
@@ -215,13 +245,13 @@ const DATA = {
           min: 18, max: 24.2,
           rows: [
             { label: "Opening, 31 Mar", total: 19.64 },
-            { label: "Write-offs", d: -0.66 },
-            { label: "Book movement", d: -0.16 },
-            { label: "Credit quality", d: 2.91 },
-            { label: "Collateral / LGD", d: 0.35 },
-            { label: "Macro forecast", d: 1.37 },
-            { label: "Model change", d: 0.12 },
-            { label: "Overlay", d: 0.16 },
+            { label: "Write-offs", d: -0.66, why: "28 loans were written off. They left the book, and the reserve held against them left with them." },
+            { label: "Book movement", d: -0.16, why: "1,525 loans were added and 252 closed. Repayments on older loans released more reserve than the new loans needed, so growth itself added nothing." },
+            { label: "Credit quality", d: 2.91, why: "Borrowers fell behind and default risk was marked up. 104 loans slipped from Stage 2 to Stage 3, and the reserve on those alone rose by ₹2.29 Cr over the quarter." },
+            { label: "Collateral / LGD", d: 0.35, why: "The property and vehicles behind the loans were revalued, so more would be lost in a default. Loans against property moved most, by about 4%." },
+            { label: "Macro forecast", d: 1.37, why: "The economic outlook got worse: the downside scenario was made harsher and its weight went from 25% to 28%. No loan had to change for this to raise the reserve." },
+            { label: "Model change", d: 0.12, why: "Three settings were updated. Credit card drawdown (45% to 52%) and home loan loss rate (18% to 19%) pushed the reserve up; personal loan loss rate (72% to 68%) pulled it down." },
+            { label: "Overlay", d: 0.16, why: "The manual top-up on unsecured loans rose from 7% to 10.5%. A separate 3% top-up on loans against property was released, which offset part of it." },
             { label: "Closing, 30 Jun", total: 23.73 }
           ] },
         { type: "bars", title: "Where coverage moved, change in basis points", note: "Credit cards took the largest coverage increase: exposure rose 19% and the CCF was recalibrated from 45% to 52%.",
@@ -232,19 +262,19 @@ const DATA = {
             { label: "LAP", v: 16, show: "+16 bps" },
             { label: "Home Loan", v: 7, show: "+7 bps" }
           ] },
-        { type: "table", title: "Stage migration, Q1 to Q2 (loan count)", note: "The 104 loans that slipped from Stage 2 to Stage 3 added ₹2.29 Cr of reserve, more than half the quarter's movement.",
-          head: ["From \\ To", "Stage 1", "Stage 2", "Stage 3", "Stayed"],
-          rows: [
-            ["Stage 1", "11,998", "656", "0", "94.8%"],
-            ["Stage 2", "264", "972", "104", "72.5%"],
-            ["Stage 3", "0", "0", "126", "100%"]
-          ] },
         { type: "bars", title: "Probability-weighted scenarios, Q2 ECL ₹ crore", note: "Losses rise faster in a bad state than they fall in a good one, so the weighted reserve sits ₹3.97 Cr (21%) above the base case.",
           rows: [
             { label: "Upside · 17.5%", v: 15.20, show: "15.20" },
             { label: "Base · 54.5%", v: 18.70, show: "18.70" },
             { label: "Downside · 28%", v: 35.07, show: "35.07", down: true },
             { label: "Weighted", v: 22.67, show: "22.67", hi: true }
+          ] },
+        { type: "table", title: "Stage migration, Q1 to Q2 (loan count)", note: "The 104 loans that slipped from Stage 2 to Stage 3 added ₹2.29 Cr of reserve, more than half the quarter's movement.",
+          head: ["From \\ To", "Stage 1", "Stage 2", "Stage 3", "Stayed"],
+          rows: [
+            ["Stage 1", "11,998", "656", "0", "94.8%"],
+            ["Stage 2", "264", "972", "104", "72.5%"],
+            ["Stage 3", "0", "0", "126", "100%"]
           ] },
         { type: "table", title: "The ordering problem: same total, different split", note: "A sequential walk hands every interaction to whichever driver comes second. The Shapley value averages over all 5,040 orderings (128 engine re-runs).",
           head: ["Driver", "Standard", "Reversed", "Shapley"],
@@ -271,6 +301,13 @@ const DATA = {
     },
 
     "pd-lgd": {
+      flow: [
+        { parts: [["PD", "How likely is a default?"], ["LGD", "How much would be lost?"], ["EAD", "How much is lent?"]] },
+        { t: "Expected loss", d: "The average: ₹16,650" },
+        { t: "Link the loans", d: "Defaults tend to come together" },
+        { t: "Unexpected loss", d: "How far losses swing: ₹64,990", hi: true },
+        { t: "Test by simulation", d: "1,000 random trials" }
+      ],
       finding: "Correlation lifts unexpected loss about 13% on a three-loan book, and a 0.8% point-in-time PD implies a 22.3% worst-case default rate",
       kpis: [
         { v: "₹16,650", l: "expected loss, three-loan portfolio" },
@@ -319,6 +356,13 @@ const DATA = {
     },
 
     "working-capital": {
+      flow: [
+        { t: "Company accounts", d: "Four auto-parts makers, five years" },
+        { parts: [["Stock", "Days goods sit unsold"], ["Customers", "Days to get paid"], ["Suppliers", "Days taken to pay"]] },
+        { t: "Cash cycle", d: "Stock + customers − suppliers: 173 days" },
+        { t: "Gap to peers", d: "87 days longer than the median" },
+        { t: "Cash tied up", d: "₹1,496 Cr", hi: true }
+      ],
       finding: "Sundram Fasteners' cash cycle stretched 55 days in four years, doubling its gap to peers and tying up ₹1,496 Cr",
       kpis: [
         { v: "119 → 173 days", l: "Sundram cash conversion cycle, FY22 → FY26" },
@@ -343,29 +387,36 @@ const DATA = {
             { label: "Receivables (DSO 75 → 89)", v: 14.6, show: "+14.6" },
             { label: "Payables (DPO 101 → 91)", v: 10.7, show: "+10.7" }
           ] },
-        { type: "table", title: "FY26 snapshot, ₹ crore", head: ["Company", "Revenue", "CCC (days)", "Gap to median", "Opex % of revenue"],
-          rows: [
-            ["Sundram Fasteners", "6,289", "173", "+87", "84.1%"],
-            ["Bharat Forge", "16,812", "136", "+49", "82.7%"],
-            ["Uno Minda", "19,658", "37", "−49", "88.6%"],
-            ["Endurance", "14,596", "−6", "−92", "86.5%"]
-          ] },
         { type: "steps", title: "Method", items: [
           "Five years of revenue, cost and balance-sheet lines from Screener exports; trade payables from annual reports.",
           "DSO, DIO and DPO on a consistent COGS definition across all four companies.",
           "Each company's gap to the four-peer median CCC, converted to rupees at its revenue per day.",
           "Cost structure by line as a share of revenue against the peer median.",
           "Finding holds across alternative cost definitions: Sundram's lengthening ranges from 36 to 55 days."
-        ] }
+        ] },
+        { type: "table", title: "FY26 snapshot, ₹ crore", head: ["Company", "Revenue", "CCC (days)", "Gap to median", "Opex % of revenue"],
+          rows: [
+            ["Sundram Fasteners", "6,289", "173", "+87", "84.1%"],
+            ["Bharat Forge", "16,812", "136", "+49", "82.6%"],
+            ["Uno Minda", "19,658", "37", "−49", "88.5%"],
+            ["Endurance", "14,596", "−6", "−92", "86.5%"]
+          ] }
       ],
       source: "Public company filings, ₹ crore."
     },
 
     "pidilite": {
+      flow: [
+        { t: "Company accounts", d: "Pidilite, FY22 to FY26" },
+        { t: "25 ratios", d: "Liquidity, profit, efficiency, debt, value" },
+        { parts: [["Margin", "Profit per rupee sold"], ["Turnover", "Sales per rupee of assets"], ["Leverage", "Assets per rupee of equity"]] },
+        { t: "Return on equity", d: "18.8% to 22.8%" },
+        { t: "Against five peers", d: "ROCE 27.8% vs 16.5%", hi: true }
+      ],
       finding: "Pidilite earns 27.8% on capital against a 16.5% peer average, and ROE rose on margins, not leverage",
       kpis: [
         { v: "27.8%", l: "ROCE FY26 vs 16.5% peer average" },
-        { v: "18.9% → 22.8%", l: "ROE, FY22 → FY26" },
+        { v: "18.8% → 22.8%", l: "ROE, FY22 → FY26" },
         { v: "97 → 67 days", l: "cash conversion cycle" },
         { v: "19.6%", l: "net profit CAGR, FY22–FY26" }
       ],
@@ -380,19 +431,27 @@ const DATA = {
             { label: "Deepak Nitrite", v: 10.2, show: "10.2%" },
             { label: "Guj. Fluorochem", v: 7.9, show: "7.9%" }
           ] },
+        { type: "bars", title: "Four-year growth (CAGR, FY22–FY26)", pct: true,
+          rows: [
+            { label: "Net sales", v: 10.1, show: "10.1%" },
+            { label: "EBITDA", v: 17.4, show: "17.4%" },
+            { label: "Net profit", v: 19.6, show: "19.6%", hi: true }
+          ] },
         { type: "table", title: "DuPont: what moved ROE", note: "Net margin did the work. Asset turnover slipped as investments grew, and the equity multiplier fell slightly.",
           head: ["", "FY22", "FY23", "FY24", "FY25", "FY26"],
           rows: [
             ["Net profit margin", "12.2%", "10.9%", "14.1%", "16.0%", "16.9%"],
             ["Asset turnover", "1.04×", "1.12×", "1.03×", "0.94×", "0.95×"],
             ["Equity multiplier", "1.48×", "1.46×", "1.44×", "1.43×", "1.42×"],
-            ["ROE", "18.9%", "17.9%", "20.8%", "21.5%", "22.8%"]
+            ["ROE", "18.8%", "17.9%", "20.8%", "21.5%", "22.8%"]
           ] },
-        { type: "bars", title: "Four-year growth (CAGR, FY22–FY26)", pct: true,
+        { type: "bars", title: "Return on equity, FY22 to FY26", pct: true, max: 26, note: "ROE rose four points while leverage slipped, so the gain came from margins.",
           rows: [
-            { label: "Net sales", v: 10.1, show: "10.1%" },
-            { label: "EBITDA", v: 17.4, show: "17.4%" },
-            { label: "Net profit", v: 19.6, show: "19.6%", hi: true }
+            { label: "FY22", v: 18.8, show: "18.8%" },
+            { label: "FY23", v: 17.9, show: "17.9%" },
+            { label: "FY24", v: 20.8, show: "20.8%" },
+            { label: "FY25", v: 21.5, show: "21.5%" },
+            { label: "FY26", v: 22.8, show: "22.8%", hi: true }
           ] },
         { type: "table", title: "Balance sheet and valuation, FY26", note: "Valuation multiples at the 25 Sep 2026 price.",
           head: ["Measure", "Pidilite"],
@@ -408,6 +467,13 @@ const DATA = {
     },
 
     "power-bi": {
+      flow: [
+        { parts: [["Sales", "What was sold"], ["Returns", "What came back"], ["Lookups", "Products, customers, places"]] },
+        { t: "Star schema", d: "Tables joined into one model" },
+        { t: "DAX measures", d: "Revenue, profit, targets, return rate" },
+        { t: "Four report pages", d: "Dashboard, map, product, customer" },
+        { t: "Finding", d: "One category makes 90% of revenue", hi: true }
+      ],
       finding: "Consumer Electronics brings in 90% of ₹75.93M revenue, and high-income customers 61% of it",
       kpis: [
         { v: "₹75.93M", l: "revenue tracked" },
@@ -418,10 +484,10 @@ const DATA = {
       built: "Power BI report, 4 pages · DAX measures · star schema with sales, returns and lookup tables",
       blocks: [
         { type: "gallery", title: "The report", items: [
-          { src: "images/pbi-dashboard.jpg", name: "Dashboard", text: "Monthly revenue, profit, quantity and returns against targets; revenue by category; weekly revenue vs profit; headline cards; year slicer.", alt: "Power BI dashboard page with monthly KPIs against targets, revenue by category donut, weekly revenue vs profit line chart and total revenue, profit, quantity and return rate cards" },
-          { src: "images/pbi-map-v2.jpg", name: "Map", text: "Revenue by country across 12 markets.", alt: "Power BI map with a revenue bubble on each of 12 countries, sized by total revenue" },
-          { src: "images/pbi-product.jpg", name: "Product", text: "Quantity and profit by category, weekly units sold vs returned, and a product table with revenue, units and return rate.", alt: "Power BI product page with quantity and profit by category, weekly quantity sold vs returned, and a product table with revenue, quantity and return rate" },
-          { src: "images/pbi-customer.jpg", name: "Customer", text: "Customer count and revenue per customer, weekly customers, revenue by income level and occupation, and top customers.", alt: "Power BI customer page with total customers, average revenue per customer, weekly customers chart, revenue by income level and occupation, and top customers table" }
+          { src: "images/pbi-dashboard.jpg", name: "Dashboard", w: 1325, h: 745, points: [[556,40,"Year filter","Tick a year to filter the page."],[734,14,"Monthly figures against targets","Each card compares the month with its goal. Red marks a miss."],[590,262,"Where revenue comes from","Consumer Electronics brings in ₹68.57M, or 90.31%."],[1298,264,"Weekly revenue and profit","Both climb through 2024, and profit follows revenue."],[252,612,"Headline totals","₹75.93M revenue, ₹24.37M profit, 95,380 units and a 2.22% return rate."]], text: "Monthly revenue, profit, quantity and returns against targets; revenue by category; weekly revenue vs profit; headline cards; year slicer.", alt: "Power BI dashboard page with monthly KPIs against targets, revenue by category donut, weekly revenue vs profit line chart and total revenue, profit, quantity and return rate cards" },
+          { src: "images/pbi-map-v2.jpg", name: "Map", w: 1185, h: 704, points: [[759,250,"Revenue by country","A bigger bubble means more revenue. India and the United States are the largest."],[330,694,"One colour per country","The report covers 12 countries."]], text: "Revenue by country across 12 markets.", alt: "Power BI map with a revenue bubble on each of 12 countries, sized by total revenue" },
+          { src: "images/pbi-product.jpg", name: "Product", w: 1325, h: 745, points: [[572,30,"Units by category","Consumer Electronics is 85.93% of everything sold."],[1234,30,"Profit by category","The same category makes ₹22.17M, or 90.95% of profit."],[585,332,"Sold against returned","Sales pass 1,600 units a week in 2024 while returns stay low."],[652,342,"Product table","Bars show revenue and units. Darker red means more returns."],[1292,598,"Most returned product","AirSense Sensor Pack, Blue has the highest return rate."]], text: "Quantity and profit by category, weekly units sold vs returned, and a product table with revenue, units and return rate.", alt: "Power BI product page with quantity and profit by category, weekly quantity sold vs returned, and a product table with revenue, quantity and return rate" },
+          { src: "images/pbi-customer.jpg", name: "Customer", w: 1325, h: 745, points: [[168,28,"Customers","14,868 customers, worth ₹5,107 each on average."],[1276,60,"Customers per week","The busiest weeks are in 2024."],[334,386,"By income level","High-income customers bring in ₹46.02M, or 60.62%."],[664,386,"By occupation","Professionals are the largest group, at 40.3%."],[1186,378,"Top customers","Ranked by revenue, with units bought."]], text: "Customer count and revenue per customer, weekly customers, revenue by income level and occupation, and top customers.", alt: "Power BI customer page with total customers, average revenue per customer, weekly customers chart, revenue by income level and occupation, and top customers table" }
         ] },
         { type: "bars", title: "Revenue concentration", pct: true, max: 100,
           rows: [
@@ -445,6 +511,13 @@ const DATA = {
     },
 
     "finterm": {
+      flow: [
+        { t: "You pick a stock", d: "Any NSE or BSE share" },
+        { t: "Ask Yahoo Finance", d: "Straight from your browser" },
+        { t: "Blocked? Use a proxy", d: "Same data, read-only" },
+        { t: "Still nothing?", d: "Show the last NSE close, dated" },
+        { t: "Label the price", d: "You always see where it came from", hi: true }
+      ],
       finding: "A free market terminal for NSE/BSE that shows where each price comes from",
       kpis: [
         { v: "15", l: "modules, from quotes to backtests" },
@@ -487,7 +560,7 @@ const DATA = {
      Skills not listed here stay as plain chips. */
   skillProof: {
     "Financial Modelling": ["ecl", "pd-lgd", "pidilite", "working-capital"],
-    "Valuation": ["pidilite", { exp: "M&A case evaluation" }],
+    "Valuation": ["pidilite", { exp: "Virtus Capitalis case competition" }],
     "Credit Risk Modelling": ["ecl", "pd-lgd"],
     "IFRS 9 / ECL": ["ecl"],
     "M&A Deal Evaluation": [{ exp: "Virtus Capitalis case competition" }],
@@ -909,6 +982,145 @@ rect.step.dn{transform-origin:top}
   .mkt{animation:wipe 2.4s ease-in-out .3s backwards}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.proj,.try .try-bar,.wf .hb-row{transition:none}.walk-bar button{display:none}}
+
+/* ===== market strip ===== */
+.ticker{border-bottom:1px solid var(--line);background:var(--panel2);font-size:15.5px}
+.ticker .wrap{display:flex;align-items:center;gap:4px 26px;min-height:42px;padding-block:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.ticker .wrap>span{flex:none}
+.ticker b{font-weight:600}
+.ticker .up{color:light-dark(#14713f,#5fd39a)}.ticker .down{color:light-dark(#b42318,#ff9b8f)}
+.ticker .asof{margin-left:auto;color:var(--mute)}
+
+/* ===== Finterm showcase ===== */
+.proj.show{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);background:#14212b;color:#fff;border-color:#2c3b47}
+.proj.show .pbody{padding:clamp(24px,3vw,44px);justify-content:center}
+.proj.show h3{font-size:clamp(28px,3.2vw,42px);font-weight:700;letter-spacing:-.01em}
+.proj.show .pbody p,.proj.show .foot .tags{color:#a9b8c4}
+.proj.show .pbody p{font-size:19px;margin-top:14px}
+.proj.show .foot{margin-top:0;padding-top:22px}
+.proj.show .acts{gap:6px 20px;margin-top:18px}
+.proj.show .acts a:not(.btn){color:#ffb56e}
+.proj.show .btn.primary{background:#ff9a3d;border-color:#ff9a3d;color:#1a1005}
+.screens{display:flex;flex-direction:column;padding:clamp(18px,2.4vw,32px);padding-left:0}
+.scr-tabs{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.scr-tabs button{min-height:44px;padding:0 15px;border-radius:8px;border:1px solid #3a4b58;background:none;color:#d5dee5;font-weight:500;font-size:16px;cursor:pointer}
+.scr-tabs button:hover{border-color:#ff9a3d}
+.scr-tabs button[aria-pressed=true]{background:#ff9a3d;border-color:#ff9a3d;color:#1a1005;font-weight:600}
+.scr{position:relative;aspect-ratio:1400/876;border-radius:10px;overflow:hidden;background:#e9edf1;box-shadow:0 26px 60px -24px rgb(0 0 0/.7)}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.scr img.on{opacity:1}
+.scr-say{margin-top:12px;color:#a9b8c4;font-size:16px;min-height:3em}
+.proj.show :focus-visible{outline-color:#ff9a3d}
+
+/* ===== clips on the cards ===== */
+.fig{position:relative}
+.fig.has-clip .fig-t{padding-right:104px}
+.clip{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;opacity:0;transition:opacity .25s;pointer-events:none}
+.fig.playing .clip{opacity:1}
+.clip-btn{position:absolute;z-index:2;top:8px;right:8px;min-height:32px;padding:0 11px;display:inline-flex;align-items:center;gap:7px;border-radius:8px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 94%,transparent);color:var(--ink);font-weight:500;font-size:15px;cursor:pointer}
+.clip-btn:hover{border-color:var(--acc)}
+.clip-btn::after{content:"";position:absolute;inset:-8px}
+.clip-btn::before{content:"";width:0;height:0;border-left:9px solid var(--acc);border-block:6px solid transparent}
+.fig.playing .clip-btn::before{width:9px;height:11px;border:0;border-inline:3px solid var(--acc)}
+
+/* ===== how it works ===== */
+.flow{list-style:none;margin:16px 0 0;padding:0;display:flex;align-items:stretch;gap:30px}
+.flow>li{position:relative;flex:1 1 0;display:flex;flex-direction:column;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--panel2);font-size:15.5px;line-height:1.35;color:var(--mute)}
+.flow>li.parts{padding:0;border:0;background:none;flex-grow:1.15}
+.flow .part{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:var(--panel2)}
+.flow b{display:block;color:var(--ink);font-size:17px;line-height:1.25}
+.flow>li.hi{background:var(--acc-soft);border-color:var(--acc)}
+.flow>li.hi{color:var(--ink)}
+.flow>li+li::before{content:"";position:absolute;left:-23px;top:50%;width:14px;height:2px;background:var(--acc)}
+.flow>li+li::after{content:"";position:absolute;left:-15px;top:50%;width:7px;height:7px;border:solid var(--acc);border-width:2px 2px 0 0;transform:translateY(-2.5px) rotate(45deg)}
+
+/* ===== a driver you can open ===== */
+.wf .hb-row{position:relative}
+.wf button.hb-l{font:inherit;color:inherit;color:var(--mute);background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}
+.wf button.hb-l::after{content:"";position:absolute;inset:-5px -5px}
+.wf button.hb-l:hover,.wf button.hb-l[aria-pressed=true]{color:var(--ink);text-decoration-style:solid}
+.wf button.hb-l:focus-visible{outline:0}.wf button.hb-l:focus-visible::after{outline:2px solid var(--acc);border-radius:6px}
+.why{margin-top:16px;padding:14px 18px;border-radius:10px;background:var(--acc-soft);min-height:96px;font-size:17px;max-width:none}
+.why b{display:block;font-size:18px;margin-bottom:2px}
+
+/* ===== a tour of the report ===== */
+.shot{position:relative}
+.spot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;border-radius:50%;border:2px solid #fff;background:#9c4a00;color:#fff;font-weight:600;font-size:15px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgb(0 0 0/.35)}
+.spot::before{content:"";position:absolute;inset:-7px}
+.spot:hover{background:#131b22}
+.spot[aria-pressed=true]{background:#ff9a3d;color:#1a1005;box-shadow:0 0 0 6px rgb(255 154 61/.35),0 2px 8px rgb(0 0 0/.35)}
+.gal figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px 20px}
+.tip{min-height:3em}
+.tip b{display:block}
+.gal figcaption button{flex:none;min-height:44px;padding:0 15px;border-radius:8px;border:1px solid var(--acc);background:var(--acc-soft);color:var(--acc-t);font-weight:600;font-size:16px;cursor:pointer}
+
+/* ===== experience timeline ===== */
+#exp{position:relative;--rail:178px}
+#exp::before,.trail{content:"";position:absolute;left:calc(var(--rail) + 31px);top:30px;bottom:60px;width:3px;border-radius:2px;background:var(--line)}
+.trail{background:var(--acc);transform-origin:top}
+.job,.job:first-child{grid-template-columns:calc(var(--rail) - 24px) 64px minmax(0,1fr);gap:8px 24px;border-top:0;padding:0 0 40px}
+.job .when{padding-top:19px;text-align:right}
+.job .mark{position:relative;z-index:1;width:64px;height:64px;border-radius:14px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;padding:5px}
+.job .mark img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
+.job h3{padding-top:4px}
+
+/* ===== skills and the work behind them ===== */
+.sk-wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.sk-map{position:sticky;top:88px;border-top:2px solid var(--ink);padding-top:16px}
+.sk-map p{color:var(--mute);min-height:1.5em}
+.sk-map ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.sk-map a{display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-weight:500;line-height:1.25;transition:opacity .2s,background-color .2s,border-color .2s}
+.sk-map a::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--bar);transition:background-color .2s}
+.sk-map a:hover{border-color:var(--acc)}
+.sk-map.picked a:not(.on){opacity:.45}
+.sk-map a.on{background:var(--acc-soft);border-color:var(--acc);font-weight:600}
+.sk-map a.on::before{background:var(--acc)}
+@media (min-width:901px){.sk .proof{display:none}}
+
+/* ===== the end of the page ===== */
+.contact{display:block;padding-block:clamp(56px,9vw,128px)}
+.contact h2{font-size:clamp(42px,7.4vw,104px);line-height:.98;letter-spacing:-.025em;max-width:13ch}
+.contact p{font-size:clamp(18px,1.7vw,22px);margin-top:22px}
+.contact .links{margin-top:32px}
+.contact .btn{min-height:54px;padding:0 24px;font-size:18px}
+.contact .btn:not(.primary){background:none;border-color:#4a5b68;color:#fff}
+.contact .btn:not(.primary):hover{border-color:#ff9a3d}
+
+.blk.tall{grid-row:span 2}
+.blk.tall .vid{margin-block:18px 0}
+
+@media (max-width:900px){
+  .proj.show{grid-template-columns:minmax(0,1fr)}
+  .screens{padding:0 clamp(16px,3vw,28px) 24px}
+  .proj.show .pbody{padding-bottom:22px}
+  .sk-wrap{grid-template-columns:minmax(0,1fr)}
+  .sk-map{display:none}
+  .blk.tall{grid-row:auto}
+}
+@media (max-width:860px){
+  .flow{flex-direction:column;gap:24px}
+  .flow>li.parts{flex-direction:row}
+  .flow>li+li::before{left:50%;top:-20px;width:2px;height:13px}
+  .flow>li+li::after{left:50%;top:-14px;transform:translate(-2.5px,0) rotate(135deg)}
+}
+@media (max-width:760px){
+  #exp{--rail:0px}
+  #exp::before,.trail{left:22px;top:20px}
+  .job,.job:first-child{grid-template-columns:46px minmax(0,1fr);gap:2px 14px;padding-bottom:34px}
+  .job .mark{grid-row:1/span 2;width:46px;height:46px;border-radius:10px;padding:5px}
+  .job .when{text-align:left;padding-top:0}
+  .job>div:last-child{grid-column:2}
+  .job h3{padding-top:0}
+}
+@media (max-width:560px){
+  .flow>li.parts{flex-direction:column}
+  .ticker{font-size:14.5px}.ticker .wrap{flex-wrap:wrap;gap:0 18px}.ticker .wrap>span:nth-child(2),.ticker .wrap>span:nth-child(3){display:none}.ticker .asof{margin-left:0}
+  .spot{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:14px}.spot::before{inset:-5px}
+  .gal figcaption{flex-direction:column;align-items:stretch}.tip{min-height:4.6em}
+  .why{min-height:150px}
+  .case-body .wf .hb-row .hb-l{grid-row:1}
+}
+@media (prefers-reduced-motion:reduce){.scr img,.clip,.sk-map a,.sk-map a::before{transition:none}}
 </style>
 </head>
 <body>
@@ -930,6 +1142,7 @@ rect.step.dn{transform-origin:top}
 </header>
 
 <main id="top">
+  <div class="ticker" role="group" aria-label="Index closes"><div class="wrap num" id="ticker"></div></div>
   <section class="band first">
     <svg class="mkt" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0,300L15,301L30,289L45,278L60,284L75,303L90,282L105,301L120,320L135,305L150,294L165,283L180,293L195,308L210,319L225,294L240,268L255,262L270,269L285,270L300,254L315,228L330,228L345,209L360,225L375,224L390,218L405,237L420,236L435,247L450,242L465,236L480,235L495,253L510,239L525,258L540,272L555,282L570,267L585,261L600,284L615,292L630,292L645,267L660,281L675,262L690,258L705,251L720,235L735,216L750,195L765,181L780,193L795,178L810,178L825,180L840,194L855,198L870,187L885,162L900,159L915,146L930,164L945,161L960,165L975,166L990,162L1005,160L1020,152L1035,160L1050,140L1065,126L1080,133L1095,142L1110,116L1125,116L1140,113L1155,99L1170,108L1185,124L1200,137"/></svg>
     <div class="wrap">
@@ -983,8 +1196,11 @@ rect.step.dn{transform-origin:top}
 
   <section class="band" id="skills">
     <div class="wrap">
-      <div class="sec-head"><h2>Skills</h2><p>Tap a skill to see where I used it.</p></div>
-      <div class="skills" id="skill-groups"></div>
+      <div class="sec-head"><h2>Skills</h2><p>Pick a skill and the work behind it lights up.</p></div>
+      <div class="sk-wrap">
+        <div class="skills" id="skill-groups"></div>
+        <aside class="sk-map" id="sk-map" aria-label="Where I used each skill"></aside>
+      </div>
     </div>
   </section>
 
@@ -1036,11 +1252,9 @@ rect.step.dn{transform-origin:top}
 
 <div class="closing" id="contact">
   <div class="wrap contact">
-    <div>
-      <h2>Get in touch</h2>
-      <p>Questions about a model, a role, or Finterm? The quickest way to reach me is a LinkedIn message.</p>
-    </div>
-    <a class="btn primary" id="contact-btn" href="#" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>
+    <h2>Have numbers that need a second look?</h2>
+    <p>Questions about a model, a role, or Finterm? The quickest way to reach me is a LinkedIn message.</p>
+    <div class="links" id="contact-links"></div>
   </div>
   <footer>
     <div class="wrap">
@@ -1054,7 +1268,7 @@ rect.step.dn{transform-origin:top}
 <script>
 {
   /* Movement lives in motion.js. If that file is missing, changes simply happen at once. */
-  const M = window.motion || { charts() {}, count() {}, reveal() {}, progress() {}, swap: fn => fn(), grow: (a, b, fn) => fn() };
+  const M = window.motion || { charts() {}, count() {}, reveal() {}, progress() {}, trail() {}, swap: fn => fn(), grow: (a, b, fn) => fn() };
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const D = DATA;
@@ -1086,6 +1300,31 @@ rect.step.dn{transform-origin:top}
   $("hero-links").innerHTML = linkBtns(true);
   $("kpis").innerHTML = D.kpis.map(k => `<a href="${esc(k.href)}"><b>${esc(k.value)}</b><span>${esc(k.label)}</span></a>`).join("");
 
+  /* market strip: written from the saved figures first, then from tonight's file. Only the first few hundred bytes are needed, so stop there. */
+  {
+    const draw = m => {
+      const day = new Date(m.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      $("ticker").innerHTML = D.market.index.map(([name, sym]) => {
+        const [now, was] = m[sym], ch = (now / was - 1) * 100;
+        return `<span>${esc(name)} <b>${now.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b> <span class="${ch < 0 ? "down" : "up"}">${ch < 0 ? "▼" : "▲"} ${Math.abs(ch).toFixed(2)}%</span></span>`;
+      }).join("") + `<span class="asof">NSE close, ${esc(day)} · from <a href="https://basusrinjal-arch.github.io/finterm-india/" target="_blank" rel="noopener">Finterm</a></span>`;
+    };
+    draw(D.market.snapshot);
+    (async () => {
+      const stop = new AbortController(), late = setTimeout(() => stop.abort(), 8000);
+      try {
+        const r = await fetch(D.market.file, { signal: stop.signal }); if (!r.ok) return;
+        const read = r.body.getReader(), dec = new TextDecoder(); let text = "";
+        while (text.length < 20000 && !/"index":\{[^}]*\}/.test(text)) { const { done, value } = await read.read(); if (done) break; text += dec.decode(value, { stream: true }); }
+        read.cancel().catch(() => {});
+        const ix = JSON.parse(text.match(/"index":(\{[^}]*\})/)[1]), m = { date: text.match(/"date":"(\d{4}-\d\d-\d\d)"/)[1] };
+        /* each entry: [P/E, dividend yield, close, previous close] */
+        D.market.index.forEach(([, sym]) => { m[sym] = ix[sym].slice(2, 4); if (m[sym].length !== 2 || !m[sym].every(v => v > 0)) throw 0; });
+        if (m.date >= D.market.snapshot.date) draw(m);
+      } catch (e) {} finally { clearTimeout(late); }
+    })();
+  }
+
   /* about */
   $("bio").innerHTML = [].concat(D.bio).map(p => `<p>${esc(p)}</p>`).join("");
   $("facts").innerHTML = (D.status ? `<div class="row-i"><span>Status</span><div><b class="open">${esc(D.status.label)}</b><em>${esc(D.status.detail)}</em></div></div>` : "") + [
@@ -1099,6 +1338,7 @@ rect.step.dn{transform-origin:top}
   $("exp").innerHTML = D.experience.map(j => `
     <article class="job">
       <div class="when">${esc(j.when)}</div>
+      <div class="mark">${j.logo ? `<img src="${esc(j.logo.src)}" alt="${esc(j.logo.alt)}" loading="lazy">` : ""}</div>
       <div><h3>${esc(j.role)}</h3><div class="org">${esc(j.org)}</div>
       ${j.badges ? `<div class="badges">${j.badges.map(b => `<div class="badge"><b>${esc(b.value)}</b><span>${esc(b.label)}</span></div>`).join("")}</div>` : ""}
       ${j.points.length ? `<ul>${j.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
@@ -1121,16 +1361,58 @@ rect.step.dn{transform-origin:top}
     const halves = { 0: 0, 1: 4, 2: 2 }[n % 3];
     return i < Math.min(halves, n) ? "half" : "";
   };
+  /* The showcase: one large screen, and a button for each. The other pictures load when someone reaches for them. */
+  const showScreens = p => `<div class="screens"><div class="scr-tabs" role="group" aria-label="Finterm screens">${p.screens.map((s, i) => `<button type="button" data-scr="${i}" aria-pressed="${!i}">${esc(s.name)}</button>`).join("")}</div>
+    <div class="scr">${p.screens.map((s, i) => `<img class="${i ? "" : "on"}" ${i ? "data-src" : "src"}="${esc(s.src)}" alt="${i ? "" : esc(s.alt)}" width="1400" height="876" loading="lazy">`).join("")}</div>
+    <p class="scr-say" aria-live="polite">${esc(p.screens[0].text)}</p></div>`;
+  const loadScreens = box => box.querySelectorAll("img[data-src]").forEach(m => { m.loading = "eager"; m.src = m.dataset.src; m.removeAttribute("data-src"); });
+  $("proj-grid").addEventListener("pointerover", e => { const b = e.target.closest(".screens"); if (b) loadScreens(b); });
+  $("proj-grid").addEventListener("focusin", e => { const b = e.target.closest(".screens"); if (b) loadScreens(b); });
+  $("proj-grid").addEventListener("click", e => {
+    const b = e.target.closest("button[data-scr]"); if (!b) return;
+    const box = b.closest(".screens"), list = D.projects.find(p => p.screens).screens, n = +b.dataset.scr;
+    loadScreens(box);
+    box.querySelectorAll("button[data-scr]").forEach((x, i) => x.setAttribute("aria-pressed", String(i === n)));
+    box.querySelectorAll(".scr img").forEach((m, i) => { m.classList.toggle("on", i === n); m.alt = i === n ? list[i].alt : ""; });
+    box.querySelector(".scr-say").textContent = list[n].text;
+  });
+
+  /* Card clips: silent, and fetched only when asked for. A mouse over the card plays one; the button does the same for touch and keyboard. */
+  const saver = () => { const c = navigator.connection; return !!(c && (c.saveData || /2g|3g/.test(c.effectiveType || ""))); };
+  const clipSet = (fig, on) => {
+    const v = fig.querySelector(".clip"), b = fig.querySelector(".clip-btn");
+    fig.classList.toggle("want", on);
+    b.lastChild.textContent = on ? "Stop" : "Preview"; b.setAttribute("aria-pressed", String(on));
+    if (!on) { fig.classList.remove("playing"); v.pause(); return; }
+    if (!v.src) v.src = v.dataset.src;
+    v.currentTime = 0;
+    v.play().then(() => { if (fig.classList.contains("want")) fig.classList.add("playing"); else v.pause(); }).catch(() => { if (fig.classList.contains("want")) clipSet(fig, false); });
+  };
+  let clipTimer = 0;
+  const clipCard = e => { const c = e.target.closest(".proj"); return e.pointerType === "mouse" && c && !c.contains(e.relatedTarget) ? c.querySelector(".fig.has-clip") : null; };
+  $("proj-grid").addEventListener("pointerover", e => {
+    const fig = clipCard(e); if (!fig || saver() || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    clearTimeout(clipTimer); clipTimer = setTimeout(() => { if (!fig.classList.contains("want")) clipSet(fig, true); }, 350);
+  });
+  $("proj-grid").addEventListener("pointerout", e => { const fig = clipCard(e); if (!fig) return; clearTimeout(clipTimer); if (fig.classList.contains("want")) clipSet(fig, false); });
+  $("proj-grid").addEventListener("click", e => {
+    const b = e.target.closest(".clip-btn"); if (!b) return;
+    clearTimeout(clipTimer);
+    const fig = b.closest(".fig"), on = !fig.classList.contains("want");
+    $("proj-grid").querySelectorAll(".fig.want").forEach(f => { if (f !== fig) clipSet(f, false); });
+    clipSet(fig, on);
+  });
+
   const drawProjects = () => {
     const list = filter === "All" ? D.projects : D.projects.filter(p => p.area.includes(filter));
     $("proj-grid").innerHTML = list.length ? list.map((p, i) => {
-      const size = cardSize(i, list.length);
+      const size = p.screens ? "show" : cardSize(i, list.length);
       return `
       <article class="proj ${size}" style="--vt:card-${esc(p.id)}">
-        ${cardFig(p)}
+        ${p.screens ? "" : cardFig(p)}
         <div class="pbody"><h3>${esc(p.title)}</h3>
         <p>${esc(p.text)}</p>
-        <div class="foot"><div class="tags">${esc(p.tags.join(" · "))}</div><div class="acts">${p.live && size === "wide" ? `<a class="btn primary" href="${esc(p.live)}" target="_blank" rel="noopener">Open the live terminal ↗</a>` : ""}${D.cases[p.id] ? `<a class="open-case" id="open-${esc(p.id)}" data-case="${esc(p.id)}" href="projects/${esc(p.page.slug)}/">Open case study →</a>` : ""}${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">View on GitHub</a>` : ""}</div></div></div>
+        <div class="foot"><div class="tags">${esc(p.tags.join(" · "))}</div><div class="acts">${p.live && (size === "wide" || size === "show") ? `<a class="btn primary" href="${esc(p.live)}" target="_blank" rel="noopener">Open the live terminal ↗</a>` : ""}${D.cases[p.id] ? `<a class="open-case" id="open-${esc(p.id)}" data-case="${esc(p.id)}" href="projects/${esc(p.page.slug)}/">Open case study →</a>` : ""}${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">View on GitHub</a>` : ""}</div></div></div>${p.screens ? showScreens(p) : ""}
       </article>`; }).join("") : `<p class="empty">No projects in this area yet.</p>`;
     figRO.disconnect();
     figCharts().forEach(f => { figRO.observe(f.el); f.draw(); });
@@ -1159,8 +1441,8 @@ rect.step.dn{transform-origin:top}
       let left, width, cls, show, say;
       if (r.total !== undefined) { run = r.total; left = 0; width = pos(r.total); cls = "tot"; show = r.total.toFixed(2); say = `${r.label}: ₹${show} Cr`; }
       else { const s = run, e = run + r.d; run = e; left = pos(Math.min(s, e)); width = Math.max(0.8, Math.abs(pos(e) - pos(s))); cls = r.d >= 0 ? "up" : "down"; show = (r.d >= 0 ? "+" : "−") + Math.abs(r.d).toFixed(2); say = `${r.label} ${r.d >= 0 ? "added" : "released"} ₹${Math.abs(r.d).toFixed(2)} Cr, now ₹${run.toFixed(2)} Cr`; }
-      return `<div class="hb-row ${r.total !== undefined ? "tot" : ""}" data-say="${esc(say)}"><span class="hb-l">${esc(r.label)}</span><div class="hb-t"><i class="${cls}" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%"></i></div><b>${esc(show)}</b></div>`;
-    }).join("")}</div><p class="bn">Scale starts at ₹${b.min} Cr. Orange adds to the reserve, blue releases it.</p>`;
+      return `<div class="hb-row ${r.total !== undefined ? "tot" : ""}" data-say="${esc(say)}">${r.why ? `<button type="button" class="hb-l" data-why="${esc(r.why)}" aria-pressed="false">${esc(r.label)}</button>` : `<span class="hb-l">${esc(r.label)}</span>`}<div class="hb-t"><i class="${cls}" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%"></i></div><b>${esc(show)}</b></div>`;
+    }).join("")}</div><p class="bn">Scale starts at ₹${b.min} Cr. Orange adds to the reserve, blue releases it.</p>${b.rows.some(r => r.why) ? `<p class="why" aria-live="polite"><b>What changed?</b>Pick any driver above to see what happened and why it moved the reserve.</p>` : ""}`;
   };
   /* A model the visitor can move. The sums are in motion.js, so the case study pages share them. */
   const blockTry = b => {
@@ -1181,9 +1463,18 @@ rect.step.dn{transform-origin:top}
   const blockSteps = b => `<ol class="steps">${b.items.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`;
   const blockPages = b => `<div class="pg">${b.items.map(p => `<div><b>${esc(p.name)}</b>${esc(p.text)}</div>`).join("")}</div>`;
   const blockChips = b => chips(b.items);
+  /* How it works: boxes joined by arrows. A step with `parts` is a stack of inputs used together. */
+  const blockFlow = steps => `<ol class="flow">${steps.map(s => s.parts
+    ? `<li class="parts">${s.parts.map(([t, d]) => `<div class="part"><b>${esc(t)}</b>${esc(d)}</div>`).join("")}</li>`
+    : `<li${s.hi ? ' class="hi"' : ""}><div><b>${esc(s.t)}</b>${esc(s.d)}</div></li>`).join("")}</ol>`;
+  /* Numbered points on a report page. Positions are pixels on the picture, which sits centred in a 1325 x 745 frame. */
+  const spots = g => (g.points || []).map(([x, y, t, d], i) => {
+    const k = Math.min(1325 / g.w, 745 / g.h), px = ((1325 - g.w * k) / 2 + x * k) / 13.25, py = ((745 - g.h * k) / 2 + y * k) / 7.45;
+    return `<button type="button" class="spot" style="left:${Math.min(94.5, Math.max(5.5, px)).toFixed(2)}%;top:${Math.min(92, Math.max(8, py)).toFixed(2)}%" data-t="${esc(t)}" data-d="${esc(d)}" aria-pressed="false" aria-label="${i + 1}. ${esc(t)}">${i + 1}</button>`;
+  }).join("");
   const blockGallery = b => `
     <div class="gal" tabindex="0" aria-label="${esc(b.title)}, use left and right arrow keys">${b.items.map((g, i) => `
-      <figure><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="${i ? "lazy" : "eager"}" width="1325" height="745"><figcaption><b>${esc(g.name)}</b> ${esc(g.text || "")}</figcaption></figure>`).join("")}</div>
+      <figure><div class="shot"><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="${i ? "lazy" : "eager"}" width="1325" height="745">${spots(g)}</div><figcaption><div class="tip" aria-live="polite"><b>${esc(g.name)}</b>${esc(g.text || "")}</div>${g.points ? `<button type="button" data-tour>Start the tour</button>` : ""}</figcaption></figure>`).join("")}</div>
     <div class="gal-ctl"><button type="button" data-gal="-1" aria-label="Previous page">‹ Previous</button><span class="gal-n num">1 / ${b.items.length}</span><button type="button" data-gal="1" aria-label="Next page">Next ›</button></div>`;
   const blockVideo = b => `<video class="vid" controls preload="none" playsinline width="720" height="900" poster="${esc(b.poster)}" aria-label="${esc(b.title)}"><source src="${esc(b.src)}" type="video/mp4"><a href="${esc(b.src)}">Download the video</a></video>`;
   const lineCharts = [];
@@ -1226,10 +1517,11 @@ rect.step.dn{transform-origin:top}
   /* Pictures on the project cards. Charts are drawn from the same case-study data, so the numbers can't drift apart. */
   const cardFig = p => {
     const f = p.fig; if (!f) return "";
-    if (f.img) return `<div class="fig img"><img src="${esc(f.img)}" alt="${esc(f.alt)}" width="${f.w}" height="${f.h}" loading="lazy"></div>`;
+    const clip = p.clip ? `<video class="clip" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-src="${esc(p.clip.src)}"></video><button type="button" class="clip-btn" aria-pressed="false" aria-label="Play a short clip of ${esc(p.clip.of)}"><span></span>Preview</button>` : "", has = p.clip ? " has-clip" : "";
+    if (f.img) return `<div class="fig img${has}"><img src="${esc(f.img)}" alt="${esc(f.alt)}" width="${f.w}" height="${f.h}" loading="lazy">${clip}</div>`;
     const b = D.cases[p.id].blocks[f.block];
     const inner = b.type === "bars" ? blockBars(b) : `<svg id="fig-${esc(p.id)}" role="img" aria-label="${esc(b.title)}"></svg>`;
-    return `<div class="fig"><p class="fig-t">${esc(f.title)}</p>${inner}</div>`;
+    return `<div class="fig${has}"><p class="fig-t">${esc(f.title)}</p>${inner}${clip}</div>`;
   };
   /* Upright version of the waterfall, small enough for a card: names only the ends and the two largest steps. */
   const drawWalk = (svg, b) => {
@@ -1275,12 +1567,16 @@ rect.step.dn{transform-origin:top}
   const renderCase = id => {
     const p = D.projects.find(x => x.id === id), c = D.cases[id];
     lineCharts.length = 0; lineRO.disconnect();
-    const body = c.blocks.map((b, i) => {
+    const isWide = b => ["try", "line", "gallery", "waterfall"].includes(b.type) || (b.type === "table" && b.head.length > 4) || (b.type === "pages" && b.items.length > 2);
+    const fill = new Set(); let open = null;
+    c.blocks.forEach(b => { if (isWide(b)) { if (open) fill.add(open); open = null; } else if (b.type !== "video") open = open ? null : b; });
+    if (open) fill.add(open);
+    const body = (c.flow ? `<section class="blk wide"><h3>How it works</h3>${blockFlow(c.flow)}</section>` : "") + c.blocks.map((b, i) => {
       const inner = b.type === "try" ? blockTry(b) : b.type === "bars" ? blockBars(b) : b.type === "waterfall" ? blockWaterfall(b) : b.type === "table" ? blockTable(b)
         : b.type === "steps" ? blockSteps(b) : b.type === "pages" ? blockPages(b) : b.type === "chips" ? blockChips(b) : b.type === "line" ? blockLine(b, i)
         : b.type === "gallery" ? blockGallery(b) : b.type === "video" ? blockVideo(b) : "";
-      const wide = b.type === "try" || b.type === "line" || b.type === "gallery" || b.type === "video" || b.type === "waterfall" || (b.type === "table" && b.head.length > 4) || (b.type === "pages" && b.items.length > 2);
-      return `<section class="blk ${wide ? "wide" : ""}"><h3>${esc(b.title)}</h3>${inner}${b.note ? `<p class="bn">${esc(b.note)}</p>` : ""}</section>`;
+      const wide = isWide(b) || fill.has(b);
+      return `<section class="blk${wide ? " wide" : b.type === "video" ? " tall" : ""}"><h3>${esc(b.title)}</h3>${inner}${b.note ? `<p class="bn">${esc(b.note)}</p>` : ""}</section>`;
     }).join("");
     $("case-body").innerHTML = `
       <p class="kicker">${esc(p.title)}</p>
@@ -1379,12 +1675,22 @@ rect.step.dn{transform-origin:top}
     proofOf[s] && proofLinks(proofOf[s])
       ? `<button type="button" class="chip skill" aria-expanded="false" aria-controls="proof-${gi}" data-skill="${esc(s)}">${esc(s)}</button>`
       : `<span class="chip">${esc(s)}</span>`).join("")}</div><p class="proof" id="proof-${gi}" aria-live="polite" hidden></p></div>`).join("");
+  /* The list beside the skills: every project, and the experience that skills point to. Narrow screens show the links under the skill instead. */
+  const expLabels = [...new Set(Object.values(proofOf).flat().filter(x => typeof x !== "string").map(x => x.exp))];
+  const mapSay = "Everything I've built or worked on:";
+  $("sk-map").innerHTML = `<p aria-live="polite">${mapSay}</p><ul>${D.projects.map(p => `<li><a data-at="${esc(p.id)}" href="#case-${esc(p.id)}">${esc(shortTitle(p.id))}</a></li>`).join("")}${expLabels.map(x => `<li><a data-at="${esc(x)}" href="#experience">${esc(x)}</a></li>`).join("")}</ul>`;
   $("skill-groups").addEventListener("click", e => {
     const b = e.target.closest("button.skill"); if (!b) return;
-    const box = b.closest(".sk"), out = box.querySelector(".proof"), open = b.getAttribute("aria-expanded") === "true";
-    box.querySelectorAll("button.skill").forEach(x => x.setAttribute("aria-expanded", "false"));
-    if (open) { out.hidden = true; out.innerHTML = ""; return; }
+    const map = $("sk-map"), was = b.getAttribute("aria-expanded") === "true";
+    $("skill-groups").querySelectorAll("button.skill").forEach(x => x.setAttribute("aria-expanded", "false"));
+    $("skill-groups").querySelectorAll(".proof").forEach(x => { x.hidden = true; x.innerHTML = ""; });
+    const used = was ? [] : proofOf[b.dataset.skill].map(x => typeof x === "string" ? x : x.exp);
+    map.classList.toggle("picked", !was);
+    map.querySelectorAll("a").forEach(a => a.classList.toggle("on", used.includes(a.dataset.at)));
+    map.querySelector("p").textContent = was ? mapSay : `${b.dataset.skill}: used in ${used.length} ${used.length === 1 ? "place" : "places"}`;
+    if (was) return;
     b.setAttribute("aria-expanded", "true");
+    const out = b.closest(".sk").querySelector(".proof");
     out.innerHTML = `<b>${esc(b.dataset.skill)}:</b> ${proofLinks(proofOf[b.dataset.skill])}`;
     out.hidden = false;
   });
@@ -1418,7 +1724,7 @@ rect.step.dn{transform-origin:top}
   }
 
   /* contact */
-  $("contact-btn").href = D.links.linkedin;
+  $("contact-links").innerHTML = linkBtns(true).replace("</svg>LinkedIn", "</svg>Message me on LinkedIn");
 
   /* visitor counter (GoatCounter: no cookies, no personal data). Counts page views and case-study opens. */
   if (/^[a-z0-9-]+$/.test(D.goatcounter || "")) {
@@ -1488,6 +1794,7 @@ rect.step.dn{transform-origin:top}
   document.querySelectorAll("#kpis b").forEach(M.count);
   M.reveal(document.querySelectorAll(".band:not(.first) > .wrap > *, .contact"));
   M.progress(document.querySelector(".case-top"), $("case"));
+  M.trail($("exp"));
 }
 </script>
 </body>
