@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- Built by tools/build-pages.ps1 from index.html. Edit index.html, not this file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PD-LGD Credit Risk Model in Excel: Monte Carlo and Vasicek | Srinjal Basu</title>
+<meta name="description" content="Worked example of expected and unexpected loss with correlated defaults: Cholesky, Monte Carlo and Vasicek capital, with every number and the Excel file.">
+<link rel="canonical" href="https://basusrinjal-arch.github.io/projects/pd-lgd-model/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://basusrinjal-arch.github.io/projects/pd-lgd-model/">
+<meta property="og:title" content="PD-LGD Credit Risk Model in Excel: Monte Carlo and Vasicek">
+<meta property="og:description" content="Worked example of expected and unexpected loss with correlated defaults: Cholesky, Monte Carlo and Vasicek capital, with every number and the Excel file.">
+<meta property="og:image" content="https://basusrinjal-arch.github.io/projects/pd-lgd-model/og-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Correlation lifts unexpected loss about 13% on a three-loan book, and a 0.8% point-in-time PD implies a 22.3% worst-case default rate">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"PD-LGD Credit Risk Model in Excel: Monte Carlo and Vasicek","description":"Worked example of expected and unexpected loss with correlated defaults: Cholesky, Monte Carlo and Vasicek capital, with every number and the Excel file.","url":"https://basusrinjal-arch.github.io/projects/pd-lgd-model/","mainEntityOfPage":"https://basusrinjal-arch.github.io/projects/pd-lgd-model/","image":"https://basusrinjal-arch.github.io/projects/pd-lgd-model/og-1.png","author":{"@type":"Person","name":"Srinjal Basu","url":"https://basusrinjal-arch.github.io/","sameAs":["https://www.linkedin.com/in/srinjal-basu-08677122a","https://github.com/basusrinjal-arch"]}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23131b22'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='700' font-size='28' text-anchor='middle' fill='%23ff9a3d'%3ESB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..700&amp;display=swap&amp;text=%E2%82%B9" rel="stylesheet">
+<script>try { if (localStorage.getItem("sb-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
+<link rel="stylesheet" href="/projects/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Srinjal<span>.</span></a>
+    <nav class="scroll" id="site-nav" aria-label="Sections">
+      <a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu
+    </button>
+    <button class="toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+      <span class="tl-txt" id="theme-label">Dark</span>
+    </button>
+  </div>
+</header>
+<main class="wrap page">
+  <a class="back" href="/#projects">← All projects</a>
+  <article class="case-body">
+      <p class="kicker">Quantitative Credit Risk Model (PD-LGD)</p>
+      <h1>Correlation lifts unexpected loss about 13% on a three-loan book, and a 0.8% point-in-time PD implies a 22.3% worst-case default rate</h1><p class="lead">Expected and unexpected loss for a portfolio of loans, with linked defaults simulated by Monte Carlo and Cholesky, and capital from the Vasicek model.</p>
+      <p class="built">Excel model: single borrower, two and three borrowers, Vasicek capital</p>
+      <div class="case-acts"><button type="button" class="btn" data-share="https://basusrinjal-arch.github.io/projects/pd-lgd-model/?campaign=share" data-title="PD-LGD Credit Risk Model in Excel: Monte Carlo and Vasicek">Share this case study</button><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbasusrinjal-arch.github.io%2Fprojects%2Fpd-lgd-model%2F%3Fcampaign%3Dlinkedin-share" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4z"></path></svg>Share on LinkedIn</a></div>
+      <div class="kpis"><div class="kpi"><b>₹16,650</b><span>expected loss, three-loan portfolio</span></div><div class="kpi"><b>₹57,581 → ₹64,990</b><span>unexpected loss, independent → correlated</span></div><div class="kpi"><b>22.3%</b><span>worst-case default rate at 99.9%</span></div><div class="kpi"><b>₹16,468</b><span>risk-weighted assets on ₹20,000 EAD</span></div></div>
+      <div class="blocks"><section class="blk "><h2>Unexpected loss: independent vs correlated defaults, ₹</h2><div class="hb">
+      <div class="hb-row"><span class="hb-l">2 loans · independent</span>
+        <div class="hb-t"><i class="" style="width:27.14%"></i></div>
+        <b>18,520</b></div>
+      <div class="hb-row"><span class="hb-l">2 loans · correlated</span>
+        <div class="hb-t"><i class="hi" style="width:30.71%"></i></div>
+        <b>20,955</b></div>
+      <div class="hb-row"><span class="hb-l">3 loans · independent</span>
+        <div class="hb-t"><i class="" style="width:84.38%"></i></div>
+        <b>57,581</b></div>
+      <div class="hb-row"><span class="hb-l">3 loans · correlated</span>
+        <div class="hb-t"><i class="hi" style="width:95.24%"></i></div>
+        <b>64,990</b></div></div><p class="bn">Two loans at ρ = 0.3; three loans with pairwise correlations of 0.30, 0.10 and 0.25.</p></section><section class="blk "><h2>Analytical vs Monte Carlo (one run of about 1,000 trials)</h2><div class="tbl"><table><thead><tr><th>Case</th><th>Analytical</th><th>Simulated</th></tr></thead><tbody><tr><td>Single borrower · EL</td><td>2,00,000</td><td>1,96,000</td></tr><tr><td>Single borrower · UL</td><td>8,71,780</td><td>8,63,904</td></tr><tr><td>Two loans, ρ = 0.3 · EL</td><td>5,000</td><td>5,140</td></tr><tr><td>Two loans, ρ = 0.3 · UL</td><td>20,955</td><td>19,577</td></tr></tbody></table></div><p class="bn">Simulated values move with each recalculation; they settle around the analytical figures.</p></section><section class="blk "><h2>Cholesky factor of the three-loan correlation matrix</h2><div class="tbl"><table><thead><tr><th></th><th>Loan 1</th><th>Loan 2</th><th>Loan 3</th></tr></thead><tbody><tr><td>Loan 1</td><td>1.000</td><td></td><td></td></tr><tr><td>Loan 2</td><td>0.300</td><td>0.954</td><td></td></tr><tr><td>Loan 3</td><td>0.100</td><td>0.231</td><td>0.968</td></tr></tbody></table></div><p class="bn">Multiplying independent normal draws by this lower-triangular matrix gives correlated asset values; a loan defaults when its value falls below Φ⁻¹(PD).</p></section><section class="blk "><h2>Vasicek capital for one retail exposure</h2><ol class="steps"><li>Inputs: EAD ₹20,000, LGD 35%, modelled point-in-time PD 0.8%.</li><li>Basel 'other retail' asset correlation from the PD: 12.83%.</li><li>Gaussian copula inversion turns the PIT PD into a through-the-cycle PD of 3.4%.</li><li>Worst-case default rate at 99.9% confidence: 22.3%.</li><li>Capital K = EAD × LGD × (WCDR − PD) = ₹1,317.</li><li>Risk-weighted assets = 12.5 × K = ₹16,468.</li></ol></section></div>
+      <p class="src">Model inputs are illustrative exposures set up for the exercise.</p>
+      <p class="src"><a href="https://github.com/basusrinjal-arch/RISK-PROJECTS/tree/main/pd-lgd-model" target="_blank" rel="noopener">View the files on GitHub →</a></p></article>
+  <nav class="more-cases" aria-label="More case studies">
+    <h2 class="sub">More case studies</h2>
+      <a href="/projects/finterm-india/"><b>Finterm India: Live Market Data Terminal</b><span>A free market terminal for NSE/BSE that shows where each price comes from</span></a>
+      <a href="/projects/ecl-reserve-walk/"><b>ECL Reserve Walk &amp; Reporting Pack (IFRS 9)</b><span>The reserve rose 20.9% while the book grew 1.9%: credit quality and the macro forecast drove it, not volume</span></a>
+      <a href="/projects/working-capital/"><b>Working Capital &amp; Cost Diagnostic: Indian Auto Components</b><span>Sundram Fasteners' cash cycle stretched 55 days in four years, doubling its gap to peers and tying up ₹1,496 Cr</span></a>
+      <a href="/projects/pidilite-ratio-analysis/"><b>Financial Ratio &amp; Peer Benchmarking: Pidilite Industries</b><span>Pidilite earns 27.8% on capital against a 16.5% peer average, and ROE rose on margins, not leverage</span></a>
+      <a href="/projects/power-bi-dashboard/"><b>Power BI Revenue Dashboard: Pinnacle Electronics Inc</b><span>Consumer Electronics brings in 90% of ₹75.93M revenue, and high-income customers 61% of it</span></a>
+  </nav>
+</main>
+<div class="closing" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Get in touch</h2>
+      <p>Questions about a model, a role, or Finterm? The quickest way to reach me is a LinkedIn message.</p>
+    </div>
+    <a class="btn primary" id="contact-btn" href="https://www.linkedin.com/in/srinjal-basu-08677122a" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>
+  </div>
+  <footer>
+    <div class="wrap">
+      <p>© <span id="yr">2026</span> <span id="foot-name">Srinjal Basu</span></p>
+      <div class="flinks" id="foot-links"><a href="https://www.linkedin.com/in/srinjal-basu-08677122a" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/basusrinjal-arch" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+  </footer>
+</div>
+<script src="/projects/page.js"></script>
+<script async src="https://gc.zgo.at/count.js" data-goatcounter="https://srinjalbasu.goatcounter.com/count"></script>
+</body>
+</html>

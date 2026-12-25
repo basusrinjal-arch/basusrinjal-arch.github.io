@@ -123,9 +123,13 @@ const DATA = {
 
   /* fig is the picture on the card: either an image, or `block`, the number of a chart in that project's case study below.
      The first project gets the large card. */
+  /* page: the project's own page at /projects/<slug>/. Those pages are built from this file:
+     after changing a project or its case study, run tools/build-pages.ps1. */
   projects: [
     {
       id: "finterm",
+      page: { slug: "finterm-india", title: "How Finterm India Works: a Free NSE/BSE Market Terminal",
+        desc: "How a free market terminal for Indian stocks gets its prices, what happens when a source fails, and the option pricing, backtest and risk models inside it." },
       short: "Finterm India",
       title: "Finterm India: Live Market Data Terminal",
       text: "A free NSE/BSE market terminal I built and run: prices and charts, option payoffs, strategy backtests, and portfolio risk. Every price shows where it came from.",
@@ -137,6 +141,8 @@ const DATA = {
     },
     {
       id: "pd-lgd",
+      page: { slug: "pd-lgd-model", title: "PD-LGD Credit Risk Model in Excel: Monte Carlo and Vasicek",
+        desc: "Worked example of expected and unexpected loss with correlated defaults: Cholesky, Monte Carlo and Vasicek capital, with every number and the Excel file." },
       short: "PD-LGD model",
       title: "Quantitative Credit Risk Model (PD-LGD)",
       text: "Expected and unexpected loss for a portfolio of loans, with linked defaults simulated by Monte Carlo and Cholesky, and capital from the Vasicek model.",
@@ -147,6 +153,8 @@ const DATA = {
     },
     {
       id: "ecl",
+      page: { slug: "ecl-reserve-walk", title: "IFRS 9 ECL Reserve Walk: a Worked Example",
+        desc: "Why a loan-loss reserve rose 20.9% while the book grew 1.9%: a seven-driver IFRS 9 reserve walk with stage migration, scenarios and files." },
       short: "ECL reserve walk",
       title: "ECL Reserve Walk & Reporting Pack (IFRS 9)",
       text: "An IFRS 9 engine over 14,400 loans, and a seven-driver walk that explains why the reserve rose 20.9% while the book grew only 1.9%.",
@@ -157,6 +165,8 @@ const DATA = {
     },
     {
       id: "working-capital",
+      page: { slug: "working-capital", title: "Cash Conversion Cycle: Sundram Fasteners vs Peers",
+        desc: "Five years of DSO, DIO and DPO for Sundram Fasteners, Bharat Forge, Uno Minda and Endurance, and what a longer cash cycle costs." },
       short: "Auto-components working capital",
       title: "Working Capital & Cost Diagnostic: Indian Auto Components",
       text: "Four auto-parts makers over five years. Sundram Fasteners' cash cycle stretched by up to 55 days while Endurance and Bharat Forge shortened theirs.",
@@ -166,6 +176,8 @@ const DATA = {
     },
     {
       id: "pidilite",
+      page: { slug: "pidilite-ratio-analysis", title: "Pidilite Ratio Analysis: ROCE, DuPont and Peers",
+        desc: "Pidilite Industries over FY22–FY26: return on capital against five listed peers, a DuPont breakdown of ROE, growth and valuation multiples." },
       short: "Pidilite peer benchmarking",
       title: "Financial Ratio & Peer Benchmarking: Pidilite Industries",
       text: "An 8-sheet Excel model of 25 ratios against five listed peers, with DuPont and trend analysis over FY22–FY26.",
@@ -175,6 +187,8 @@ const DATA = {
     },
     {
       id: "power-bi",
+      page: { slug: "power-bi-dashboard", title: "Power BI Revenue Dashboard with DAX: Case Study",
+        desc: "A four-page Power BI report on ₹75.93 million of revenue and 14,868 customers: the pages, the DAX measures and what they show." },
       short: "Power BI dashboard",
       title: "Power BI Revenue Dashboard: Pinnacle Electronics Inc",
       text: "A Power BI report on ₹75.93 million revenue and 14,868 customers. One category, Consumer Electronics, brings in 90% of it.",
@@ -668,9 +682,9 @@ nav a:hover{color:var(--ink);background:var(--panel2)}
 .proj.wide .foot{margin-top:0;padding-top:20px}
 .foot .tags{color:var(--mute);font-size:15.5px}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:4px}
-.acts a{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+.acts a:not(.open-case){position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px;font-weight:500}
 .acts a.btn{min-height:46px}
-.open-case{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--acc-t);font-weight:600;font-size:17.5px;cursor:pointer}
+.open-case{display:inline-flex;align-items:center;min-height:44px;color:var(--acc-t);font-weight:600;text-decoration:none}
 .open-case::after{content:"";position:absolute;inset:0;border-radius:12px}
 .proj:hover .open-case{text-decoration:underline;text-underline-offset:3px}
 .open-case:focus-visible{outline:0}.open-case:focus-visible::after{outline:2px solid var(--acc);outline-offset:-2px}
@@ -721,6 +735,22 @@ nav a:hover{color:var(--ink);background:var(--panel2)}
 .closing .btn.primary{background:#ff9a3d;border-color:#ff9a3d;color:#1a1005}
 .closing :focus-visible{outline-color:#ff9a3d}
 footer{border-top:1px solid #2c3b47}
+
+/* a case study on its own page (/projects/...) */
+.page{max-width:1104px;padding-block:clamp(20px,3vw,36px) clamp(48px,6vw,84px)}
+.page .case-body{padding:0}
+.page .back{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+.page .kicker{margin-top:14px}
+.case-body h1{font-size:clamp(28px,3.8vw,44px);font-weight:700;letter-spacing:-.01em;margin-top:8px;max-width:26ch;line-height:1.12}
+.page .lead{color:var(--mute);font-size:19px;margin-top:14px;max-width:64ch}
+.page .blk h2{font-size:20px;font-weight:600;letter-spacing:0}
+.more-cases{margin-top:clamp(40px,5vw,64px)}
+.more-cases a{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.more-cases a:first-of-type{border-top:2px solid var(--ink)}
+.more-cases a span{display:block;color:var(--mute)}
+.more-cases a:hover b{text-decoration:underline;text-underline-offset:3px}
+.lc.narrow{display:none}
+@media (max-width:640px){.lc.wide{display:none}.lc.narrow{display:block}}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:20px}
 footer p{color:#a9b8c4;font-size:16px}
 footer .flinks{display:flex;gap:24px}
@@ -737,11 +767,11 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
 .case-body .kicker{color:var(--acc-t);font-weight:600;font-size:16.5px}
 .case-body h2{font-size:clamp(24px,3vw,34px);margin-top:8px;max-width:30ch;line-height:1.15}
 .case-body .built{color:var(--mute);margin-top:12px;font-size:16.5px}
-.case .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px;border-top:2px solid var(--ink)}
-.case .kpi{padding:16px 18px 4px 0}
-.case .kpi + .kpi{padding-left:18px;border-left:1px solid var(--line)}
-.case .kpi span{display:block;margin-top:6px;color:var(--mute);line-height:1.35}
-.case .kpi b{display:block;font-size:clamp(20px,2vw,25px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.case-body .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px;border-top:2px solid var(--ink)}
+.case-body .kpi{padding:16px 18px 4px 0}
+.case-body .kpi + .kpi{padding-left:18px;border-left:1px solid var(--line)}
+.case-body .kpi span{display:block;margin-top:6px;color:var(--mute);line-height:1.35}
+.case-body .kpi b{display:block;font-size:clamp(20px,2vw,25px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
 .blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
 .blk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
 .blk.wide{grid-column:1/-1}
@@ -793,7 +823,8 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15.5px;color:var(--mute);margin-top:6px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
-.case-live{margin:16px 0 4px}
+.case-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.case-acts .btn{font-family:inherit;font-size:16px;line-height:inherit;cursor:pointer}
 
 @media (max-width:900px){
   .hero,.about,.two,.blocks{grid-template-columns:minmax(0,1fr)}
@@ -802,8 +833,8 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
   .proj.wide .fig{border-right:0;border-bottom:1px solid var(--line);min-height:0}
 }
 @media (max-width:760px){
-  .facts-row,.badges,.case .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .facts-row a:nth-child(3),.case .kpi:nth-child(3){padding-left:0;border-left:0}
+  .facts-row,.badges,.case-body .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts-row a:nth-child(3),.case-body .kpi:nth-child(3){padding-left:0;border-left:0}
   .facts-row a{padding-block:16px}
   .facts-row a:nth-child(n+3){border-top:1px solid var(--line)}
   .proj,.proj.half{grid-column:1/-1}
@@ -817,8 +848,8 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
   .fig{padding:14px 14px 10px}
   .case{padding:0}
   .case-in{border-radius:0;border:0;min-height:100%}
-  .case .hb-row{grid-template-columns:minmax(0,1fr) auto}
-  .case .hb-row .hb-t{grid-column:1/-1;grid-row:2}
+  .case-body .hb-row{grid-template-columns:minmax(0,1fr) auto}
+  .case-body .hb-row .hb-t{grid-column:1/-1;grid-row:2}
   .case-nav .lbl{display:none}
   .contact .btn{width:100%}
 }
@@ -924,6 +955,15 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
     </div>
   </section>
 </main>
+
+<noscript><ul>
+  <li><a href="projects/finterm-india/">How Finterm India Works: a Free NSE/BSE Market Terminal</a></li>
+  <li><a href="projects/pd-lgd-model/">PD-LGD Credit Risk Model in Excel: Monte Carlo and Vasicek</a></li>
+  <li><a href="projects/ecl-reserve-walk/">IFRS 9 ECL Reserve Walk: a Worked Example</a></li>
+  <li><a href="projects/working-capital/">Cash Conversion Cycle: Sundram Fasteners vs Peers</a></li>
+  <li><a href="projects/pidilite-ratio-analysis/">Pidilite Ratio Analysis: ROCE, DuPont and Peers</a></li>
+  <li><a href="projects/power-bi-dashboard/">Power BI Revenue Dashboard with DAX: Case Study</a></li>
+</ul></noscript>
 
 <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden>
   <div class="case-in">
@@ -1031,7 +1071,7 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
         ${cardFig(p)}
         <div class="pbody"><h3>${esc(p.title)}</h3>
         <p>${esc(p.text)}</p>
-        <div class="foot"><div class="tags">${esc(p.tags.join(" · "))}</div><div class="acts">${p.live && size === "wide" ? `<a class="btn primary" href="${esc(p.live)}" target="_blank" rel="noopener">Open the live terminal ↗</a>` : ""}${D.cases[p.id] ? `<button type="button" class="open-case" id="open-${esc(p.id)}" data-case="${esc(p.id)}">Open case study →</button>` : ""}${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">View on GitHub</a>` : ""}</div></div></div>
+        <div class="foot"><div class="tags">${esc(p.tags.join(" · "))}</div><div class="acts">${p.live && size === "wide" ? `<a class="btn primary" href="${esc(p.live)}" target="_blank" rel="noopener">Open the live terminal ↗</a>` : ""}${D.cases[p.id] ? `<a class="open-case" id="open-${esc(p.id)}" data-case="${esc(p.id)}" href="projects/${esc(p.page.slug)}/">Open case study →</a>` : ""}${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">View on GitHub</a>` : ""}</div></div></div>
       </article>`; }).join("") : `<p class="empty">No projects in this area yet.</p>`;
     figRO.disconnect();
     figCharts().forEach(f => { figRO.observe(f.el); f.draw(); });
@@ -1145,11 +1185,13 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
      Stays null when the page was opened straight on a #case- link; closing then goes to Projects. */
   let cameFrom = null;
   document.addEventListener("click", e => {
-    const el = e.target.closest('a[href^="#case-"], button[data-case]');
+    const el = e.target.closest('a[href^="#case-"], a[data-case]');
     if (!el || $("case").contains(el) || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const sec = el.closest("section[id]");
     cameFrom = { el, y: scrollY, hash: location.hash, name: sec && sec.id !== "projects" ? sec.querySelector("h2").textContent : "" };
   }, true);
+  /* Public address of a project's page. The campaign name shows in GoatCounter, under Campaigns. */
+  const pageUrl = (p, campaign) => `https://basusrinjal-arch.github.io/projects/${p.page.slug}/?campaign=${campaign}`;
   const renderCase = id => {
     const p = D.projects.find(x => x.id === id), c = D.cases[id];
     lineCharts.length = 0; lineRO.disconnect();
@@ -1164,7 +1206,7 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
       <p class="kicker">${esc(p.title)}</p>
       <h2 id="case-title">${esc(c.finding)}</h2>
       <p class="built">${esc(c.built)}</p>
-      ${p.live ? `<p class="case-live"><a class="btn primary" href="${esc(p.live)}" target="_blank" rel="noopener">Open the live terminal ↗</a></p>` : ""}
+      <div class="case-acts">${p.live ? `<a class="btn primary" href="${esc(p.live)}" target="_blank" rel="noopener">Open the live terminal ↗</a>` : ""}<button type="button" class="btn" data-share="${esc(pageUrl(p, "share"))}" data-title="${esc(p.page.title)}">Share this case study</button><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl(p, "linkedin-share"))}" target="_blank" rel="noopener">${ICON.linkedin}Share on LinkedIn</a></div>
       <div class="kpis">${c.kpis.map(k => `<div class="kpi"><b>${esc(k.v)}</b><span>${esc(k.l)}</span></div>`).join("")}</div>
       <div class="blocks">${body}</div>
       ${c.source ? `<p class="src">${esc(c.source)}</p>` : ""}
@@ -1192,7 +1234,10 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
     scrollTo({ top: from.y, behavior: "instant" });
   };
   $("proj-grid").addEventListener("click", e => {
-    const b = e.target.closest("button[data-case]"); if (!b) return;
+    const b = e.target.closest("a[data-case]");
+    /* The link goes to the project's own page; a plain click opens the same case study here instead. */
+    if (!b || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
     go(b.dataset.case);
   });
   $("case-close").addEventListener("click", closeCase);
@@ -1214,6 +1259,13 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
   $("case-body").addEventListener("click", e => {
     const b = e.target.closest("button[data-gal]"); if (!b) return;
     galMove(b.closest(".blk").querySelector(".gal"), +b.dataset.gal);
+  });
+  /* Share: the phone's own share sheet where there is one, otherwise copy the link. */
+  $("case-body").addEventListener("click", async e => {
+    const b = e.target.closest("button[data-share]"); if (!b) return;
+    const url = b.dataset.share, say = t => { b.textContent = t; setTimeout(() => { b.textContent = "Share this case study"; }, 2500); };
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) { navigator.share({ title: b.dataset.title, url }).catch(() => {}); return; }
+    try { await navigator.clipboard.writeText(url); say("Link copied"); } catch (err) { prompt("Copy this link:", url); }
   });
   $("case-body").addEventListener("keydown", e => {
     if (!e.target.classList.contains("gal")) return;

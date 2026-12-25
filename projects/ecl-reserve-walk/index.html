@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Built by tools/build-pages.ps1 from index.html. Edit index.html, not this file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IFRS 9 ECL Reserve Walk: a Worked Example | Srinjal Basu</title>
+<meta name="description" content="Why a loan-loss reserve rose 20.9% while the book grew 1.9%: a seven-driver IFRS 9 reserve walk with stage migration, scenarios and files.">
+<link rel="canonical" href="https://basusrinjal-arch.github.io/projects/ecl-reserve-walk/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://basusrinjal-arch.github.io/projects/ecl-reserve-walk/">
+<meta property="og:title" content="IFRS 9 ECL Reserve Walk: a Worked Example">
+<meta property="og:description" content="Why a loan-loss reserve rose 20.9% while the book grew 1.9%: a seven-driver IFRS 9 reserve walk with stage migration, scenarios and files.">
+<meta property="og:image" content="https://basusrinjal-arch.github.io/projects/ecl-reserve-walk/og-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The reserve rose 20.9% while the book grew 1.9%: credit quality and the macro forecast drove it, not volume">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"IFRS 9 ECL Reserve Walk: a Worked Example","description":"Why a loan-loss reserve rose 20.9% while the book grew 1.9%: a seven-driver IFRS 9 reserve walk with stage migration, scenarios and files.","url":"https://basusrinjal-arch.github.io/projects/ecl-reserve-walk/","mainEntityOfPage":"https://basusrinjal-arch.github.io/projects/ecl-reserve-walk/","image":"https://basusrinjal-arch.github.io/projects/ecl-reserve-walk/og-1.png","author":{"@type":"Person","name":"Srinjal Basu","url":"https://basusrinjal-arch.github.io/","sameAs":["https://www.linkedin.com/in/srinjal-basu-08677122a","https://github.com/basusrinjal-arch"]}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23131b22'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='700' font-size='28' text-anchor='middle' fill='%23ff9a3d'%3ESB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..700&amp;display=swap&amp;text=%E2%82%B9" rel="stylesheet">
+<script>try { if (localStorage.getItem("sb-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
+<link rel="stylesheet" href="/projects/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Srinjal<span>.</span></a>
+    <nav class="scroll" id="site-nav" aria-label="Sections">
+      <a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu
+    </button>
+    <button class="toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+      <span class="tl-txt" id="theme-label">Dark</span>
+    </button>
+  </div>
+</header>
+<main class="wrap page">
+  <a class="back" href="/#projects">← All projects</a>
+  <article class="case-body">
+      <p class="kicker">ECL Reserve Walk &amp; Reporting Pack (IFRS 9)</p>
+      <h1>The reserve rose 20.9% while the book grew 1.9%: credit quality and the macro forecast drove it, not volume</h1><p class="lead">An IFRS 9 engine over 14,400 loans, and a seven-driver walk that explains why the reserve rose 20.9% while the book grew only 1.9%.</p>
+      <p class="built">12-tab Excel workbook · Python ECL engine · Power BI star schema with DAX</p>
+      <div class="case-acts"><button type="button" class="btn" data-share="https://basusrinjal-arch.github.io/projects/ecl-reserve-walk/?campaign=share" data-title="IFRS 9 ECL Reserve Walk: a Worked Example">Share this case study</button><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbasusrinjal-arch.github.io%2Fprojects%2Fecl-reserve-walk%2F%3Fcampaign%3Dlinkedin-share" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4z"></path></svg>Share on LinkedIn</a></div>
+      <div class="kpis"><div class="kpi"><b>₹19.64 → ₹23.73 Cr</b><span>ECL allowance, Q1 to Q2</span></div><div class="kpi"><b>+₹4.09 Cr</b><span>movement in the quarter (+20.9%)</span></div><div class="kpi"><b>0.99% → 1.18%</b><span>coverage ratio</span></div><div class="kpi"><b>₹5.99 Cr</b><span>provision expense to P&amp;L</span></div></div>
+      <div class="blocks"><section class="blk wide"><h2>Seven-driver reserve walk, ₹ crore</h2><div class="hb wf"><div class="hb-row tot"><span class="hb-l">Opening, 31 Mar</span><div class="hb-t"><i class="tot" style="left:0.00%;width:26.45%"></i></div><b>19.64</b></div><div class="hb-row "><span class="hb-l">Write-offs</span><div class="hb-t"><i class="down" style="left:15.81%;width:10.65%"></i></div><b>−0.66</b></div><div class="hb-row "><span class="hb-l">Book movement</span><div class="hb-t"><i class="down" style="left:13.23%;width:2.58%"></i></div><b>−0.16</b></div><div class="hb-row "><span class="hb-l">Credit quality</span><div class="hb-t"><i class="up" style="left:13.23%;width:46.94%"></i></div><b>+2.91</b></div><div class="hb-row "><span class="hb-l">Collateral / LGD</span><div class="hb-t"><i class="up" style="left:60.16%;width:5.65%"></i></div><b>+0.35</b></div><div class="hb-row "><span class="hb-l">Macro forecast</span><div class="hb-t"><i class="up" style="left:65.81%;width:22.10%"></i></div><b>+1.37</b></div><div class="hb-row "><span class="hb-l">Model change</span><div class="hb-t"><i class="up" style="left:87.90%;width:1.94%"></i></div><b>+0.12</b></div><div class="hb-row "><span class="hb-l">Overlay</span><div class="hb-t"><i class="up" style="left:89.84%;width:2.58%"></i></div><b>+0.16</b></div><div class="hb-row tot"><span class="hb-l">Closing, 30 Jun</span><div class="hb-t"><i class="tot" style="left:0.00%;width:92.42%"></i></div><b>23.73</b></div></div><p class="bn">Scale starts at ₹18 Cr. Orange adds to the reserve, blue releases it.</p><p class="bn">Each step re-runs the full engine with one input set switched from its opening to its closing state.</p></section><section class="blk "><h2>Where coverage moved, change in basis points</h2><div class="hb">
+      <div class="hb-row"><span class="hb-l">Credit Card</span>
+        <div class="hb-t"><i class="hi" style="width:95.24%"></i></div>
+        <b>+138 bps</b></div>
+      <div class="hb-row"><span class="hb-l">Personal Loan</span>
+        <div class="hb-t"><i class="" style="width:40.03%"></i></div>
+        <b>+58 bps</b></div>
+      <div class="hb-row"><span class="hb-l">Auto Loan</span>
+        <div class="hb-t"><i class="" style="width:14.49%"></i></div>
+        <b>+21 bps</b></div>
+      <div class="hb-row"><span class="hb-l">LAP</span>
+        <div class="hb-t"><i class="" style="width:11.04%"></i></div>
+        <b>+16 bps</b></div>
+      <div class="hb-row"><span class="hb-l">Home Loan</span>
+        <div class="hb-t"><i class="" style="width:4.83%"></i></div>
+        <b>+7 bps</b></div></div><p class="bn">Credit cards took the largest coverage increase: exposure rose 19% and the CCF was recalibrated from 45% to 52%.</p></section><section class="blk wide"><h2>Stage migration, Q1 to Q2 (loan count)</h2><div class="tbl"><table><thead><tr><th>From \ To</th><th>Stage 1</th><th>Stage 2</th><th>Stage 3</th><th>Stayed</th></tr></thead><tbody><tr><td>Stage 1</td><td>11,998</td><td>656</td><td>0</td><td>94.8%</td></tr><tr><td>Stage 2</td><td>264</td><td>972</td><td>104</td><td>72.5%</td></tr><tr><td>Stage 3</td><td>0</td><td>0</td><td>126</td><td>100%</td></tr></tbody></table></div><p class="bn">The 104 loans that slipped from Stage 2 to Stage 3 added ₹2.29 Cr of reserve, more than half the quarter's movement.</p></section><section class="blk "><h2>Probability-weighted scenarios, Q2 ECL ₹ crore</h2><div class="hb">
+      <div class="hb-row"><span class="hb-l">Upside · 17.5%</span>
+        <div class="hb-t"><i class="" style="width:41.28%"></i></div>
+        <b>15.20</b></div>
+      <div class="hb-row"><span class="hb-l">Base · 54.5%</span>
+        <div class="hb-t"><i class="" style="width:50.78%"></i></div>
+        <b>18.70</b></div>
+      <div class="hb-row"><span class="hb-l">Downside · 28%</span>
+        <div class="hb-t"><i class="dn" style="width:95.24%"></i></div>
+        <b>35.07</b></div>
+      <div class="hb-row"><span class="hb-l">Weighted</span>
+        <div class="hb-t"><i class="hi" style="width:61.56%"></i></div>
+        <b>22.67</b></div></div><p class="bn">Losses rise faster in a bad state than they fall in a good one, so the weighted reserve sits ₹3.97 Cr (21%) above the base case.</p></section><section class="blk "><h2>The ordering problem: same total, different split</h2><div class="tbl"><table><thead><tr><th>Driver</th><th>Standard</th><th>Reversed</th><th>Shapley</th></tr></thead><tbody><tr><td>Write-offs</td><td>−0.66</td><td>−0.66</td><td>−0.66</td></tr><tr><td>Book movement</td><td>−0.16</td><td>−0.43</td><td>−0.32</td></tr><tr><td>Credit quality</td><td>2.91</td><td>3.34</td><td>3.13</td></tr><tr><td>Collateral / LGD</td><td>0.35</td><td>0.35</td><td>0.36</td></tr><tr><td>Macro forecast</td><td>1.37</td><td>1.30</td><td>1.34</td></tr><tr><td>Model change</td><td>0.12</td><td>0.06</td><td>0.09</td></tr><tr><td>Overlay</td><td>0.16</td><td>0.14</td><td>0.15</td></tr><tr><td>Total</td><td>4.09</td><td>4.09</td><td>4.09</td></tr></tbody></table></div><p class="bn">A sequential walk hands every interaction to whichever driver comes second. The Shapley value averages over all 5,040 orderings (128 engine re-runs).</p></section><section class="blk "><h2>How it was built</h2><ol class="steps"><li>Python engine scores the 14,400-loan opening tape and the 15,645-loan closing tape across five retail segments.</li><li>Staging: 90 DPD to Stage 3; 30 DPD, or a PD at least 2× its origination level above a 0.5% floor, to Stage 2.</li><li>PD, LGD and EAD term structures with macro scalars under three scenarios, discounted at the effective interest rate.</li><li>Roll-forward ties provision expense to net charge-offs plus reserve build.</li><li>6 of 6 data-quality controls pass and 8 of 8 tie-outs close; five loans are rebuilt by hand and tie to the engine.</li><li>Lineage register maps 16 critical data elements from source system to GL; Power BI model uses 2 fact and 4 dimension tables.</li></ol></section></div>
+      <p class="src">Synthetic retail loan portfolio built for the exercise. Amounts in ₹ crore.</p>
+      <p class="src"><a href="https://github.com/basusrinjal-arch/RISK-PROJECTS/tree/main/ecl-reserve-walk" target="_blank" rel="noopener">View the files on GitHub →</a></p></article>
+  <nav class="more-cases" aria-label="More case studies">
+    <h2 class="sub">More case studies</h2>
+      <a href="/projects/finterm-india/"><b>Finterm India: Live Market Data Terminal</b><span>A free market terminal for NSE/BSE that shows where each price comes from</span></a>
+      <a href="/projects/pd-lgd-model/"><b>Quantitative Credit Risk Model (PD-LGD)</b><span>Correlation lifts unexpected loss about 13% on a three-loan book, and a 0.8% point-in-time PD implies a 22.3% worst-case default rate</span></a>
+      <a href="/projects/working-capital/"><b>Working Capital &amp; Cost Diagnostic: Indian Auto Components</b><span>Sundram Fasteners' cash cycle stretched 55 days in four years, doubling its gap to peers and tying up ₹1,496 Cr</span></a>
+      <a href="/projects/pidilite-ratio-analysis/"><b>Financial Ratio &amp; Peer Benchmarking: Pidilite Industries</b><span>Pidilite earns 27.8% on capital against a 16.5% peer average, and ROE rose on margins, not leverage</span></a>
+      <a href="/projects/power-bi-dashboard/"><b>Power BI Revenue Dashboard: Pinnacle Electronics Inc</b><span>Consumer Electronics brings in 90% of ₹75.93M revenue, and high-income customers 61% of it</span></a>
+  </nav>
+</main>
+<div class="closing" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Get in touch</h2>
+      <p>Questions about a model, a role, or Finterm? The quickest way to reach me is a LinkedIn message.</p>
+    </div>
+    <a class="btn primary" id="contact-btn" href="https://www.linkedin.com/in/srinjal-basu-08677122a" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>
+  </div>
+  <footer>
+    <div class="wrap">
+      <p>© <span id="yr">2026</span> <span id="foot-name">Srinjal Basu</span></p>
+      <div class="flinks" id="foot-links"><a href="https://www.linkedin.com/in/srinjal-basu-08677122a" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/basusrinjal-arch" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+  </footer>
+</div>
+<script src="/projects/page.js"></script>
+<script async src="https://gc.zgo.at/count.js" data-goatcounter="https://srinjalbasu.goatcounter.com/count"></script>
+</body>
+</html>
