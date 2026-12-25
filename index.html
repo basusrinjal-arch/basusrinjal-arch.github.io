@@ -257,12 +257,12 @@ const DATA = {
     },
 
     "pd-lgd": {
-      finding: "Correlation lifts unexpected loss about 13% on a three-loan book, and a 0.8% point-in-time PD implies a 19.5% worst-case default rate",
+      finding: "Correlation lifts unexpected loss about 13% on a three-loan book, and a 0.8% point-in-time PD implies a 22.3% worst-case default rate",
       kpis: [
         { v: "₹16,650", l: "expected loss, three-loan portfolio" },
         { v: "₹57,581 → ₹64,990", l: "unexpected loss, independent → correlated" },
-        { v: "19.5%", l: "worst-case default rate at 99.9%" },
-        { v: "₹14,870", l: "risk-weighted assets on ₹20,000 EAD" }
+        { v: "22.3%", l: "worst-case default rate at 99.9%" },
+        { v: "₹16,468", l: "risk-weighted assets on ₹20,000 EAD" }
       ],
       built: "Excel model: single borrower, two and three borrowers, Vasicek capital",
       blocks: [
@@ -291,10 +291,10 @@ const DATA = {
         { type: "steps", title: "Vasicek capital for one retail exposure", items: [
           "Inputs: EAD ₹20,000, LGD 35%, modelled point-in-time PD 0.8%.",
           "Basel 'other retail' asset correlation from the PD: 12.83%.",
-          "Gaussian copula inversion turns the PIT PD into a through-the-cycle PD of 2.5%.",
-          "Worst-case default rate at 99.9% confidence: 19.5%.",
-          "Capital K = EAD × LGD × (WCDR − PD) = ₹1,190.",
-          "Risk-weighted assets = 12.5 × K = ₹14,870."
+          "Gaussian copula inversion turns the PIT PD into a through-the-cycle PD of 3.4%.",
+          "Worst-case default rate at 99.9% confidence: 22.3%.",
+          "Capital K = EAD × LGD × (WCDR − PD) = ₹1,317.",
+          "Risk-weighted assets = 12.5 × K = ₹16,468."
         ] }
       ],
       source: "Model inputs are illustrative exposures set up for the exercise."
