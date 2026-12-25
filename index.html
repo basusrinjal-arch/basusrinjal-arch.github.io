@@ -81,7 +81,7 @@ const DATA = {
     { value: "14,400", label: "loans scored in my IFRS 9 reserve model", href: "#case-ecl" },
     { value: "45", label: "M&A case submissions evaluated", href: "#experience" },
     { value: "₹1,496 Cr", label: "extra working capital found at Sundram Fasteners vs peers", href: "#case-working-capital" },
-    { value: "14", label: "tools in Finterm, my live NSE/BSE terminal", href: "#case-finterm" }
+    { value: "15", label: "tools in Finterm, my live NSE/BSE terminal", href: "#case-finterm" }
   ],
 
   experience: [
@@ -447,7 +447,7 @@ const DATA = {
     "finterm": {
       finding: "A free market terminal for NSE/BSE that shows where each price comes from",
       kpis: [
-        { v: "14", l: "modules, from quotes to backtests" },
+        { v: "15", l: "modules, from quotes to backtests" },
         { v: "4-level", l: "data fallback: direct, proxy, last NSE close, seeded" },
         { v: "₹0", l: "running cost: no paid API or keys" },
         { v: "Tested", l: "CI runs the suite before every deploy" }
@@ -456,7 +456,7 @@ const DATA = {
       blocks: [
         { type: "video", title: "Demo: the new design in one minute", src: "images/finterm-demo-v2.mp4", poster: "images/finterm-demo-poster-v2.jpg",
           note: "Real screens from the live site, with NSE prices of 24 Dec 2026 and a demo portfolio. No sound; the captions explain each step." },
-        { type: "chips", title: "Modules", items: ["Analyse", "Technical", "Forecast", "Options & Greeks", "Macro & FII/DII flows", "Earnings", "Heatmap", "News links", "Alerts", "Backtest", "Portfolio, tax & risk", "Watchlist & compare", "Screener", "Goal & SIP planner"] },
+        { type: "chips", title: "Modules", items: ["Analyse", "Technical", "Forecast", "Options & Greeks", "Macro & FII/DII flows", "Earnings", "Heatmap", "News links", "Alerts", "Backtest", "Portfolio, tax & risk", "Watchlist & compare", "Screener", "Goal & SIP planner", "Position size"] },
         { type: "steps", title: "How the data layer stays honest", items: [
           "Fetch quotes and history directly from Yahoo Finance's chart endpoint.",
           "If the browser blocks it, retry through a read-only proxy.",
