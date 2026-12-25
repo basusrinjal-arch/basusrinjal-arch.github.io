@@ -291,7 +291,7 @@ const DATA = {
             { label: "3 loans · independent", v: 57581, show: "57,581" },
             { label: "3 loans · correlated", v: 64990, show: "64,990", hi: true }
           ] },
-        { type: "table", title: "Analytical vs Monte Carlo (one run of about 1,000 trials)", note: "Simulated values move with each recalculation; they settle around the analytical figures.",
+        { type: "table", title: "Analytical vs Monte Carlo (one run of about 1,000 trials)", note: "Simulated values move with each recalculation. They settle around the formula, except the unexpected loss of the two linked loans, which settles near ₹19,184 against the formula's ₹20,955. The formula takes 0.3 as the correlation between the defaults; the simulation takes it as the correlation between the borrowers' asset values, which leaves the defaults only about 0.08 correlated.",
           head: ["Case", "Analytical", "Simulated"],
           rows: [
             ["Single borrower · EL", "2,00,000", "1,96,000"],
