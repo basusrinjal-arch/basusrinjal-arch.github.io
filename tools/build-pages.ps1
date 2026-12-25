@@ -11,7 +11,7 @@ if (-not $chrome) { throw 'Google Chrome was not found.' }
 $script:Port = 9342
 $profileDir = Join-Path $env:TEMP "portfolio-build-$PID"
 $server = Start-Process powershell -PassThru -WindowStyle Hidden -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "`"$PSScriptRoot\serve.ps1`"", "-Port", $SitePort
-$browser = Start-Process $chrome -PassThru -ArgumentList '--headless=new', '--remote-debugging-port=9342', "`"--user-data-dir=$profileDir`"", '--no-first-run', '--hide-scrollbars', '--force-color-profile=srgb', 'about:blank'
+$browser = Start-Process $chrome -PassThru -ArgumentList '--headless=new', '--remote-debugging-port=9342', "`"--user-data-dir=$profileDir`"", '--no-first-run', '--hide-scrollbars', '--force-prefers-reduced-motion', '--force-color-profile=srgb', 'about:blank'
 try {
   foreach ($i in 1..40) { try { [void](Invoke-WebRequest "http://127.0.0.1:$SitePort/robots.txt" -UseBasicParsing -TimeoutSec 2); [void](Invoke-RestMethod "http://127.0.0.1:9342/json" -TimeoutSec 2); break } catch { Start-Sleep -Milliseconds 300 } }
   $home1 = "http://127.0.0.1:$SitePort/"; $tpl = [IO.File]::ReadAllText("$PSScriptRoot\page-template.js", $utf8)

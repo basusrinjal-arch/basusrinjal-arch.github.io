@@ -49,7 +49,16 @@
       <p class="built">Excel model: single borrower, two and three borrowers, Vasicek capital</p>
       <div class="case-acts"><button type="button" class="btn" data-share="https://basusrinjal-arch.github.io/projects/pd-lgd-model/?campaign=share" data-title="PD-LGD Credit Risk Model in Excel: Monte Carlo and Vasicek">Share this case study</button><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbasusrinjal-arch.github.io%2Fprojects%2Fpd-lgd-model%2F%3Fcampaign%3Dlinkedin-share" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4z"></path></svg>Share on LinkedIn</a></div>
       <div class="kpis"><div class="kpi"><b>₹16,650</b><span>expected loss, three-loan portfolio</span></div><div class="kpi"><b>₹57,581 → ₹64,990</b><span>unexpected loss, independent → correlated</span></div><div class="kpi"><b>22.3%</b><span>worst-case default rate at 99.9%</span></div><div class="kpi"><b>₹16,468</b><span>risk-weighted assets on ₹20,000 EAD</span></div></div>
-      <div class="blocks"><section class="blk "><h2>Unexpected loss: independent vs correlated defaults, ₹</h2><div class="hb">
+      <div class="blocks"><section class="blk wide"><h2>Try it: what if the two loans default together?</h2><div class="try" data-max="24291.73" data-loans="[{&quot;pd&quot;:0.05,&quot;lgd&quot;:0.7,&quot;ead&quot;:100000},{&quot;pd&quot;:0.02,&quot;lgd&quot;:0.3,&quot;ead&quot;:250000}]">
+      <label for="try-rho">How strongly the two defaults are linked (correlation) <b class="try-r num">0.30</b></label>
+      <input id="try-rho" type="range" style="--p:50%" min="0" max="0.6" step="0.05" value="0.3">
+      <div class="try-ends"><span>Unrelated</span><span>Closely linked</span></div>
+      <div class="hb">
+        <div class="hb-row"><span class="hb-l">Average loss</span><div class="hb-t"><i style="width:20.58%"></i></div><b>₹5,000</b></div>
+        <div class="hb-row"><span class="hb-l">Unexpected loss</span><div class="hb-t"><i class="hi try-bar" style="width:86.26%"></i><span class="ref" style="left:76.24%"></span></div><b class="try-ul">₹20,955</b></div>
+      </div>
+      <p class="bn">Dashed line: unexpected loss if the loans were unrelated, ₹18,520</p>
+      <p class="try-say" aria-live="polite">Losses swing ₹2,435 (13%) more than if the loans were unrelated. The average loss does not change.</p></div><p class="bn">Loan 1: 5% chance of default, 70% lost if it does, ₹1,00,000 lent. Loan 2: 2%, 30%, ₹2,50,000. Same formula as the workbook: UL = √(UL₁² + UL₂² + 2ρ × UL₁ × UL₂).</p></section><section class="blk "><h2>Unexpected loss: independent vs correlated defaults, ₹</h2><div class="hb">
       <div class="hb-row"><span class="hb-l">2 loans · independent</span>
         <div class="hb-t"><i class="" style="width:27.14%"></i></div>
         <b>18,520</b></div>
@@ -88,6 +97,7 @@
     </div>
   </footer>
 </div>
+<script src="/motion.js"></script>
 <script src="/projects/page.js"></script>
 <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://srinjalbasu.goatcounter.com/count"></script>
 </body>

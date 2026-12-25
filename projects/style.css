@@ -321,4 +321,55 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
   .case-nav .lbl{display:none}
   .contact .btn{width:100%}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.proj{transition:none}}
+
+/* movement (the rest is in motion.js) */
+.hb-t i{transform-origin:left}
+.wf .hb-t i.down{transform-origin:right}
+rect.step{transform-box:fill-box;transform-origin:bottom}
+rect.step.dn{transform-origin:top}
+.wf .hb-row{border-radius:6px;transition:background-color .2s}
+.wf .hb-row.now{background:var(--acc-soft);box-shadow:0 0 0 5px var(--acc-soft)}
+.walk-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.walk-now{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.walk-bar button{flex:none;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500;font-size:16px;cursor:pointer}
+.walk-bar button:hover{border-color:var(--acc)}
+.read{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--acc);transform:scaleX(0);transform-origin:left;pointer-events:none}
+
+.try label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-top:12px;color:var(--mute)}
+.try label b{color:var(--ink);font-size:20px;line-height:1.2}
+.try input{display:block;width:100%;height:44px;margin:0;appearance:none;background:none;cursor:pointer}
+.try input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--acc) var(--p),var(--bar) var(--p))}
+.try input::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--acc) var(--p),var(--bar) var(--p))}
+.try input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:var(--panel);border:3px solid var(--acc);box-shadow:0 2px 6px rgb(0 0 0/.25)}
+.try input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--panel);border:3px solid var(--acc)}
+.try-ends{display:flex;justify-content:space-between;color:var(--mute);font-size:15.5px;margin-top:-6px}
+.try .try-bar{transition:width .2s ease-out}
+.try-say{font-size:18px;font-weight:600;margin-top:16px;max-width:60ch}
+
+.first{position:relative;isolation:isolate}
+.mkt{position:absolute;z-index:-1;left:0;top:0;width:100%;height:min(560px,72%);color:var(--acc);opacity:.13;pointer-events:none}
+.mkt path{fill:none;stroke:currentColor;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-image-pair(case-card){overflow:clip;border-radius:12px}
+::view-transition-old(case-card),::view-transition-new(case-card){width:100%;height:100%;object-fit:cover;object-position:top}
+.vt-cards .proj{view-transition-name:var(--vt)}
+.vt-cards .top{view-transition-name:site-top}
+
+@media (max-width:640px){.walk-now{font-size:16px;line-height:1.35;min-height:2.7em}.mkt{height:340px}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .proj{transition:border-color .15s,box-shadow .2s,transform .2s}
+  .proj:hover{transform:translateY(-4px)}
+  .fig.img img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .proj:hover .fig.img img{transform:scale(1.04)}
+  .fig .hb-t i,.fig .lo{transition:opacity .2s}
+  .proj:hover .fig .hb-t i:not(.hi),.proj:hover .fig .lo{opacity:.4}
+}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}}
+  @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  .hero .id,.hero h1,.headline,.hero .links,.hero .term{animation:rise .4s cubic-bezier(.2,.7,.2,1) backwards}
+  .hero h1{animation-delay:.07s}.headline{animation-delay:.14s}.hero .links{animation-delay:.21s}.hero .term{animation-delay:.14s}
+  .mkt{animation:wipe 2.4s ease-in-out .3s backwards}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.proj,.try .try-bar,.wf .hb-row{transition:none}.walk-bar button{display:none}}

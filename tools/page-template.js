@@ -68,6 +68,7 @@ ${top.outerHTML}
   </nav>
 </main>
 ${end.outerHTML}
+<script src="/motion.js"></script>
 <script src="/projects/page.js"></script>
 ${gc}</body>
 </html>

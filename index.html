@@ -146,7 +146,7 @@ const DATA = {
       short: "PD-LGD model",
       title: "Quantitative Credit Risk Model (PD-LGD)",
       text: "Expected and unexpected loss for a portfolio of loans, with linked defaults simulated by Monte Carlo and Cholesky, and capital from the Vasicek model.",
-      fig: { title: "Unexpected loss, ₹: linked defaults raise it", block: 0 },
+      fig: { title: "Unexpected loss, ₹: linked defaults raise it", block: 1 },
       area: ["Credit Risk"],
       tags: ["Credit Risk", "Excel", "Monte Carlo"],
       link: "https://github.com/basusrinjal-arch/RISK-PROJECTS/tree/main/pd-lgd-model"
@@ -280,6 +280,10 @@ const DATA = {
       ],
       built: "Excel model: single borrower, two and three borrowers, Vasicek capital",
       blocks: [
+        /* max: the slider stops at 0.6 because loans with 5% and 2% default rates cannot be linked by more than 0.62. */
+        { type: "try", title: "Try it: what if the two loans default together?", rho: 0.3, max: 0.6,
+          note: "Loan 1: 5% chance of default, 70% lost if it does, ₹1,00,000 lent. Loan 2: 2%, 30%, ₹2,50,000. Same formula as the workbook: UL = √(UL₁² + UL₂² + 2ρ × UL₁ × UL₂).",
+          loans: [{ pd: 0.05, lgd: 0.7, ead: 100000 }, { pd: 0.02, lgd: 0.3, ead: 250000 }] },
         { type: "bars", title: "Unexpected loss: independent vs correlated defaults, ₹", note: "Two loans at ρ = 0.3; three loans with pairwise correlations of 0.30, 0.10 and 0.25.",
           rows: [
             { label: "2 loans · independent", v: 18520, show: "18,520" },
@@ -853,7 +857,58 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
   .case-nav .lbl{display:none}
   .contact .btn{width:100%}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.proj{transition:none}}
+
+/* movement (the rest is in motion.js) */
+.hb-t i{transform-origin:left}
+.wf .hb-t i.down{transform-origin:right}
+rect.step{transform-box:fill-box;transform-origin:bottom}
+rect.step.dn{transform-origin:top}
+.wf .hb-row{border-radius:6px;transition:background-color .2s}
+.wf .hb-row.now{background:var(--acc-soft);box-shadow:0 0 0 5px var(--acc-soft)}
+.walk-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.walk-now{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.walk-bar button{flex:none;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500;font-size:16px;cursor:pointer}
+.walk-bar button:hover{border-color:var(--acc)}
+.read{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--acc);transform:scaleX(0);transform-origin:left;pointer-events:none}
+
+.try label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-top:12px;color:var(--mute)}
+.try label b{color:var(--ink);font-size:20px;line-height:1.2}
+.try input{display:block;width:100%;height:44px;margin:0;appearance:none;background:none;cursor:pointer}
+.try input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--acc) var(--p),var(--bar) var(--p))}
+.try input::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--acc) var(--p),var(--bar) var(--p))}
+.try input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:var(--panel);border:3px solid var(--acc);box-shadow:0 2px 6px rgb(0 0 0/.25)}
+.try input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--panel);border:3px solid var(--acc)}
+.try-ends{display:flex;justify-content:space-between;color:var(--mute);font-size:15.5px;margin-top:-6px}
+.try .try-bar{transition:width .2s ease-out}
+.try-say{font-size:18px;font-weight:600;margin-top:16px;max-width:60ch}
+
+.first{position:relative;isolation:isolate}
+.mkt{position:absolute;z-index:-1;left:0;top:0;width:100%;height:min(560px,72%);color:var(--acc);opacity:.13;pointer-events:none}
+.mkt path{fill:none;stroke:currentColor;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-image-pair(case-card){overflow:clip;border-radius:12px}
+::view-transition-old(case-card),::view-transition-new(case-card){width:100%;height:100%;object-fit:cover;object-position:top}
+.vt-cards .proj{view-transition-name:var(--vt)}
+.vt-cards .top{view-transition-name:site-top}
+
+@media (max-width:640px){.walk-now{font-size:16px;line-height:1.35;min-height:2.7em}.mkt{height:340px}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .proj{transition:border-color .15s,box-shadow .2s,transform .2s}
+  .proj:hover{transform:translateY(-4px)}
+  .fig.img img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .proj:hover .fig.img img{transform:scale(1.04)}
+  .fig .hb-t i,.fig .lo{transition:opacity .2s}
+  .proj:hover .fig .hb-t i:not(.hi),.proj:hover .fig .lo{opacity:.4}
+}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}}
+  @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  .hero .id,.hero h1,.headline,.hero .links,.hero .term{animation:rise .4s cubic-bezier(.2,.7,.2,1) backwards}
+  .hero h1{animation-delay:.07s}.headline{animation-delay:.14s}.hero .links{animation-delay:.21s}.hero .term{animation-delay:.14s}
+  .mkt{animation:wipe 2.4s ease-in-out .3s backwards}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.proj,.try .try-bar,.wf .hb-row{transition:none}.walk-bar button{display:none}}
 </style>
 </head>
 <body>
@@ -876,6 +931,7 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
 
 <main id="top">
   <section class="band first">
+    <svg class="mkt" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0,300L15,301L30,289L45,278L60,284L75,303L90,282L105,301L120,320L135,305L150,294L165,283L180,293L195,308L210,319L225,294L240,268L255,262L270,269L285,270L300,254L315,228L330,228L345,209L360,225L375,224L390,218L405,237L420,236L435,247L450,242L465,236L480,235L495,253L510,239L525,258L540,272L555,282L570,267L585,261L600,284L615,292L630,292L645,267L660,281L675,262L690,258L705,251L720,235L735,216L750,195L765,181L780,193L795,178L810,178L825,180L840,194L855,198L870,187L885,162L900,159L915,146L930,164L945,161L960,165L975,166L990,162L1005,160L1020,152L1035,160L1050,140L1065,126L1080,133L1095,142L1110,116L1125,116L1140,113L1155,99L1170,108L1185,124L1200,137"/></svg>
     <div class="wrap">
       <div class="hero">
         <div>
@@ -994,8 +1050,11 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
   </footer>
 </div>
 
+<script src="motion.js"></script>
 <script>
 {
+  /* Movement lives in motion.js. If that file is missing, changes simply happen at once. */
+  const M = window.motion || { charts() {}, count() {}, reveal() {}, progress() {}, swap: fn => fn(), grow: (a, b, fn) => fn() };
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const D = DATA;
@@ -1067,7 +1126,7 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
     $("proj-grid").innerHTML = list.length ? list.map((p, i) => {
       const size = cardSize(i, list.length);
       return `
-      <article class="proj ${size}">
+      <article class="proj ${size}" style="--vt:card-${esc(p.id)}">
         ${cardFig(p)}
         <div class="pbody"><h3>${esc(p.title)}</h3>
         <p>${esc(p.text)}</p>
@@ -1080,7 +1139,7 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
     const b = e.target.closest("button[data-f]"); if (!b) return;
     filter = b.dataset.f;
     try { localStorage.setItem("sb-filter", filter); } catch (err) {}
-    drawFilters(); drawProjects();
+    M.swap(() => { drawFilters(); drawProjects(); $(b.id).focus({ preventScroll: true }); }, "vt-cards");
   });
 
   /* ===== case studies ===== */
@@ -1093,14 +1152,30 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
         <b>${esc(r.show)}</b></div>`).join("")}</div>${b.ref ? `<p class="bn">Dashed line: ${esc(b.ref.l)}</p>` : ""}`;
   };
   const blockWaterfall = b => {
-    let run = 0; const span = b.max - b.min;
+    let run = 0; const span = b.max - b.min, first = b.rows[0].total, last = b.rows[b.rows.length - 1].total;
+    const end = `₹${first.toFixed(2)} Cr to ₹${last.toFixed(2)} Cr: ${last >= first ? "up" : "down"} ₹${Math.abs(last - first).toFixed(2)} Cr`;
     const pos = v => ((v - b.min) / span * 100);
-    return `<div class="hb wf">${b.rows.map(r => {
-      let left, width, cls, show;
-      if (r.total !== undefined) { run = r.total; left = 0; width = pos(r.total); cls = "tot"; show = r.total.toFixed(2); }
-      else { const s = run, e = run + r.d; run = e; left = pos(Math.min(s, e)); width = Math.max(0.8, Math.abs(pos(e) - pos(s))); cls = r.d >= 0 ? "up" : "down"; show = (r.d >= 0 ? "+" : "−") + Math.abs(r.d).toFixed(2); }
-      return `<div class="hb-row ${r.total !== undefined ? "tot" : ""}"><span class="hb-l">${esc(r.label)}</span><div class="hb-t"><i class="${cls}" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%"></i></div><b>${esc(show)}</b></div>`;
+    return `<div class="walk-bar"><p class="walk-now" data-end="${esc(end)}">${esc(end)}</p><button type="button" data-replay>Play again</button></div><div class="hb wf">${b.rows.map(r => {
+      let left, width, cls, show, say;
+      if (r.total !== undefined) { run = r.total; left = 0; width = pos(r.total); cls = "tot"; show = r.total.toFixed(2); say = `${r.label}: ₹${show} Cr`; }
+      else { const s = run, e = run + r.d; run = e; left = pos(Math.min(s, e)); width = Math.max(0.8, Math.abs(pos(e) - pos(s))); cls = r.d >= 0 ? "up" : "down"; show = (r.d >= 0 ? "+" : "−") + Math.abs(r.d).toFixed(2); say = `${r.label} ${r.d >= 0 ? "added" : "released"} ₹${Math.abs(r.d).toFixed(2)} Cr, now ₹${run.toFixed(2)} Cr`; }
+      return `<div class="hb-row ${r.total !== undefined ? "tot" : ""}" data-say="${esc(say)}"><span class="hb-l">${esc(r.label)}</span><div class="hb-t"><i class="${cls}" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%"></i></div><b>${esc(show)}</b></div>`;
     }).join("")}</div><p class="bn">Scale starts at ₹${b.min} Cr. Orange adds to the reserve, blue releases it.</p>`;
+  };
+  /* A model the visitor can move. The sums are in motion.js, so the case study pages share them. */
+  const blockTry = b => {
+    if (!window.motion) return "";
+    const m = M.twoLoans(b.loans, b.rho), top = M.twoLoans(b.loans, b.max).ul * 1.05, w = v => (v / top * 100).toFixed(2);
+    return `<div class="try" data-max="${top.toFixed(2)}" data-loans="${esc(JSON.stringify(b.loans))}">
+      <label for="try-rho">How strongly the two defaults are linked (correlation) <b class="try-r num">${b.rho.toFixed(2)}</b></label>
+      <input id="try-rho" type="range" style="--p:${b.rho / b.max * 100}%" min="0" max="${b.max}" step="0.05" value="${b.rho}">
+      <div class="try-ends"><span>Unrelated</span><span>Closely linked</span></div>
+      <div class="hb">
+        <div class="hb-row"><span class="hb-l">Average loss</span><div class="hb-t"><i style="width:${w(m.el)}%"></i></div><b>${M.rupees(m.el)}</b></div>
+        <div class="hb-row"><span class="hb-l">Unexpected loss</span><div class="hb-t"><i class="hi try-bar" style="width:${w(m.ul)}%"></i><span class="ref" style="left:${w(m.base)}%"></span></div><b class="try-ul">${M.rupees(m.ul)}</b></div>
+      </div>
+      <p class="bn">Dashed line: unexpected loss if the loans were unrelated, ${M.rupees(m.base)}</p>
+      <p class="try-say" aria-live="polite">${esc(M.tryText(m, b.rho))}</p></div>`;
   };
   const blockTable = b => `<div class="tbl"><table><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   const blockSteps = b => `<ol class="steps">${b.items.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`;
@@ -1112,6 +1187,9 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
     <div class="gal-ctl"><button type="button" data-gal="-1" aria-label="Previous page">‹ Previous</button><span class="gal-n num">1 / ${b.items.length}</span><button type="button" data-gal="1" aria-label="Next page">Next ›</button></div>`;
   const blockVideo = b => `<video class="vid" controls preload="none" playsinline width="720" height="900" poster="${esc(b.poster)}" aria-label="${esc(b.title)}"><source src="${esc(b.src)}" type="video/mp4"><a href="${esc(b.src)}">Download the video</a></video>`;
   const lineCharts = [];
+  /* Charts are redrawn when their size changes, and left alone when it has not. */
+  const drawnAt = new WeakMap();
+  const sameSize = svg => { const s = `${svg.clientWidth}x${svg.clientHeight}`; if (drawnAt.get(svg) === s) return true; drawnAt.set(svg, s); return false; };
   const blockLine = (b, i) => {
     lineCharts.push({ id: `lc-${i}`, b });
     return `<svg class="lc" id="lc-${i}" role="img" aria-label="${esc(b.title)}"></svg>
@@ -1119,7 +1197,7 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
   };
   const lineCol = s => s.hi ? "var(--acc)" : s.dash ? "var(--ink)" : "var(--bar)";
   const drawLine = ({ id, b }) => {
-    const svg = document.getElementById(id); if (!svg) return;
+    const svg = document.getElementById(id); if (!svg || sameSize(svg)) return;
     const W = svg.clientWidth || 600, H = svg.clientHeight || 280;
     const L = 38, R = 124, T = 14, B = 28;
     const all = b.series.flatMap(s => s.values);
@@ -1129,13 +1207,14 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
     let g = "";
     for (let v = lo; v <= hi; v += 50) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="15" fill="var(--mute)">${v}</text>`;
     b.years.forEach((yr, i) => g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="15" fill="var(--mute)">${esc(yr)}</text>`);
-    const ends = [];
+    const ends = []; g += '<g class="plot">';
     b.series.forEach(s => {
       const col = lineCol(s);
-      g += `<path d="${s.values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("")}" fill="none" stroke="${col}" stroke-width="${s.hi ? 3 : 2}" ${s.dash ? 'stroke-dasharray="5 4"' : ""} stroke-linejoin="round"/>`;
+      g += `<path ${s.hi ? "" : 'class="lo" '}d="${s.values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("")}" fill="none" stroke="${col}" stroke-width="${s.hi ? 3 : 2}" ${s.dash ? 'stroke-dasharray="5 4"' : ""} stroke-linejoin="round"/>`;
       if (s.hi) s.values.forEach((v, i) => g += `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${col}"/>`);
       ends.push({ s, col, ty: y(s.values[s.values.length - 1]) });
     });
+    g += "</g>";
     ends.sort((a, c) => a.ty - c.ty);
     for (let i = 1; i < ends.length; i++) if (ends[i].ty - ends[i - 1].ty < 16) ends[i].ty = ends[i - 1].ty + 16;
     ends.forEach(e => g += `<text x="${W - R + 8}" y="${e.ty + 4}" font-size="15" fill="${e.s.hi || e.s.dash ? "var(--ink)" : "var(--mute)"}" font-weight="${e.s.hi ? 600 : 400}">${esc(e.s.name)} ${Math.round(e.s.values[e.s.values.length - 1])}</text>`);
@@ -1154,6 +1233,7 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
   };
   /* Upright version of the waterfall, small enough for a card: names only the ends and the two largest steps. */
   const drawWalk = (svg, b) => {
+    if (sameSize(svg)) return;
     const W = svg.clientWidth || 400, H = svg.clientHeight || 190, T = 24, B = 26, n = b.rows.length;
     const step = W / n, bw = Math.min(step * .64, 46), y = v => T + (b.max - v) / (b.max - b.min) * (H - T - B);
     const big = b.rows.filter(r => r.d !== undefined).sort((a, c) => Math.abs(c.d) - Math.abs(a.d)).slice(0, 2);
@@ -1162,7 +1242,7 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
       const x = i * step + (step - bw) / 2, cx = x + bw / 2, tot = r.total !== undefined;
       const s = tot ? b.min : run, e = tot ? r.total : run + r.d; run = e;
       const top = y(Math.max(s, e)), h = Math.max(2, Math.abs(y(s) - y(e)));
-      g += `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="var(${tot ? "--ink" : r.d >= 0 ? "--acc" : "--alt"})"/>`;
+      g += `<rect class="step${!tot && r.d < 0 ? " dn" : ""}${tot || big.includes(r) ? "" : " lo"}" x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="var(${tot ? "--ink" : r.d >= 0 ? "--acc" : "--alt"})"/>`;
       if (i < n - 1) g += `<line x1="${(x + bw).toFixed(1)}" x2="${(x + step).toFixed(1)}" y1="${y(e).toFixed(1)}" y2="${y(e).toFixed(1)}" stroke="var(--mute)" stroke-dasharray="2 2"/>`;
       if (tot || big.includes(r)) {
         const anchor = i === 0 ? "start" : i === n - 1 ? "end" : "middle", tx = i === 0 ? x : i === n - 1 ? x + bw : cx;
@@ -1196,10 +1276,10 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
     const p = D.projects.find(x => x.id === id), c = D.cases[id];
     lineCharts.length = 0; lineRO.disconnect();
     const body = c.blocks.map((b, i) => {
-      const inner = b.type === "bars" ? blockBars(b) : b.type === "waterfall" ? blockWaterfall(b) : b.type === "table" ? blockTable(b)
+      const inner = b.type === "try" ? blockTry(b) : b.type === "bars" ? blockBars(b) : b.type === "waterfall" ? blockWaterfall(b) : b.type === "table" ? blockTable(b)
         : b.type === "steps" ? blockSteps(b) : b.type === "pages" ? blockPages(b) : b.type === "chips" ? blockChips(b) : b.type === "line" ? blockLine(b, i)
         : b.type === "gallery" ? blockGallery(b) : b.type === "video" ? blockVideo(b) : "";
-      const wide = b.type === "line" || b.type === "gallery" || b.type === "video" || b.type === "waterfall" || (b.type === "table" && b.head.length > 4) || (b.type === "pages" && b.items.length > 2);
+      const wide = b.type === "try" || b.type === "line" || b.type === "gallery" || b.type === "video" || b.type === "waterfall" || (b.type === "table" && b.head.length > 4) || (b.type === "pages" && b.items.length > 2);
       return `<section class="blk ${wide ? "wide" : ""}"><h3>${esc(b.title)}</h3>${inner}${b.note ? `<p class="bn">${esc(b.note)}</p>` : ""}</section>`;
     }).join("");
     $("case-body").innerHTML = `
@@ -1212,6 +1292,7 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
       ${c.source ? `<p class="src">${esc(c.source)}</p>` : ""}
       ${p.link ? `<p class="src"><a href="${esc(p.link)}" target="_blank" rel="noopener">View the files on GitHub →</a></p>` : ""}`;
     lineCharts.forEach(lc => { const el = document.getElementById(lc.id); if (el) lineRO.observe(el); drawLine(lc); });
+    M.charts($("case-body"));
   };
   const showCase = id => {
     const box = $("case");
@@ -1224,14 +1305,21 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
     $("case-close").textContent = cameFrom && cameFrom.name ? `← Back to ${cameFrom.name}` : "← All projects";
     $("case-close").focus();
   };
-  const fromHash = () => { const h = location.hash.slice(1); showCase(h.startsWith("case-") ? h.slice(5) : null); };
+  /* A case study opened from a card grows out of that card, and shrinks back into it when closed. */
+  const morphTo = (id, after) => {
+    const open = !!(id && D.cases[id]), card = open === $("case").hidden && cameFrom ? cameFrom.el.closest(".proj") : null;
+    const run = () => { showCase(id); if (after) after(); };
+    if (!card || !document.contains(card)) return run();
+    const panel = document.querySelector(".case-in");
+    if (open) M.grow(card, panel, run); else M.grow(panel, card, run);
+  };
+  const fromHash = () => { const h = location.hash.slice(1); morphTo(h.startsWith("case-") ? h.slice(5) : null); };
   const go = id => { location.hash = id ? `case-${id}` : "projects"; };
   const closeCase = () => {
     const from = cameFrom;
     if (!from) return go(null);
     history.replaceState(null, "", location.pathname + location.search + from.hash);
-    showCase(null);
-    scrollTo({ top: from.y, behavior: "instant" });
+    morphTo(null, () => scrollTo({ top: from.y, behavior: "instant" }));
   };
   $("proj-grid").addEventListener("click", e => {
     const b = e.target.closest("a[data-case]");
@@ -1391,10 +1479,15 @@ footer .flinks a{color:#fff;display:inline-flex;align-items:center;min-height:44
   const label = () => { $("theme-label").textContent = current() === "dark" ? "Light" : "Dark"; $("theme-toggle").setAttribute("aria-label", `Switch to ${current() === "dark" ? "light" : "dark"} theme`); };
   label();
   $("theme-toggle").addEventListener("click", () => {
-    root.dataset.theme = current() === "dark" ? "light" : "dark";
-    try { localStorage.setItem("sb-theme", root.dataset.theme); } catch (e) {}
-    label();
+    M.swap(() => { root.dataset.theme = current() === "dark" ? "light" : "dark"; label(); });
+    try { localStorage.setItem("sb-theme", current()); } catch (e) {}
   });
+
+  /* movement */
+  M.charts($("proj-grid"));
+  document.querySelectorAll("#kpis b").forEach(M.count);
+  M.reveal(document.querySelectorAll(".band:not(.first) > .wrap > *, .contact"));
+  M.progress(document.querySelector(".case-top"), $("case"));
 }
 </script>
 </body>

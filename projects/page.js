@@ -1,7 +1,7 @@
 /* Shared by every page under /projects/: theme, menu, picture gallery, sharing and the visitor counter. */
 {
   const $ = id => document.getElementById(id);
-  const root = document.documentElement;
+  const root = document.documentElement, M = window.motion || { charts() {}, progress() {}, swap: fn => fn() };
 
   const label = () => {
     const dark = root.dataset.theme === "dark";
@@ -10,9 +10,9 @@
   };
   label();
   $("theme-toggle").addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("sb-theme", root.dataset.theme); } catch (e) {}
-    label();
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    M.swap(() => { root.dataset.theme = next; label(); });
+    try { localStorage.setItem("sb-theme", next); } catch (e) {}
   });
 
   const top = document.querySelector(".top"), mb = $("menu-btn");
@@ -20,6 +20,9 @@
   mb.addEventListener("click", () => setMenu(!top.classList.contains("open")));
   document.addEventListener("keydown", e => { if (e.key === "Escape" && top.classList.contains("open")) { setMenu(false); mb.focus(); } });
   document.addEventListener("click", e => { if (!top.contains(e.target)) setMenu(false); });
+
+  M.charts(document.querySelector(".case-body"));
+  M.progress(top);
 
   document.querySelectorAll(".gal").forEach(gal => {
     const box = gal.closest(".blk"), n = gal.children.length;
