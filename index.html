@@ -89,7 +89,7 @@ const DATA = {
     { value: "14,400", label: "loans scored in my IFRS 9 reserve model", href: "#case-ecl" },
     { value: "45", label: "M&A case submissions evaluated", href: "#experience" },
     { value: "₹1,496 Cr", label: "extra working capital found at Sundram Fasteners vs peers", href: "#case-working-capital" },
-    { value: "15", label: "tools in Finterm, my live NSE/BSE terminal", href: "#case-finterm" }
+    { value: "15", label: "tools in Finterm, my NSE/BSE terminal for web and phone", href: "#case-finterm" }
   ],
 
   experience: [
@@ -143,10 +143,11 @@ const DATA = {
         desc: "How a free market terminal for Indian stocks gets its prices, what happens when a source fails, and the option pricing, backtest and risk models inside it." },
       short: "Finterm India",
       title: "Finterm India: Live Market Data Terminal",
-      text: "A free NSE/BSE market terminal I built and run: prices and charts, option payoffs, strategy backtests, and portfolio risk. Every price shows where it came from.",
+      text: "A free NSE/BSE market terminal I built and run: prices and charts, option payoffs, strategy backtests, and portfolio risk. It also installs as an app on iPhone and Android. Every price shows where it came from.",
       fig: { img: "images/finterm-payoff.jpg", w: 1020, h: 746, alt: "Finterm India option payoff chart for a NIFTY 25,300 call: most you can lose ₹7,420, breakeven 25,414" },
       /* The large showcase: one screen per button. */
       screens: [
+        { name: "Phone app", src: "images/finterm-screen-phone.jpg", text: "Finterm on iPhone and Android. It installs straight from the browser and opens without internet, showing the last NSE close with its date.", alt: "Finterm India on two phones: the Reliance price page on an iPhone, and the day's top gainers and losers on an Android phone" },
         { name: "Options", src: "images/finterm-screen-options.jpg", text: "What an option can make or lose, where it breaks even, and a model chance of profit.", alt: "Finterm India option payoff chart for a NIFTY 25,300 call: most you can lose ₹7,420, breakeven 25,414" },
         { name: "Charts", src: "images/finterm-screen-technical.jpg", text: "Candles, volume and moving averages, with the RSI and MACD readings spelled out.", alt: "Finterm India candlestick chart of Reliance with moving averages, volume and indicator values" },
         { name: "Backtest", src: "images/finterm-screen-backtest.jpg", text: "A strategy tested only on days it had not seen. Here it lost 13.0% while holding the stock made 10.1%.", alt: "Finterm India walk-forward test on HDFC Bank: strategy down 13.0%, buy and hold up 10.1%" },
@@ -530,6 +531,12 @@ const DATA = {
         { type: "video", title: "Demo: the new design in one minute", src: "images/finterm-demo-v2.mp4", poster: "images/finterm-demo-poster-v2.jpg",
           note: "Real screens from the live site, with NSE prices of 24 Dec 2026 and a demo portfolio. No sound; the captions explain each step." },
         { type: "chips", title: "Modules", items: ["Analyse", "Technical", "Forecast", "Options & Greeks", "Macro & FII/DII flows", "Earnings", "Heatmap", "News links", "Alerts", "Backtest", "Portfolio, tax & risk", "Watchlist & compare", "Screener", "Goal & SIP planner", "Position size"] },
+        { type: "steps", title: "On your phone", items: [
+          "iPhone: open the site in Safari, tap Share, then Add to Home Screen, then Add.",
+          "Android: open the site in Chrome, tap Install, then Install again.",
+          "All 15 tools work on a phone. There is no app store and no sign-up, and your portfolio stays on your own phone.",
+          "With no internet it still opens, and shows the last NSE close with its date."
+        ] },
         { type: "steps", title: "How the data layer stays honest", items: [
           "Fetch quotes and history directly from Yahoo Finance's chart endpoint.",
           "If the browser blocks it, retry through a read-only proxy.",
@@ -1162,7 +1169,7 @@ rect.step.dn{transform-origin:top}
         <figure class="term" style="margin:0" aria-label="Screen recording of Finterm India">
           <video class="term-vid" id="hero-vid" muted loop playsinline preload="none" poster="images/finterm-loop-poster-v2.jpg" width="1200" height="750"
             aria-label="Real Finterm India screens: a Reliance price chart beside a watchlist, a candlestick chart, a NIFTY 50 heatmap, a demo portfolio, a backtest and the SIP planner"><source src="images/finterm-loop-v2.mp4" type="video/mp4"></video>
-          <figcaption class="term-note"><span>Finterm India, with NSE prices of 24 Dec 2026. <a href="https://basusrinjal-arch.github.io/finterm-india/" target="_blank" rel="noopener">Open the live terminal ↗</a></span><button type="button" class="vid-btn" id="hero-vid-btn" aria-controls="hero-vid" aria-pressed="false">Pause</button></figcaption>
+          <figcaption class="term-note"><span>Finterm India, now on iPhone and Android too. NSE prices of 24 Dec 2026. <a href="https://basusrinjal-arch.github.io/finterm-india/" target="_blank" rel="noopener">Open the live terminal ↗</a></span><button type="button" class="vid-btn" id="hero-vid-btn" aria-controls="hero-vid" aria-pressed="false">Pause</button></figcaption>
         </figure>
       </div>
 
