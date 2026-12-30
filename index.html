@@ -81,8 +81,8 @@ const DATA = {
      index: [name, symbol in the file]; snapshot values are [close, previous close]. */
   market: {
     file: "https://basusrinjal-arch.github.io/finterm-india/data/stocks.json",
-    index: [["NIFTY 50", "^NSEI"], ["NIFTY Bank", "^NSEBANK"], ["NIFTY IT", "^CNXIT"]],
-    snapshot: { date: "2026-12-24", "^NSEI": [25280.4, 25526], "^NSEBANK": [62977.1, 62990.5], "^CNXIT": [31582.5, 32353.1] }
+    index: [["NIFTY 50", "^NSEI"], ["SENSEX", "^BSESN"], ["NIFTY Bank", "^NSEBANK"], ["NIFTY IT", "^CNXIT"]],
+    snapshot: { date: "2026-12-29", "^NSEI": [25274.85, 25390.65], "^BSESN": [82181.98, 82519.08], "^NSEBANK": [62849.75, 63391.75], "^CNXIT": [31752.1, 31871.55] }
   },
 
   /* Results under the intro. Each one links to where it comes from. */
@@ -141,14 +141,15 @@ const DATA = {
     {
       id: "finterm",
       page: { slug: "finterm-india", title: "How Finterm India Works: a Free NSE/BSE Market Terminal",
-        desc: "How a free market terminal for Indian stocks gets its prices, what happens when a source fails, and the option pricing, backtest and risk models inside it." },
+        desc: "How a free market terminal for Indian stocks gets its prices, what happens when a source fails, and the tip checks, option pricing, backtest and risk models inside it." },
       short: "Finterm India",
       title: "Finterm India: Live Market Data Terminal",
-      text: "A free NSE/BSE market terminal I built and run: prices and charts, option payoffs, strategy backtests, and portfolio risk. It also installs as an app on iPhone and Android. Every price shows where it came from.",
+      text: "A free NSE/BSE market terminal I built and run: prices and charts, checks to run on a stock tip, option payoffs, strategy backtests, and portfolio risk. It also installs as an app on iPhone and Android. Every price shows where it came from.",
       fig: { img: "images/finterm-payoff.jpg", w: 1020, h: 746, alt: "Finterm India option payoff chart for a NIFTY 25,300 call: most you can lose ₹7,420, breakeven 25,414" },
       /* The large showcase: one screen per button. */
       screens: [
         { name: "Phone app", src: "images/finterm-screen-phone.jpg", text: "Finterm on iPhone and Android. It installs straight from the browser and opens without internet, showing the last NSE close with its date.", alt: "Finterm India on two phones: the Reliance price page on an iPhone, and the day's top gainers and losers on an Android phone" },
+        { name: "Tip check", src: "images/finterm-screen-tip.jpg", text: "What to look at before acting on a stock tip: NSE's own warnings, and how long it would take to sell. It gives facts, not a verdict.", alt: "Finterm India's Check a tip and Can I get out? cards for HDFC Bank: no warning signs in the checks, and a ₹99,816 holding could be sold within a day" },
         { name: "Options", src: "images/finterm-screen-options.jpg", text: "What an option can make or lose, where it breaks even, and a model chance of profit.", alt: "Finterm India option payoff chart for a NIFTY 25,300 call: most you can lose ₹7,420, breakeven 25,414" },
         { name: "Charts", src: "images/finterm-screen-technical.jpg", text: "Candles, volume and moving averages, with the RSI and MACD readings spelled out.", alt: "Finterm India candlestick chart of Reliance with moving averages, volume and indicator values" },
         { name: "Backtest", src: "images/finterm-screen-backtest.jpg", text: "A strategy tested only on days it had not seen. Here it lost 13.0% while holding the stock made 10.1%.", alt: "Finterm India walk-forward test on HDFC Bank: strategy down 13.0%, buy and hold up 10.1%" },
@@ -530,7 +531,12 @@ const DATA = {
       built: "Vanilla HTML, CSS and JavaScript · Chart.js · serverless proxy for AI · GitHub Actions",
       blocks: [
         { type: "video", title: "Demo: the new design in one minute", src: "images/finterm-demo-v2.mp4", poster: "images/finterm-demo-poster-v2.jpg",
-          note: "Real screens from the live site, with NSE prices of 24 Dec 2026 and a demo portfolio. No sound; the captions explain each step." },
+          note: "Real screens from the live site, with NSE prices of 24 Dec 2026 and a demo portfolio. No sound; the captions explain each step. It was recorded before the newest tools below." },
+        { type: "gallery", title: "Newest tools", note: "Real screens from the live site, 30 Dec 2026. The portfolio is a demo: four shares bought at their closing prices of 15 June 2023.", items: [
+          { src: "images/finterm-new-tip.jpg", name: "Check a tip, and Can I get out?", w: 1325, h: 745, text: "The first card lists NSE's own warnings about a share, how freely it trades and whether it makes a profit. The second works out how many days it would take to sell without pushing the price down.", alt: "Two Finterm India cards for HDFC Bank. Check a tip: not on NSE's watch lists, trades freely, makes a profit. Can I get out: a ₹99,816 holding could be sold within a day" },
+          { src: "images/finterm-new-price.jpg", name: "What is the price assuming?", w: 1325, h: 745, text: "Turns today's price into the profit growth it needs, next to the growth of the last three years. Here, earning 12% a year for ten years needs profit per share to grow 10.7% a year.", alt: "Finterm India card for HDFC Bank: profit per share has to grow 10.7% a year for ten years for a buyer to earn 12% a year, with a table for other returns and P/E ratios" },
+          { src: "images/finterm-new-earned.jpg", name: "What did I really earn?", w: 1325, h: 745, text: "Takes trading costs, tax and inflation off a portfolio's return. This demo portfolio drops from 18.7% a year to 13.1%.", alt: "Finterm India card for a demo portfolio: 18.7% a year before anything, 18.6% after trading costs, 18.1% after tax and 13.1% after inflation" }
+        ] },
         { type: "chips", title: "Modules", items: ["Analyse", "Technical", "Forecast", "Options & Greeks", "Macro & FII/DII flows", "Earnings", "Heatmap", "News links", "Alerts", "Backtest", "Portfolio, tax & risk", "Watchlist & compare", "Screener", "Goal & SIP planner", "Position size"] },
         { type: "steps", title: "On your phone", items: [
           "iPhone: open the site in Safari, tap Share, then Add to Home Screen, then Add.",
@@ -544,12 +550,13 @@ const DATA = {
           "If both fail, show the last NSE close with its date. If the price chart can't load, say so instead of drawing an invented one.",
           "Never show made-up prices in normal use. They exist only for a demo with Live mode off, and are stamped SIMULATED.",
           "Take P/E, market cap and dividend yield from NSE's daily reports. Stored example figures appear only with Live mode off, and are marked SAMPLE.",
+          "Correct old prices for splits, bonus issues and demergers that Yahoo leaves unadjusted, so a chart doesn't show a fall that never happened.",
           "Every request times out (6s direct, 12s via proxy); quotes cache for 30 seconds and history for 10 minutes.",
           "After four failures in a row, live calls pause for 60 seconds and the status bar says so."
         ] },
         { type: "pages", title: "Models inside", items: [
           { name: "Forecast", text: "Drift and volatility fitted to a year of daily log returns, projected as a lognormal median path with 68% and 90% cones." },
-          { name: "Options", text: "Black-Scholes prices and Greeks for NIFTY and BANKNIFTY next to NSE's closing prices, for real expiry dates and lot sizes. Payoff charts for up to six options show breakevens, the most you can make or lose, and a model chance of profit." },
+          { name: "Options", text: "Black-Scholes prices and Greeks for NIFTY and BANKNIFTY next to NSE's closing prices, for real expiry dates and lot sizes. Payoff charts for up to six options show breakevens, the most you can make or lose, and a model chance of profit, all after brokerage, taxes and fees." },
           { name: "Backtest", text: "Five strategies with next-open fills, 15 bp costs per side, dividend-adjusted prices and Sharpe in excess of the repo rate, plus a walk-forward test that re-picks settings every six months using only past data." },
           { name: "Portfolio risk", text: "Volatility, beta, historical 95% VaR, risk contributions and a correlation heatmap; compares current weights with equal weight, minimum volatility and risk parity." }
         ] }
@@ -568,7 +575,7 @@ const DATA = {
      Skills not listed here stay as plain chips. */
   skillProof: {
     "Financial Modelling": ["ecl", "pd-lgd", "pidilite", "working-capital"],
-    "Valuation": ["pidilite", { exp: "Virtus Capitalis case competition" }],
+    "Valuation": ["pidilite", "finterm", { exp: "Virtus Capitalis case competition" }],
     "Credit Risk Modelling": ["ecl", "pd-lgd"],
     "IFRS 9 / ECL": ["ecl"],
     "M&A Deal Evaluation": [{ exp: "Virtus Capitalis case competition" }],
@@ -653,6 +660,7 @@ b{font-weight:600}
 .sec-head p{color:var(--mute);max-width:56ch}
 .num{font-variant-numeric:tabular-nums}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.skip{position:fixed;left:12px;top:-80px;z-index:200;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;font-weight:600}.skip:focus{top:12px}main:focus{outline:0}
 
 /* top bar */
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -991,12 +999,20 @@ rect.step.dn{transform-origin:top}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.proj,.try .try-bar,.wf .hb-row{transition:none}.walk-bar button{display:none}}
 
+/* ===== the page about the 3D views ===== */
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.views a{display:block;color:var(--ink);text-decoration:none}.views img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:10px;background:#07111b;margin-bottom:10px}
+.views b{display:block;font-size:18px}.views span{color:var(--mute)}.views a:hover b{text-decoration:underline;text-underline-offset:3px}
+.tbl-x{overflow-x:auto;margin-top:12px}.words th,.words td{text-align:left!important;white-space:normal!important}.files{margin-top:12px;line-height:2}
+@media (max-width:640px){.views{grid-template-columns:1fr}}
+
 /* ===== market strip ===== */
 .ticker{border-bottom:1px solid var(--line);background:var(--panel2);font-size:15.5px}
 .ticker .wrap{display:flex;align-items:center;gap:4px 26px;min-height:42px;padding-block:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 .ticker .wrap>span{flex:none}
-@media (max-width:1010px){.ticker .wrap{flex-wrap:wrap}.ticker .wrap>span:nth-child(3){display:none}}
-@media (max-width:820px){.ticker .wrap>span:nth-child(2){display:none}}
+@media (max-width:1240px){.ticker .wrap>span:not(.asof):nth-child(n+4){display:none}}
+@media (max-width:1010px){.ticker .wrap{flex-wrap:wrap}.ticker .wrap>span:not(.asof):nth-child(n+3){display:none}}
+@media (max-width:480px){.ticker .wrap{column-gap:16px;font-size:14.5px}}
 .ticker b{font-weight:600}
 .ticker .up{color:light-dark(#14713f,#5fd39a)}.ticker .down{color:light-dark(#b42318,#ff9b8f)}
 .ticker .asof{margin-left:auto;color:var(--mute)}
@@ -1246,6 +1262,7 @@ rect.step.dn{transform-origin:top}
 
 </head>
 <body>
+<a class="skip" href="#top">Skip to the content</a>
 
 <header class="top over">
   <div class="wrap">
@@ -1263,7 +1280,7 @@ rect.step.dn{transform-origin:top}
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
   <section class="city" id="city" aria-label="Opening: the NIFTY 50 as a city">
     <canvas aria-hidden="true"></canvas>
     <div class="city-tags num" aria-hidden="true"></div>
@@ -1331,7 +1348,7 @@ rect.step.dn{transform-origin:top}
       </div>
       <div class="book-steps" role="group" aria-label="Steps"><button type="button" data-step="0" aria-pressed="true">All stocks</button><button type="button" data-step="1" aria-pressed="false">The day</button><button type="button" data-step="2" aria-pressed="false">Screener</button><button type="button" data-step="3" aria-pressed="false">Options</button></div>
       <div class="links"><a class="btn primary" id="term-open" href="https://basusrinjal-arch.github.io/finterm-india/" target="_blank" rel="noopener">Open Finterm</a></div>
-      <p class="book-key">NSE closing prices of <span id="term-day">29 December 2026</span>, from Finterm’s nightly file. Option results come from a pricing model, before charges.</p>
+      <p class="book-key">NSE closing prices of <span id="term-day">29 December 2026</span>, from Finterm’s nightly file. Option results come from a pricing model, before charges. <a href="/projects/3d-views/">How the 3D works</a></p>
     </div>
     <div class="book-loan num" role="status" hidden></div>
     <div class="book-ctl"><button type="button" id="term-pick">Pick a dot</button><button type="button" id="term-stop">Stop turning</button></div>
@@ -1359,7 +1376,7 @@ rect.step.dn{transform-origin:top}
       </div>
       <div class="book-steps" role="group" aria-label="Steps"><button type="button" data-step="0" aria-pressed="true">All loans</button><button type="button" data-step="1" aria-pressed="false">By risk</button><button type="button" data-step="2" aria-pressed="false">3 months on</button><button type="button" data-step="3" aria-pressed="false">Reserve</button></div>
       <div class="links"><a class="btn primary" href="#case-ecl">Open the case study</a></div>
-      <p class="book-key">The loans are made-up practice data. The model, the sums and the checks are real.</p>
+      <p class="book-key">The loans are made-up practice data. The model, the sums and the checks are real. <a href="/projects/3d-views/">How the 3D works</a></p>
     </div>
     <div class="book-loan num" role="status" hidden></div>
     <div class="book-ctl"><button type="button" id="book-pick">Pick a loan</button><button type="button" id="book-stop">Stop turning</button></div>
@@ -1408,7 +1425,7 @@ rect.step.dn{transform-origin:top}
   <li><a href="projects/power-bi-dashboard/">Power BI Revenue Dashboard with DAX: Case Study</a></li>
 </ul></noscript>
 
-<div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden>
+<div class="case" id="case" role="dialog" aria-modal="true" aria-label="Case study" hidden>
   <div class="case-in">
     <div class="case-top">
       <button type="button" id="case-close">← All projects</button>
@@ -1478,10 +1495,10 @@ rect.step.dn{transform-origin:top}
   {
     const draw = m => {
       const day = new Date(m.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-      $("ticker").innerHTML = D.market.index.map(([name, sym]) => {
+      $("ticker").innerHTML = D.market.index.filter(([, sym]) => m[sym]).map(([name, sym]) => {
         const [now, was] = m[sym], ch = (now / was - 1) * 100;
         return `<span>${esc(name)} <b>${now.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b> <span class="${ch < 0 ? "down" : "up"}">${ch < 0 ? "▼" : "▲"} ${Math.abs(ch).toFixed(2)}%</span></span>`;
-      }).join("") + `<span class="asof">NSE close, ${esc(day)} · from <a href="https://basusrinjal-arch.github.io/finterm-india/" target="_blank" rel="noopener">Finterm</a></span>`;
+      }).join("") + `<span class="asof">${m["^BSESN"] ? "Closes of" : "NSE close,"} ${esc(day)} · from <a href="https://basusrinjal-arch.github.io/finterm-india/" target="_blank" rel="noopener">Finterm</a></span>`;
     };
     draw(D.market.snapshot);
     (async () => {
@@ -1492,8 +1509,8 @@ rect.step.dn{transform-origin:top}
         while (text.length < 20000 && !/"index":\{[^}]*\}/.test(text)) { const { done, value } = await read.read(); if (done) break; text += dec.decode(value, { stream: true }); }
         read.cancel().catch(() => {});
         const ix = JSON.parse(text.match(/"index":(\{[^}]*\})/)[1]), m = { date: text.match(/"date":"(\d{4}-\d\d-\d\d)"/)[1] };
-        /* each entry: [P/E, dividend yield, close, previous close] */
-        D.market.index.forEach(([, sym]) => { m[sym] = ix[sym].slice(2, 4); if (m[sym].length !== 2 || !m[sym].every(v => v > 0)) throw 0; });
+        /* each entry: [P/E, dividend yield, close, previous close]. SENSEX comes from BSE with its own date at the end: leave it out on a day that date is behind. */
+        D.market.index.forEach(([, sym]) => { if (sym === "^BSESN" && !(ix[sym] && ix[sym][2] > 0 && ix[sym][3] > 0 && ix[sym][6] === m.date)) return; m[sym] = ix[sym].slice(2, 4); if (m[sym].length !== 2 || !m[sym].every(v => v > 0)) throw 0; });
         if (m.date >= D.market.snapshot.date) draw(m);
       } catch (e) {} finally { clearTimeout(late); }
     })();
@@ -1633,7 +1650,7 @@ rect.step.dn{transform-origin:top}
       <p class="bn">Dashed line: unexpected loss if the loans were unrelated, ${M.rupees(m.base)}</p>
       <p class="try-say" aria-live="polite">${esc(M.tryText(m, b.rho))}</p></div>`;
   };
-  const blockTable = b => `<div class="tbl"><table><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const blockTable = b => `<div class="tbl" tabindex="0" role="region" aria-label="${esc(b.title)}"><table><thead><tr>${b.head.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   const blockSteps = b => `<ol class="steps">${b.items.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`;
   const blockPages = b => `<div class="pg">${b.items.map(p => `<div><b>${esc(p.name)}</b>${esc(p.text)}</div>`).join("")}</div>`;
   const blockChips = b => chips(b.items);

@@ -30,6 +30,10 @@ try {
     [void](Invoke-Js "showOg('$id')"); Save-Shot "$dir\og-$Og.png"
     "$slug  $([math]::Round($html.Length/1KB)) KB"
   }
+  & $load "3d"
+  [void](New-Item -ItemType Directory -Force "$root\projects\3d-views")
+  [IO.File]::WriteAllText("$root\projects\3d-views\index.html", (Invoke-Js "build3d()"), $utf8)
+  "3d-views"
 } finally {
   try { [void]$c.Send('Browser.close', '{}', 3000) } catch {}
   if (-not $browser.WaitForExit(5000)) { Stop-Process -Id $browser.Id -Force }
