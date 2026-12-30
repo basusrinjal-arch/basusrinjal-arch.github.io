@@ -59,6 +59,7 @@ const DATA = {
   languages: ["English", "Bengali", "Hindi"],
   links: {
     linkedin: "https://www.linkedin.com/in/srinjal-basu-08677122a",
+    email: "basusrinjal@gmail.com",
     github: "https://github.com/basusrinjal-arch"
   },
   githubUser: "basusrinjal-arch",
@@ -522,7 +523,7 @@ const DATA = {
       finding: "A free market terminal for NSE/BSE that shows where each price comes from",
       kpis: [
         { v: "15", l: "modules, from quotes to backtests" },
-        { v: "4-level", l: "data fallback: direct, proxy, last NSE close, seeded" },
+        { v: "3-level", l: "data fallback: direct, proxy, last NSE close" },
         { v: "₹0", l: "running cost: no paid API or keys" },
         { v: "Tested", l: "CI runs the suite before every deploy" }
       ],
@@ -541,8 +542,8 @@ const DATA = {
           "Fetch quotes and history directly from Yahoo Finance's chart endpoint.",
           "If the browser blocks it, retry through a read-only proxy.",
           "If both fail, show the last NSE close with its date. If the price chart can't load, say so instead of drawing an invented one.",
-          "Use seeded data only for symbols with no NSE close on file, and stamp it SIMULATED instead of LIVE.",
-          "Take P/E, market cap and dividend yield from NSE's daily reports, and mark older stored figures such as beta and ROE as SAMPLE.",
+          "Never show made-up prices in normal use. They exist only for a demo with Live mode off, and are stamped SIMULATED.",
+          "Take P/E, market cap and dividend yield from NSE's daily reports. Stored example figures appear only with Live mode off, and are marked SAMPLE.",
           "Every request times out (6s direct, 12s via proxy); quotes cache for 30 seconds and history for 10 minutes.",
           "After four failures in a row, live calls pause for 60 seconds and the status bar says so."
         ] },
@@ -1423,7 +1424,7 @@ rect.step.dn{transform-origin:top}
 <div class="closing" id="contact">
   <div class="wrap contact">
     <h2>Have numbers that need a second look?</h2>
-    <p>Questions about a model, a role, or Finterm? The quickest way to reach me is a LinkedIn message.</p>
+    <p>Questions about a model, a role, or Finterm? Message me on LinkedIn or send an email.</p>
     <div class="links" id="contact-links"></div>
   </div>
   <footer>
@@ -1897,7 +1898,8 @@ rect.step.dn{transform-origin:top}
   }
 
   /* contact */
-  $("contact-links").innerHTML = linkBtns(true).replace("</svg>LinkedIn", "</svg>Message me on LinkedIn");
+  $("contact-links").innerHTML = linkBtns(true).replace("</svg>LinkedIn", "</svg>Message me on LinkedIn")
+    + `<a class="btn" href="mailto:${esc(D.links.email)}">${esc(D.links.email)}</a>`;
 
   /* visitor counter (GoatCounter: no cookies, no personal data). Counts page views and case-study opens. */
   if (/^[a-z0-9-]+$/.test(D.goatcounter || "")) {
