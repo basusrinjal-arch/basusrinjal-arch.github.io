@@ -1185,7 +1185,7 @@ rect.step.dn{transform-origin:top}
 @media (max-aspect-ratio:21/20) and (max-height:600px){.city>.wrap{padding-block:70px 72px}.city .headline .hl-rest{display:none}}
 @media (min-aspect-ratio:21/20) and (max-height:460px){.city-card{bottom:8px;padding:12px 16px}.city>.wrap{padding-block:66px 8px}.city h1{font-size:44px}.city .headline{margin-top:6px}.city .headline .hl-rest{display:none}.city .links{margin-top:12px;gap:8px;max-width:400px}.city .btn{padding:0 14px}.city-day{margin-top:8px;font-size:15px;line-height:1.35}}
 @media (prefers-reduced-motion:no-preference){.city>.wrap>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards}}
-/* the loan book in 3D, after the projects (loans.js). Always dark, in both themes. */
+/* the two 3D sections: Finterm before the projects (terminal.js) and the loan book after them (loans.js). Always dark, in both themes. */
 .book{position:relative;color-scheme:dark;background:#07111b;color:#e6ecf1;overflow:hidden;min-height:calc(100vh - 65px);min-height:calc(100svh - 65px);display:flex;align-items:center;scroll-margin-top:0}
 .book canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .5s}
 .book.ready canvas{opacity:1}
@@ -1209,6 +1209,9 @@ rect.step.dn{transform-origin:top}
 .book-tags,.book-ring{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
 .tag{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;padding-left:12px;border-left:3px solid var(--g);line-height:1.1;text-shadow:0 0 10px #07111b,0 0 4px #07111b}
 .tag b{display:block;font-size:26px;font-weight:700}.tag span{font-size:16px;color:#c3cfd9}
+.tag.t0{--g:#7f95a8}.tag.t1{--g:#2fd08a}.tag.t2{--g:#ff5a5a}.tag.t3{--g:#ffa63a}
+.book .up{color:#4fe0a2}.book .down{color:#ff8a80}.book-loan a{display:inline-block;margin-top:12px;font-weight:600;color:#ffb56e}
+.tag.flip{padding:0 12px 0 0;border-left:0;border-right:3px solid var(--g);text-align:right}
 .tag.g1{--g:#6ea8ff}.tag.g2{--g:#ffa63a}.tag.g3{--g:#ff5a60}
 .book-ring{width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #fff;border-radius:50%;opacity:0}
 .book-ctl{position:absolute;z-index:3;right:max(4vw,16px);bottom:22px;display:flex;gap:8px}
@@ -1218,6 +1221,8 @@ rect.step.dn{transform-origin:top}
 .book-loan dl div{display:flex;justify-content:space-between;gap:16px}.book-loan dt{color:#a3b3c0}.book-loan dd{margin:0;text-align:right;font-weight:600}
 .book-loan button{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;color:inherit;font-size:24px;cursor:pointer}
 .book.still{background:#07111b url(images/loans-still.jpg) center/cover no-repeat}
+#terminal.still{background-image:url(images/terminal-still.jpg)}
+@media (max-aspect-ratio:21/20){#terminal.still{background-position:88% 0}}
 .book.still canvas,.book.still .book-ctl,.book.still .how{display:none}
 @media (min-aspect-ratio:21/20){.book{min-height:min(calc(100svh - 65px),880px)}}
 @media (min-aspect-ratio:21/20) and (max-height:700px){.book>.wrap{padding-block:32px 40px}.loan-step h2{font-size:clamp(26px,2.9vw,38px)}.loan-step p{margin-top:10px;font-size:16.5px;line-height:1.4}.book-steps{margin-top:16px}.book .links{margin-top:14px}.book-key{margin-top:10px;font-size:15px}}
@@ -1232,7 +1237,6 @@ rect.step.dn{transform-origin:top}
   .book-steps{margin-top:16px;width:100%;max-width:420px}.book-steps button{flex:1 1 auto;padding:0 6px;font-size:15px}
   .book .links{margin-top:12px}.book-key{margin-top:12px;font-size:15px;line-height:1.35}
   .book-ctl{left:16px;right:16px;bottom:18px}.book-ctl button{font-size:15px}
-  .tag.flip{padding:0 10px 0 0;border-left:0;border-right:3px solid var(--g);text-align:right}
   .tag b{font-size:20px}.tag span{font-size:14.5px}
   .book.still{background-position:74% 0;background-size:auto 46%}
 }
@@ -1311,6 +1315,25 @@ rect.step.dn{transform-origin:top}
       <div class="sec-head"><h2>Experience &amp; leadership</h2></div>
       <div id="exp"></div>
     </div>
+  </section>
+
+  <section class="book" id="terminal" aria-label="Finterm, my trading terminal, in 3D">
+    <canvas aria-hidden="true"></canvas>
+    <div class="book-tags num" aria-hidden="true"></div>
+    <div class="book-ring" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="loan-steps" aria-live="polite">
+        <div class="loan-step on"><h2>Finterm, my trading terminal, covers <span id="term-n">2,653</span> NSE stocks.</h2><p>Each dot is one company, and a bigger dot is a bigger company. Green rose that day and red fell. <span class="how">Drag to turn it, or tap a dot to read that stock.</span></p></div>
+        <div class="loan-step"><h2>One day in the market: <span id="term-up">978</span> rose and <span id="term-down">1,631</span> fell.</h2><p>Stocks are stacked by how far they moved, falls on the left and rises on the right. <span id="term-calm">1,902</span> of them moved less than 2%.</p></div>
+        <div class="loan-step"><h2>The screener cuts <span id="term-n2">2,653</span> stocks to <span id="term-kept">130</span>.</h2><p>This search keeps companies priced below 15 times their yearly profit that also paid at least 2% in dividends. <span class="how">They float up here.</span> It is a filter, not a tip.</p></div>
+        <div class="loan-step"><h2>What an options trade can win or lose.</h2><p>Each dot is now one possible result of buying a NIFTY <span id="term-strike">25,250</span> call that ends on <span id="term-exp">25 January 2027</span>. To the right NIFTY is higher, and the front edge is the last day. Above the grid is profit.</p></div>
+      </div>
+      <div class="book-steps" role="group" aria-label="Steps"><button type="button" data-step="0" aria-pressed="true">All stocks</button><button type="button" data-step="1" aria-pressed="false">The day</button><button type="button" data-step="2" aria-pressed="false">Screener</button><button type="button" data-step="3" aria-pressed="false">Options</button></div>
+      <div class="links"><a class="btn primary" id="term-open" href="https://basusrinjal-arch.github.io/finterm-india/" target="_blank" rel="noopener">Open Finterm</a></div>
+      <p class="book-key">NSE closing prices of <span id="term-day">29 December 2026</span>, from Finterm’s nightly file. Option results come from a pricing model, before charges.</p>
+    </div>
+    <div class="book-loan num" role="status" hidden></div>
+    <div class="book-ctl"><button type="button" id="term-pick">Pick a dot</button><button type="button" id="term-stop">Stop turning</button></div>
   </section>
 
   <section class="band tint" id="projects">
@@ -1414,6 +1437,7 @@ rect.step.dn{transform-origin:top}
 <script src="motion.js"></script>
 <script src="skyline.js" defer></script>
 <script src="loans.js" defer></script>
+<script src="terminal.js" defer></script>
 <script>
 {
   /* Movement lives in motion.js. If that file is missing, changes simply happen at once. */
